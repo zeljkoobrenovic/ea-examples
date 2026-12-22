@@ -1,0 +1,973 @@
+docs/financial-services/bux/elements/app-engagement.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-client-tax.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/drv-competition.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-evidence-by-design.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-cpo.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-group-finance.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-exec-clearing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-002.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-redis.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-retool.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-execution-gateway.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-github.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-nodejs.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-legacy-dwh.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/index.html
+  s_27f68ae2964432::t_0008a99e8952c0 18-19
+docs/financial-services/bux/elements/org-client-service.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-contentful.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-tax-countries.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-hr-suite.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-pricing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-recon-platform.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-prudential-reporting.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-tariff.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-treasury.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-017.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-018.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-bff-orders.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-appropriateness.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-exec-fills.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-aws.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-opensearch.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-keycloak.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/start/config.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-17
+docs/financial-services/bux/elements/if-legacy-sub-ledger.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-trade-mifir.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-zero-trust.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/drv-cost.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/drv-legacy-pivots.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-pos-recon.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-sentry.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-compliance-risk.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-instrument-master.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-client.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-security-monitoring.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-security.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-corporate-action.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-java8.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-group-dependency.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-021.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-google-workspace.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/preliminary/principles.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-172
+docs/financial-services/bux/elements/org-ea.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-safeguarding.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-savings-launch.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-app-login.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-kyc.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-sqs.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-transfer-time.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-oms-tier.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-workplace.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/business/index.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-920
+docs/financial-services/bux/elements/risk-ato-fraud.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-billing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-savings.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-023.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-recon-platform.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-clearing-positions.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-delivery-leads.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-group-workforce-iam.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-011.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-security-ops.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-group-soc.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-group-security.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-bux.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-evidence-archive.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-abn-group.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-acquisition.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-client-auth.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/vision/vision.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-325
+docs/financial-services/bux/elements/cap-investment-plans.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-gl-journal.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/disp-001.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-013.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-savings-abn.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-finance-erp.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-salesforce.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-oms-appr.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/vs-year-end.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-dora.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/governance/requirements.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-373
+docs/financial-services/bux/elements/req-016.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sa-client.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-kafka.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-iso20022.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-cloud-native.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/vs-trade-to-settle.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-cost-disclosure.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-s3-worm.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-prudential-reporting.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-group-ciam.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-transaction-monitoring.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-corporate-actions.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-dev-platform.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-dwh-prudential.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sa-money.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-grc.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-evidence.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-019.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sa-service.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-mdata-instr.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-onb-screen.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-dbt.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-015.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-evidence-gap.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-transfer-clearing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-workforce-iam.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-recon-break.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-cash-ledger.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-marketing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-fincrime.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-recon-legacy.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-transfer-manual.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-onb-client.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pl-baseline.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-regulators.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/_architecture/ARCHITECTURE.md
+  s_27f68ae2964432::t_0008a99e8952c0 1-134
+docs/financial-services/bux/elements/obj-standard-tech.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-group-platforms.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sa-investment.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/applications/interfaces.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-786
+docs/financial-services/bux/elements/org-investment-ops.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-ca-ledger.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-model-portfolio.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-oms-exec.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-notification-service.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-001.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-investment-account.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-notifications.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/data/index.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-845
+docs/financial-services/bux/elements/adr-004.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-asset-servicing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-vendors.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/technology/index.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-848
+docs/financial-services/bux/elements/tech-terraform.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-investors.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-consent.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-money.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-model-plan.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/disp-004.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-asset-team.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-evidence.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/disp-003.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-portfolio-reporting.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gb-risk-committee.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-008.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-savings-launch.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-execution-spof.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-ledger-interest.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+README.md
+  s_27f68ae2964432::t_0008a99e8952c0 12
+docs/financial-services/bux/elements/app-group-ciam.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-cash-interest.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-kotlin.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-workplace.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-postgres.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-appropriateness.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-service-evidence.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-chief-architect.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-interest-engine.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-regulatory-reporting.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-run-cost.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-hr-iam.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-money-team.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-transaction-report.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-react.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sa-product.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cr-004.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/goal-simplify.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-asset-manager.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-client-money-ledger.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-operational-resilience.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-010.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-ledger-modernize.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cr-005.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-reuse-group.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-009.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-transfer-complaints.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-app-bff.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-006.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-group-soc.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-savers.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-lending-agreement.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-exact.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-client-outcome.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-zero-order-batch.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sa-control.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-procurement.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-technology.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-model-portfolio.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-client-identity.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-screening.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-single-source.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-pos-recon-new.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-llm-gateway.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-unsupported-tech.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-portfolio-transfer.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-linked-bank-account.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/goal-group-rails.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-pay-psp.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-fee-charge.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-client-events.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-client-assets-safe.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-works-council.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-investment-plan.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/repository.js
+  s_27f68ae2964432::t_0008a99e8952c0 1-2
+docs/financial-services/bux/elements/req-014.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/business/capabilities.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-545
+docs/financial-services/bux/elements/if-instrument-oms.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-notify.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-investing-team.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-plan-notify.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-crypto-archive.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/disp-002.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-support-desk.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/governance/decisions.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-492
+docs/financial-services/bux/elements/sh-ceo.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-dora.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/governance/index.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-889
+docs/financial-services/bux/elements/tech-ec2-legacy.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-workforce-iam.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-interest-accrual.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/goal-control.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-group-ciam.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-break-age.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-treasury-sheets.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-finance-standalone.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-app-login-group.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-appropriateness-result.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-quickfixj.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-notification.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-transfer-automation.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-service-cloud.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-abn-group.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/vs-recurring-investing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-instrument-data.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-data.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-savings-clients.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-savings-gateway.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cr-003.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pl-target.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-argocd.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pl-t1.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-007.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-freshdesk.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-m365.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-dwh-finance.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-enterprise.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-sap-group.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-trade.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-recon-euc.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-plan-engine.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-case-evidence.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-support.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/vs-cash-to-savings.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-retire-before-add.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-022.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-ea-repository.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-010.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-reporting-hub.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-idv.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-001.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-clearing-positions-new.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-data-classified.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-order.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-savings-account.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-fix.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-position.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-012.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-support-workbench.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/drv-asset-safety.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-workplace.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-data-analytics.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-fewer-apps.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-execution-outage.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-website.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-position-keeping.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/business/value-streams.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-388
+docs/financial-services/bux/elements/risk-third-party.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-datadog.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-tax-errors.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-transfer-case.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-client-identity.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-finance.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-payments-hub.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/goal-resilient.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-model-portfolios.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-012.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-plan-oms.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-ledger-integrity.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-011.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-billing-ledger.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/vision/stakeholders.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-340
+docs/financial-services/bux/elements/app-data-platform.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gb-design-board.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-payment.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-discovery.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/roadmap/roadmap.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-903
+docs/financial-services/bux/elements/cap-fractional.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-cost-disclosure.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-tax-statement.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-lambda.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-runoff.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-payments.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-bux-app.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-contact-rate.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-004.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-ca-tax.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-risk-compliance.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-tier-subscription.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-appropriateness-versioning.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gb-change-board.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-securities-lending.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-006.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cr-001.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-hr.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-savings.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-risk-alert.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/vision/index.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-850
+_config/architectures/financial-services/bux/applications/applications.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-2157
+_config/architectures/financial-services/bux/technology/technology.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-619
+docs/financial-services/bux/elements/app-client-money-ledger.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-api-gateway.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-mobile-native.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-runoff.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/drv-cross-border.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-capability-ownership.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-ict-third-party.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-service-cloud.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/goal-savings.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/vs-first-investment.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-cro.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sa-asset.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-jenkins.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-mysql57.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/business/organization.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-171
+docs/financial-services/bux/elements/tech-python.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-tiers.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-crypto-ledger.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-ops-workbench.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cr-002.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-braze.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-rabbitmq.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-logs-soc.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-snowflake.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-capacity.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-abn-landing-zone.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-architecture.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/preliminary/index.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-869
+docs/financial-services/bux/elements/cap-custody.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-frac-pos.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pl-t2.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-client-service.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-regulatory-record.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-withdrawal.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/applications/index.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-949
+docs/financial-services/bux/elements/adr-002.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gb-group-integration.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-003.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-onboarding.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-psp.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-evidence-archive.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-fractional-engine.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-support-desk-exit.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-clearing-ca.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/obj-auto-recon.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-investing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-fractional-allocation.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-elk.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-005.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-market-data.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-lending-agent.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-pay-ledger.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-ledger-treasury.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/goal-clear-investing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/drv-savings.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-tax-countries.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-risk-compliance.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-sftp.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-009.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-transaction-monitoring.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-tariff-master.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-exec-frac.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/governance/risks.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-252
+docs/financial-services/bux/elements/if-onb-idv.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-cost-engine.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-security-ops.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-tariff-master.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-cto.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-tax-record.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-batch-exec.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-client-ops.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-okta.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-portfolio-service.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-oms-cost.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-abn-savings-ledger.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-clearing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/vs-resolve-issue.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-excel-euc.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-013.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-accounting.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-instrument.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-coo.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-execution.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-standard-platforms.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-payments-ops.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-recon-decommission.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-onboarding.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-008.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-corporate-actions.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/adr-003.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/pr-privacy-by-design.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-data-lead.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-unsupported-tech.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/vs-transfer-in.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-product-eng.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-kyc-record.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-bff-portfolio.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-order-mgmt.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-007.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-ciso.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-transfer-desk.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-entra.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-people.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-pay-tm.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/gap-reporting-manual.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/roadmap/index.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-906
+docs/financial-services/bux/elements/de-support-case.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-interest-ledger.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-clearing-platform.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-savings-scale.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/preliminary/governance.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-241
+docs/financial-services/bux/elements/app-sec-lending.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-wordpress.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-subscription-legacy.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/start/index.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-1654
+docs/financial-services/bux/elements/cap-engineering-platform.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-mifir-reporting.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-events-dp.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/drv-group-integration.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-operations.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-oms-archive.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-client-master.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-eks.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-ledger-gl.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-redshift.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-execution-replatform.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/wp-legacy-hosting-exit.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-data-sharing.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-records-archive.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-execution-quality.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-finance.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-group-finance.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-005.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/if-plan-pay.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/de-credential.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/sh-cfo.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-commercial.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-oms.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/drv-regulation.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-trading-team.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-client-bff.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/cap-proposition.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/org-platform.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/tech-kms.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/app-tax-engine.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+_config/architectures/financial-services/bux/data/data-entities.json
+  s_27f68ae2964432::t_0008a99e8952c0 1-723
+docs/financial-services/bux/elements/pr-api-event.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/risk-recon-keyperson.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+docs/financial-services/bux/elements/req-020.html
+  s_27f68ae2964432::t_0008a99e8952c0 1-863
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3e1b8c64403c7a8191506cfbbee7e7ec3d0b0345",
+  "prompts": {},
+  "sessions": {
+    "s_27f68ae2964432": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f2e474cc-5295-48c4-bf9d-2b3788009081",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zeljko Obrenovic <zeljkoobrenovic@yahoo.com>"
+    }
+  }
+}
