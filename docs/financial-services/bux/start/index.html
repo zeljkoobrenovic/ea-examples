@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%230f172a'/><circle cx='16' cy='6' r='2.6' fill='%237c3aed'/><circle cx='26' cy='16' r='2.6' fill='%231d4ed8'/><circle cx='16' cy='26' r='2.6' fill='%23be185d'/><circle cx='6' cy='16' r='2.6' fill='%23b45309'/><circle cx='16' cy='16' r='3.4' fill='white'/></svg>">
+    <title>BUX</title>
+    <style>
+    /* Shared design tokens for all generated pages.
+       Canonical palette promoted from the evidence-explorer page, plus the
+       de-facto grays/blues already used across templates. New CSS should use
+       these instead of hex literals; existing literals migrate opportunistically. */
+    :root {
+        /* surfaces */
+        --bg: #f6f8fb;
+        --panel: #ffffff;
+        --surface: #f8fafc;
+        --surface-muted: #eef2f7;
+        --surface-fallback: #f8fafc;
+
+        /* text */
+        --ink: #1f2430;
+        --ink-soft: #5b6472;
+        --muted: #6b7280;
+        --muted-strong: #8a94a6;
+
+        /* lines and borders */
+        --line: #e5e7eb;
+        --line-strong: #d1d5db;
+        --group-border: #d8e0ea;
+
+        /* accent */
+        --accent: #2563eb;
+        --accent-ink: #1d4ed8;
+        --accent-soft: #eff4ff;
+        --accent-line: #c9dbff;
+        --highlight-color: #dbeafe;
+
+        /* shape and depth */
+        --radius: 14px;
+        --radius-sm: 10px;
+        --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 18px rgba(16, 24, 40, 0.06);
+        --shadow-hover: 0 2px 6px rgba(16, 24, 40, 0.08), 0 14px 30px rgba(16, 24, 40, 0.12);
+        --card-shadow: rgba(0, 0, 0, 0.15) 0px 2px 8px;
+    }
+</style>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Ubuntu:400,500,700&display=swap">
+    <style>
+        :root {
+            --sidebar-width: 310px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: Ubuntu, Optima, Segoe, Segoe UI, Candara, Calibri, Arial, sans-serif;
+            color: var(--ink);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+        }
+
+        .shell {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* ---------- sidebar ---------- */
+
+        .sidebar {
+            flex: 0 0 var(--sidebar-width);
+            width: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: var(--panel);
+            border-right: 1px solid var(--line);
+            transition: margin-left 0.18s ease;
+        }
+
+        .shell.sidebar-hidden .sidebar {
+            margin-left: calc(-1 * var(--sidebar-width));
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 14px 10px;
+            border: 0;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .sidebar-brand img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 3px;
+            background: white;
+            flex: none;
+        }
+
+        .sidebar-brand span {
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.25;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .sidebar-brand:hover span {
+            color: var(--accent-ink);
+        }
+
+        .sidebar-search {
+            padding: 2px 12px 8px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 34px;
+            padding: 0 54px 0 32px;
+            border: 1px solid var(--line-strong);
+            border-radius: 8px;
+            font: inherit;
+            font-size: 14px;
+            background: var(--surface);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            width: 14px;
+            height: 14px;
+            color: var(--muted);
+        }
+
+        .search-hint {
+            position: absolute;
+            right: 8px;
+            top: 7px;
+            font-size: 11px;
+            color: var(--muted);
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            padding: 1px 6px;
+            background: white;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 6px;
+            top: 5px;
+            border: 0;
+            background: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 2px 6px;
+        }
+
+        .sidebar-tools {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--muted);
+            min-height: 18px;
+        }
+
+        .link-button {
+            border: 0;
+            background: none;
+            padding: 0 2px;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .link-button:hover, .link-button:focus-visible {
+            color: var(--accent-ink);
+            text-decoration: underline;
+        }
+
+        .sidebar-tree {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2px 8px 24px;
+            border-top: 1px solid var(--line);
+        }
+
+        .nav-section {
+            margin-top: 6px;
+        }
+
+        .nav-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 7px;
+        }
+
+        .nav-toggle:hover {
+            background: var(--surface-muted);
+        }
+
+        .nav-toggle:focus-visible, .nav-item:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+        }
+
+        .chevron {
+            flex: none;
+            width: 10px;
+            height: 10px;
+            color: var(--muted-strong);
+            transition: transform 0.12s ease;
+        }
+
+        [aria-expanded="true"] > .chevron {
+            transform: rotate(90deg);
+        }
+
+        .nav-category {
+            margin: 16px 6px 2px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted-strong);
+        }
+
+        .nav-category:first-child {
+            margin-top: 10px;
+        }
+
+        .nav-item.nav-single {
+            margin-top: 6px;
+            padding: 7px 6px 7px 24px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .nav-item.nav-single img {
+            width: 22px;
+            height: 22px;
+        }
+
+        .nav-section-header {
+            padding: 7px 6px;
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .nav-section-header img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            flex: none;
+        }
+
+
+        .nav-label {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .count {
+            flex: none;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--muted);
+            background: var(--surface-muted);
+            border-radius: 999px;
+            padding: 1px 7px;
+        }
+
+        .nav-body[hidden] {
+            display: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 8px 4px 34px;
+            border-radius: 7px;
+            font-size: 13px;
+            color: var(--ink-soft);
+            line-height: 1.3;
+        }
+
+
+        .nav-item img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            border-radius: 4px;
+            flex: none;
+        }
+
+        .nav-item:hover {
+            background: var(--accent-soft);
+            color: var(--accent-ink);
+        }
+
+        .nav-item.active {
+            background: var(--highlight-color);
+            color: var(--accent-ink);
+            font-weight: 500;
+        }
+
+        .nav-item.overview {
+            color: var(--muted);
+        }
+
+        /* A thin rule separates a section's overview pages from its item pages. */
+        .nav-item.overview + .nav-item:not(.overview) {
+            margin-top: 4px;
+            box-shadow: inset 0 1px 0 var(--line);
+        }
+
+        .nav-item mark {
+            background: #fde68a;
+            color: inherit;
+            border-radius: 2px;
+        }
+
+        .nav-group {
+            margin: 6px 8px 2px 34px;
+            font-size: 10.5px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--muted-strong);
+        }
+
+        .nav-empty {
+            padding: 18px 10px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* ---------- main ---------- */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 46px;
+            padding: 0 12px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .icon-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 30px;
+            min-width: 30px;
+            padding: 0 8px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            background: none;
+            color: var(--ink-soft);
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .icon-button:hover, .icon-button:focus-visible {
+            background: var(--surface-muted);
+            border-color: var(--line);
+            color: var(--accent-ink);
+        }
+
+        .icon-button svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .topbar-title {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--muted);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .topbar-title strong {
+            color: var(--ink);
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .view {
+            flex: 1;
+            min-height: 0;
+            padding-top: 12px;
+        }
+
+        .view[hidden] {
+            display: none;
+        }
+
+        #frameView iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background: white;
+        }
+
+        #homeView {
+            overflow-y: auto;
+            padding: 32px 36px 60px;
+        }
+
+        .home {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        /* Optional domain overview illustration (start/media/domain-overview.*). */
+        .overview-figure {
+            margin: -20px 0 44px;
+        }
+
+        .overview-figure a {
+            display: block;
+        }
+
+        .overview-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: white;
+        }
+
+        .hero-logo {
+            width: 202px;
+            height: 202px;
+            object-fit: contain;
+            flex: none;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 10px;
+            background: white;
+        }
+
+        .hero h1 {
+            margin: 0 0 8px;
+            font-size: 52px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .domain-description {
+            font-size: 16px;
+            line-height: 1.55;
+            color: var(--ink-soft);
+            overflow-wrap: anywhere;
+        }
+
+        .domain-description.clamped #domain-description {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .domain-description a {
+            color: var(--accent-ink);
+            text-decoration: underline;
+        }
+
+        .app-tab-title {
+            margin: 0 0 12px;
+            font-size: 13px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .app-group {
+            margin-bottom: 26px;
+        }
+
+        .app-group-title {
+            margin: 0 0 10px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--ink-soft);
+            text-transform: capitalize;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .app {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 18px 14px 16px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--panel);
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.15s ease, transform 0.15s ease;
+        }
+
+        .app:hover, .app:focus-visible {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .app img {
+            width: 84px;
+            height: 84px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            filter: grayscale(100%);
+            transition: filter 0.15s ease;
+        }
+
+        .app:hover img, .app:focus-visible img {
+            filter: none;
+        }
+
+        .app .name {
+            font-weight: 700;
+            font-size: 15px;
+            color: #5009DC;
+        }
+
+        .app .source {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .app .description {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.45;
+            margin-top: 6px;
+        }
+
+        .app-counts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .app-count {
+            font-size: 12px;
+            color: var(--accent-ink);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-line);
+            border-radius: 999px;
+            padding: 2px 10px;
+        }
+
+        .app-count strong {
+            font-weight: 700;
+        }
+
+        .backdrop {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                position: fixed;
+                z-index: 20;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                max-width: 88vw;
+                box-shadow: var(--shadow-hover);
+                margin-left: 0;
+            }
+
+            .shell:not(.sidebar-open) .sidebar {
+                margin-left: calc(-1 * var(--sidebar-width) - 20px);
+            }
+
+            .shell.sidebar-open .backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 10;
+                background: rgba(15, 23, 42, 0.3);
+            }
+
+            #homeView {
+                padding: 20px 16px 40px;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+
+            .hero-logo {
+                width: 84px;
+                height: 84px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .topbar .label {
+                display: none;
+            }
+        }
+    </style>
+    <style>
+        /* ---------- EA additions to the productscape shell ---------- */
+        .sidebar-brand .brand-logo, .hero-logo {
+            display: flex; align-items: center; justify-content: center; flex: none;
+            border: 1px solid var(--line); background: white;
+        }
+        .sidebar-brand .brand-logo { width: 38px; height: 38px; border-radius: 9px; padding: 4px; }
+        .sidebar-brand .brand-logo svg { width: 100%; height: 100%; }
+        .hero-logo { width: 202px; height: 202px; border-radius: 20px; padding: 26px; }
+        .hero-logo svg { width: 100%; height: 100%; }
+        .nav-letter {
+            flex: none; min-width: 26px; text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted);
+            border: 1px solid var(--line-strong); border-radius: 5px; padding: 0 3px; line-height: 16px;
+        }
+        .org-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-top: 12px; }
+        .org-meta b { color: var(--ink); font-weight: 500; }
+        .org-meta a { color: var(--accent-ink); }
+        .disclaimer {
+            border-left: 3px solid #d97706; background: #fffbeb; padding: 10px 14px; border-radius: 0 10px 10px 0;
+            font-size: 13px; color: #78350f; line-height: 1.5; margin: -28px 0 30px;
+        }
+        .overview-panel {
+            display: grid; grid-template-columns: minmax(320px, 480px) minmax(0, 1fr); gap: 28px; align-items: center;
+            border: 1px solid var(--line); border-radius: var(--radius); background: white; padding: 22px 26px; margin: 0 0 40px;
+        }
+        @media (max-width: 1100px) { .overview-panel { grid-template-columns: 1fr; } }
+        .adm { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; }
+        .adm a { cursor: pointer; }
+        .adm a:hover circle.node { stroke-width: 5; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18)); }
+        .adm text { font-family: Ubuntu, Arial, sans-serif; pointer-events: none; }
+        .panel-label { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+        .vision-quote { font-size: 21px; line-height: 1.4; margin: 0 0 10px; color: var(--ink); }
+        .vision-summary { font-size: 14px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 12px; }
+        .text-link { color: var(--accent-ink); font-size: 13px; }
+        .text-link:hover { text-decoration: underline; }
+        .layer-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; margin: 22px 0 8px; }
+        .layer-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-soft); }
+        .layer-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .layer-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+        .app .app-icon { width: 84px; height: 84px; margin-bottom: 12px; color: #111827; filter: grayscale(100%); transition: filter 0.15s ease; }
+        .app:hover .app-icon, .app:focus-visible .app-icon { filter: none; }
+        .app .app-icon svg { width: 100%; height: 100%; }
+        .app-group-title { text-transform: none; }
+        .hero h1 { font-weight: 400; }
+        .app .phase { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+        .footer-note { margin-top: 40px; color: var(--muted-strong); font-size: 12px; }
+    </style>
+</head>
+<body>
+<div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Architecture navigation">
+        <button class="sidebar-brand" type="button" id="brand" title="Overview">
+            <span class="brand-logo" id="brandLogo"></span>
+            <span>BUX</span>
+        </button>
+        <div class="sidebar-search" id="search_container">
+            <div class="search-box">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="7" cy="7" r="5"/>
+                    <path d="M11 11l4 4"/>
+                </svg>
+                <input id="filter_all" type="search" placeholder="Search views and elements..." autocomplete="off"
+                       aria-label="Search views and elements" aria-controls="sidebarTree">
+                <span class="search-hint" id="searchHint" aria-hidden="true">/</span>
+                <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden>&times;</button>
+            </div>
+            <div class="sidebar-tools">
+                <span id="summary_all" aria-live="polite"></span>
+                <span>
+                    <button class="link-button" type="button" id="expandAll">expand all</button>
+                    &middot;
+                    <button class="link-button" type="button" id="collapseAll">collapse all</button>
+                </span>
+            </div>
+        </div>
+        <nav class="sidebar-tree" id="sidebarTree"></nav>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+
+    <div class="main">
+        <header class="topbar">
+            <button class="icon-button" type="button" id="sidebarToggle" aria-controls="sidebar"
+                    aria-label="Toggle navigation" title="Toggle navigation">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M2 4h12M2 8h12M2 12h12"/>
+                </svg>
+            </button>
+            <div class="topbar-title" id="topbarTitle"></div>
+            <button class="icon-button" type="button" id="homeButton" hidden title="Back to overview">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M2 8l6-5 6 5M4 7v6h8V7"/>
+                </svg>
+                <span class="label">Overview</span>
+            </button>
+            <a class="icon-button" id="openExternal" href="#" target="_blank" hidden title="Open page in a new tab">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M9 2h5v5M14 2L7 9M12 10v4H2V4h4"/>
+                </svg>
+                <span class="label">New tab</span>
+            </a>
+        </header>
+
+        <section class="view" id="homeView">
+            <div class="home">
+                <div class="hero">
+                    <div class="hero-logo" id="heroLogo"></div>
+                    <div>
+                        <h1>BUX</h1>
+                        <div class="domain-description clamped" id="descriptionContainer">
+                            <span id="domain-description">An illustrative TOGAF-style enterprise architecture for BUX, the Amsterdam-based neobroker owned by ABN AMRO: architecture vision, capability map, data and application portfolio, technology standards, a 2027-2029 &#x27;One Group, One BUX&#x27; integration roadmap and governance. Systems, vendors, programmes and decisions are invented for illustration.</span>
+                            <button id="domain-description-toggle" class="link-button" type="button"
+                                    aria-expanded="false" aria-controls="domain-description" hidden>more</button>
+                        </div>
+                        <div class="org-meta" id="orgMeta"></div>
+                    </div>
+                </div>
+                <div id="overviewFigure"></div>
+                <div id="disclaimer"></div>
+                <div class="overview-panel">
+                    <svg class="adm" id="adm" viewBox="0 0 520 540" role="img" aria-label="TOGAF Architecture Development Method cycle"></svg>
+                    <div>
+                        <div id="visionCard"></div>
+                        <div class="layer-bar" id="layerBar"></div>
+                        <div class="layer-legend" id="layerLegend"></div>
+                    </div>
+                </div>
+                <div id="appGroups"></div>
+                <div id="footer"></div>
+            </div>
+        </section>
+
+        <section class="view" id="frameView" hidden>
+            <iframe id="pageFrame" title="Selected page"></iframe>
+        </section>
+    </div>
+</div>
+
+<script src="../repository.js"></script>
+<script>
+    /* Shared enterprise-architecture helpers. Reads window.EA_REPOSITORY, written
+       by the generator into <architecture>/repository.js. Pages live one folder
+       below the architecture root, so links use the '../' prefix. */
+    const EA = (() => {
+        const R = window.EA_REPOSITORY || {elements: [], relations: [], metamodel: {}, sources: {}, architecture: {}};
+        const mm = R.metamodel;
+        const ROOT = '../';
+        const index = (list, key = 'id') => Object.fromEntries((list || []).map(item => [item[key], item]));
+        const types = index(mm.elementTypes);
+        const layers = index(mm.layers);
+        const relationTypes = index(mm.relationTypes);
+        const sections = index(mm.sections);
+        const byId = index(R.elements);
+        const outgoing = {};
+        const incoming = {};
+        R.relations.forEach(rel => {
+            (outgoing[rel.source] = outgoing[rel.source] || []).push(rel);
+            (incoming[rel.target] = incoming[rel.target] || []).push(rel);
+        });
+
+        // Optional Gemini illustrations published by the build (see eascapes.py images).
+        const MEDIA = Object.assign({overview: null, plateaus: {}, icons: {}}, R.media || {});
+        function mediaIcon(id, className = 'media-icon') {
+            const item = (MEDIA.icons || {})[id];
+            return item ? `<img class="${className}" src="${ROOT}${esc(item.src)}" alt="" loading="lazy">` : '';
+        }
+        const mediaSrc = item => item ? ROOT + item.src : '';
+
+
+        const COLORS = {
+            time: {tolerate: '#d97706', invest: '#16a34a', migrate: '#2563eb', eliminate: '#dc2626'},
+            lifecycle: {planned: '#7c3aed', active: '#16a34a', 'phasing-out': '#d97706', retired: '#9ca3af'},
+            standardStatus: {emerging: '#7c3aed', standard: '#16a34a', containment: '#d97706', retired: '#dc2626'},
+            importance: {high: '#b91c1c', medium: '#d97706', low: '#94a3b8'},
+            investment: {invest: '#16a34a', maintain: '#2563eb', divest: '#dc2626'},
+            classification: {public: '#16a34a', internal: '#2563eb', confidential: '#d97706', restricted: '#dc2626'},
+            criticality: {'mission-critical': '#b91c1c', 'business-critical': '#ea580c', 'business-operational': '#2563eb', administrative: '#94a3b8'},
+            kind: {custom: '#7c3aed', cots: '#2563eb', saas: '#0891b2', 'open-source': '#16a34a', platform: '#475569'},
+            hosting: {'on-premises': '#78716c', 'private-cloud': '#2563eb', 'public-cloud': '#0891b2', saas: '#7c3aed', hybrid: '#d97706', edge: '#16a34a'},
+            workPackageStatus: {proposed: '#94a3b8', approved: '#2563eb', 'in-progress': '#d97706', done: '#16a34a', 'on-hold': '#dc2626'},
+            decisionStatus: {proposed: '#d97706', accepted: '#16a34a', superseded: '#94a3b8', rejected: '#dc2626'},
+            priority: {must: '#b91c1c', should: '#d97706', could: '#2563eb', wont: '#94a3b8'},
+            requirementStatus: {proposed: '#94a3b8', agreed: '#2563eb', realized: '#16a34a', deferred: '#d97706'},
+            riskStatus: {open: '#dc2626', mitigating: '#d97706', accepted: '#2563eb', closed: '#16a34a'},
+            changeRequestStatus: {submitted: '#94a3b8', assessed: '#2563eb', approved: '#16a34a', rejected: '#dc2626', implemented: '#0f766e'},
+            gapKind: {new: '#16a34a', enhance: '#2563eb', retire: '#dc2626', consolidate: '#d97706', replace: '#7c3aed'},
+            plateauKind: {baseline: '#64748b', transition: '#2563eb', target: '#16a34a'},
+            principleDomain: {business: '#b45309', data: '#0f766e', application: '#1d4ed8', technology: '#15803d', security: '#b91c1c'},
+            driverKind: {external: '#7c3aed', internal: '#0891b2'},
+        };
+        // Heatmaps use the soft productscape palette with dark text.
+        const SCALE = ['#f4cccc', '#fce5cd', '#fff2cc', '#d9ead3', '#b6d7a8'];
+        // Blend a vocabulary colour towards white for large filled areas.
+        function tint(hex, amount = 0.3) {
+            const n = parseInt(String(hex).replace('#', ''), 16);
+            if (Number.isNaN(n)) return hex;
+            const mix = c => Math.round(255 - (255 - c) * amount);
+            return '#' + [n >> 16 & 255, n >> 8 & 255, n & 255].map(mix).map(c => c.toString(16).padStart(2, '0')).join('');
+        }
+
+        function esc(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+        }
+        const el = id => byId[id];
+        const ofType = type => R.elements.filter(e => e.type === type);
+        const typeOf = id => types[(byId[id] || {}).type] || {};
+        const layerOf = id => layers[typeOf(id).layer] || {color: '#475569', soft: '#f1f5f9'};
+        const url = id => ROOT + 'elements/' + encodeURIComponent(id) + '.html';
+        const prop = (id, name, fallback = '') => ((byId[id] || {}).props || {})[name] ?? fallback;
+
+        function layerVars(id) {
+            const layer = layerOf(id);
+            return `--layer:${layer.color};--layer-soft:${layer.soft}`;
+        }
+
+        function chip(id, label) {
+            const element = byId[id];
+            if (!element) return `<span class="el-chip" title="unknown">${esc(id)}</span>`;
+            return `<a class="el-chip" style="${layerVars(id)}" href="${url(id)}" title="${esc(typeOf(id).name + ': ' + element.name)}">${esc(label || element.name)}</a>`;
+        }
+        const chips = ids => (ids || []).map(id => chip(id)).join('') || '<span class="muted small">none</span>';
+        const link = (id, label) => byId[id] ? `<a class="el-link" href="${url(id)}">${esc(label || byId[id].name)}</a>` : esc(id);
+
+        function pill(vocab, value, label) {
+            if (value === undefined || value === null || value === '') return '';
+            const color = (COLORS[vocab] || {})[value] || '#64748b';
+            return `<span class="pill" style="--pill:${color}">${esc(label || value)}</span>`;
+        }
+        const color = (vocab, value) => (COLORS[vocab] || {})[value] || '#94a3b8';
+        const scaleColor = (value, max = 5) => SCALE[Math.max(0, Math.min(SCALE.length - 1, Math.round((value - 1) / (max - 1) * (SCALE.length - 1))))];
+
+        function typeBadge(typeId) {
+            const type = types[typeId] || {};
+            const layer = layers[type.layer] || {};
+            return `<span class="type-badge" style="--layer:${layer.color}">${esc(type.name || typeId)}</span>`;
+        }
+
+        // Relations: rels(id, {dir: 'out'|'in', type, targetType}) -> [{rel, other}]
+        function rels(id, options = {}) {
+            const dir = options.dir || 'out';
+            const list = (dir === 'out' ? outgoing[id] : incoming[id]) || [];
+            return list.filter(rel => !options.type || rel.type === options.type)
+                .map(rel => ({rel, other: dir === 'out' ? rel.target : rel.source}))
+                .filter(item => !options.otherType || (byId[item.other] || {}).type === options.otherType);
+        }
+        const targets = (id, type, otherType) => rels(id, {dir: 'out', type, otherType}).map(r => r.other);
+        const sources = (id, type, otherType) => rels(id, {dir: 'in', type, otherType}).map(r => r.other);
+        const source = file => R.sources[file] || {};
+
+        function legend(vocab, values, labels = {}, tinted = false) {
+            const items = values || Object.keys(COLORS[vocab] || {});
+            return '<div class="legend">' + items.map(v => `<span><i style="background:${tinted ? tint(color(vocab, v)) : color(vocab, v)}"></i>${esc(labels[v] || v)}</span>`).join('') + '</div>';
+        }
+
+        function phaseLetters(sectionId) {
+            const section = sections[sectionId];
+            if (!section) return '';
+            const phases = mm.phases.filter(p => section.phaseIds.includes(p.id));
+            return [...new Set(phases.map(p => p.letter))].join('/');
+        }
+        const SECTION_LAYER = {preliminary: 'preliminary', vision: 'motivation', business: 'business', data: 'data',
+            applications: 'application', technology: 'technology', roadmap: 'migration', governance: 'governance'};
+        const sectionColor = id => (layers[SECTION_LAYER[id]] || {}).color || '#475569';
+
+        const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0f172a"/>' +
+            [0, 1, 2, 3, 4, 5, 6, 7].map(i => {
+                const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+                return `<circle cx="${(16 + Math.cos(a) * 10).toFixed(1)}" cy="${(16 + Math.sin(a) * 10).toFixed(1)}" r="2.6" fill="${['#475569', '#7c3aed', '#b45309', '#0f766e', '#1d4ed8', '#15803d', '#be185d', '#c2410c'][i]}"/>`;
+            }).join('') + '<circle cx="16" cy="16" r="3.4" fill="#fff"/></svg>';
+
+        // Line icons in the spirit of the productscape icon set, one per section.
+        const ICON_PATHS = {
+            start: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="1.6"/><circle cx="20.5" cy="12" r="1.6"/><circle cx="12" cy="20.5" r="1.6"/><circle cx="3.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="2.6"/>',
+            preliminary: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/>',
+            vision: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="M12 12l8-8M17 4h3v3"/>',
+            business: '<rect x="3" y="7.5" width="18" height="13" rx="1.5"/><path d="M8.5 7.5V4.5h7v3M3 13h18M10.5 13v2h3v-2"/>',
+            data: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+            applications: '<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19"/><circle cx="5.3" cy="6.3" r=".5"/><circle cx="7.3" cy="6.3" r=".5"/><rect x="5.5" y="11" width="5.5" height="6"/><path d="M13.5 12h5M13.5 14.5h5M13.5 17h3"/>',
+            technology: '<rect x="3.5" y="3" width="17" height="5.5" rx="1"/><rect x="3.5" y="9.3" width="17" height="5.5" rx="1"/><rect x="3.5" y="15.6" width="17" height="5.5" rx="1"/><path d="M7 5.8h.01M7 12h.01M7 18.4h.01M11 5.8h6M11 12h6M11 18.4h6"/>',
+            roadmap: '<path d="M4 21V3.5M4 4h12l-2.5 3.5L16 11H4"/><path d="M9 21c0-3 3-3 3-6s5-2 7-2"/><circle cx="19.5" cy="13" r="1.5"/>',
+            governance: '<path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+        };
+        function iconSvg(name, color = '#111827') {
+            return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ICON_PATHS.start}</svg>`;
+        }
+        const iconUri = (name, color) => 'data:image/svg+xml,' + encodeURIComponent(iconSvg(name, color));
+        const logoUri = () => 'data:image/svg+xml,' + encodeURIComponent(LOGO);
+
+        // Productscape-style section navigation: plain links, the active one as a soft pill.
+        function renderNav(active) {
+            const nav = document.getElementById('ea-nav');
+            if (!nav) return;
+            nav.innerHTML = '<nav class="site-nav" aria-label="Architecture sections">' +
+                `<a href="${ROOT}start/index.html">Home</a>` + mm.sections.map(section =>
+                    `<a${section.id === active ? ' class="active" aria-current="page"' : ''} href="${ROOT}${section.file}" title="Phase ${esc(phaseLetters(section.id))}">${esc(section.name)}</a>`).join('') +
+                '</nav>';
+        }
+
+        function hero({section, title, subtitle, stats, icon, badge}) {
+            const phases = mm.phases.filter(p => (sections[section] || {phaseIds: []}).phaseIds.includes(p.id));
+            const eyebrow = badge || phases.map(p => `Phase ${p.letter === 'P' ? 'Preliminary' : p.letter === 'R' ? 'Requirements' : p.letter}`).filter((v, i, a) => a.indexOf(v) === i).join(' · ');
+            const purpose = subtitle || phases.map(p => p.purpose).join(' ');
+            const statHtml = (stats || []).map(([value, label]) => `<span class="stat"><b>${esc(value)}</b> ${esc(label)}</span>`).join('');
+            return `<div class="hero-icon">${icon || iconSvg(section)}</div>` +
+                `<div class="hero-copy"><span class="page-type-badge">${esc(eyebrow)}</span>` +
+                `<h1>${esc(title)}</h1><p class="subtitle">${esc(purpose)}</p>` +
+                (statHtml ? `<div class="stat-strip">${statHtml}</div>` : '') + '</div>';
+        }
+
+        // Sortable, filterable table. columns: [{label, value(row) -> sortable, html(row) -> cell html}]
+        function table(target, columns, rows, options = {}) {
+            const container = typeof target === 'string' ? document.getElementById(target) : target;
+            let sortIndex = options.sortIndex ?? -1;
+            let ascending = true;
+            let query = '';
+            const id = 'tbl_' + Math.random().toString(36).slice(2);
+            container.innerHTML = (options.search === false ? '' :
+                `<div class="toolbar"><input type="search" id="${id}_q" placeholder="Filter ${esc(options.noun || 'rows')}..."><span class="muted small" id="${id}_n"></span>${options.toolbar || ''}</div>`) +
+                `<div class="table-wrap"><table class="ea-table"><thead><tr>${columns.map((c, i) =>
+                    `<th class="${c.value ? 'sortable' : ''}" data-i="${i}" style="${c.width ? 'width:' + c.width : ''}">${esc(c.label)}</th>`).join('')}</tr></thead><tbody id="${id}_b"></tbody></table></div>`;
+            const body = document.getElementById(id + '_b');
+            const text = row => columns.map(c => c.value ? String(c.value(row)) : '').join(' ').toLowerCase() + ' ' + (options.text ? options.text(row) : '');
+            function draw() {
+                let list = rows.filter(row => !query || text(row).includes(query));
+                if (sortIndex >= 0 && columns[sortIndex].value) {
+                    const v = columns[sortIndex].value;
+                    list = [...list].sort((a, b) => {
+                        const x = v(a), y = v(b);
+                        const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y));
+                        return ascending ? r : -r;
+                    });
+                }
+                body.innerHTML = list.map(row => '<tr>' + columns.map(c => `<td>${c.html ? c.html(row) : esc(c.value(row))}</td>`).join('') + '</tr>').join('') ||
+                    `<tr><td colspan="${columns.length}" class="muted">Nothing matches.</td></tr>`;
+                const counter = document.getElementById(id + '_n');
+                if (counter) counter.textContent = `${list.length} of ${rows.length}`;
+            }
+            container.querySelectorAll('th.sortable').forEach(th => th.addEventListener('click', () => {
+                const i = Number(th.dataset.i);
+                ascending = sortIndex === i ? !ascending : true;
+                sortIndex = i;
+                draw();
+            }));
+            const input = document.getElementById(id + '_q');
+            if (input) input.addEventListener('input', () => { query = input.value.trim().toLowerCase(); draw(); });
+            draw();
+        }
+
+        // Cross-reference matrix. rows/cols: [{id, group?}]; cell(rowId, colId) -> {text, color} | null
+        function matrix(target, rows, cols, cell, options = {}) {
+            const container = typeof target === 'string' ? document.getElementById(target) : target;
+            let lastGroup = null;
+            const head = '<thead><tr><th style="position:sticky;left:0;z-index:3;background:#fff"></th>' +
+                cols.map(c => `<th title="${esc((byId[c.id] || {}).name || c.id)}"><div><a href="${url(c.id)}">${esc(c.label || (byId[c.id] || {}).name || c.id)}</a></div></th>`).join('') + '</tr></thead>';
+            const body = rows.map(r => {
+                let groupRow = '';
+                if (r.group !== undefined && r.group !== lastGroup) {
+                    lastGroup = r.group;
+                    groupRow = `<tr><th class="group" colspan="${cols.length + 1}">${esc(r.group)}</th></tr>`;
+                }
+                const cells = cols.map(c => {
+                    const value = cell(r.id, c.id);
+                    return value ? `<td class="on" style="background:${value.color || 'var(--accent)'}" title="${esc(((byId[r.id] || {}).name || r.id) + ' × ' + ((byId[c.id] || {}).name || c.id) + (value.title ? ': ' + value.title : ''))}">${esc(value.text || '')}</td>` : '<td></td>';
+                }).join('');
+                return groupRow + `<tr><th style="padding-left:${10 + (r.indent || 0) * 14}px"><a href="${url(r.id)}" title="${esc((byId[r.id] || {}).name)}">${esc(r.label || (byId[r.id] || {}).name || r.id)}</a></th>${cells}</tr>`;
+            }).join('');
+            container.innerHTML = (options.caption ? `<p class="lead">${options.caption}</p>` : '') +
+                `<div class="matrix-wrap"><table class="matrix">${head}<tbody>${body}</tbody></table></div>`;
+        }
+
+        function setText(id, value) {
+            const node = document.getElementById(id);
+            if (node) node.innerHTML = value;
+        }
+
+        function footer() {
+            const a = R.architecture;
+            const parts = [`Built ${esc(a.buildDate || '')} with ea-factory`, `version ${esc(a.version || '-')}`, `status ${esc(a.status || '-')}`];
+            return `<div class="footer-note">${parts.join(' · ')}${a.disclaimer ? '<br>' + esc(a.disclaimer) : ''}</div>`;
+        }
+
+        // A tab hash (#risks) can also match a content element's id; keep the page at
+        // its header instead of jumping to that element.
+        const isTabHash = () => location.hash && document.getElementById('tab_' + location.hash.slice(1));
+        window.addEventListener('load', () => { if (isTabHash()) setTimeout(() => window.scrollTo(0, 0), 0); });
+        window.addEventListener('hashchange', () => { if (isTabHash()) window.scrollTo(0, 0); });
+
+        return {R, mm, types, layers, relationTypes, sections, byId, el, ofType, typeOf, layerOf, layerVars, url, prop,
+            esc, chip, chips, link, pill, color, scaleColor, typeBadge, rels, targets, sources, source, legend,
+            renderNav, hero, table, matrix, setText, footer, phaseLetters, sectionColor, LOGO, COLORS, ROOT,
+            SCALE, tint, iconSvg, iconUri, logoUri, ICON_PATHS, MEDIA, mediaIcon, mediaSrc};
+    })();
+</script>
+
+<script>
+    const SECTION_VIEWS = {"preliminary": [{"id": "principles", "name": "Principles"}, {"id": "governance", "name": "Governance"}, {"id": "framework", "name": "Tailored ADM"}, {"id": "metamodel", "name": "Metamodel"}], "vision": [{"id": "vision", "name": "Vision & Scope"}, {"id": "motivation", "name": "Drivers & Goals"}, {"id": "objectives", "name": "Objectives"}, {"id": "stakeholders", "name": "Stakeholders"}], "business": [{"id": "capabilities", "name": "Capability Map"}, {"id": "value-streams", "name": "Value Streams"}, {"id": "organization", "name": "Organization"}, {"id": "support", "name": "Capability × Application"}], "data": [{"id": "entities", "name": "Data Entities"}, {"id": "crud", "name": "Application × Data (CRUD)"}, {"id": "relationships", "name": "Conceptual Model"}, {"id": "governance", "name": "Classification & Ownership"}], "applications": [{"id": "landscape", "name": "Landscape"}, {"id": "time", "name": "TIME Assessment"}, {"id": "integrations", "name": "Integrations"}, {"id": "catalogue", "name": "Catalogue"}], "technology": [{"id": "reference-model", "name": "Reference Model"}, {"id": "standards", "name": "Standards Lifecycle"}, {"id": "usage", "name": "Application × Technology"}], "roadmap": [{"id": "roadmap", "name": "Roadmap"}, {"id": "transitions", "name": "Transition Architectures"}, {"id": "gaps", "name": "Gap Analysis"}, {"id": "work-packages", "name": "Work Packages"}], "governance": [{"id": "decisions", "name": "Decisions"}, {"id": "requirements", "name": "Requirements"}, {"id": "risks", "name": "Risks"}, {"id": "compliance", "name": "Compliance"}, {"id": "changes", "name": "Change Requests"}]};
+    const A = EA.R.architecture;
+    const DOMAIN_NAME = document.title;
+    const SIDEBAR_HIDDEN_KEY = 'eascapes:start-sidebar-hidden';
+    const escapeHtml = EA.esc;
+    const count = type => EA.ofType(type).length;
+    const FALLBACK_ICON = EA.logoUri();
+
+    document.getElementById('brandLogo').innerHTML = EA.LOGO;
+    document.getElementById('heroLogo').innerHTML = EA.LOGO;
+
+    function storageGet(key, fallback) {
+        try {
+            const value = window.localStorage.getItem(key);
+            return value === null ? fallback : JSON.parse(value);
+        } catch (e) {
+            return fallback;
+        }
+    }
+
+    function storageSet(key, value) {
+        try {
+            window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+            // Storage can be unavailable (private windows, file:// in some browsers).
+        }
+    }
+
+    const isExternal = link => /^[a-z][a-z0-9+.-]*:/i.test(link) || link.startsWith('//');
+    const opensInline = link => !!link && !link.startsWith('#') && !isExternal(link) && !/(^|\/)start\/index\.html(#.*)?$/.test(link);
+
+    // ---------- build the navigation model ----------
+    // ADM phases: section page -> its views (tabs). Repository: element type -> its elements.
+
+    const phaseSections = EA.mm.sections.map(section => {
+        const phases = EA.mm.phases.filter(p => section.phaseIds.includes(p.id));
+        const views = SECTION_VIEWS[section.id] || [];
+        return {
+            id: 'phase/' + section.id,
+            category: 'ADM phases',
+            title: section.name,
+            letter: EA.phaseLetters(section.id),
+            tooltip: phases.map(p => p.name).join(' · '),
+            icon: EA.iconUri(section.id),
+            link: '../' + section.file,
+            groups: [{name: 'Views', items: views.map(view => ({
+                name: view.name, link: '../' + section.file + '#' + view.id, icon: EA.iconUri(section.id, '#6b7280'),
+                description: section.name,
+            }))}],
+        };
+    });
+
+    const typeSections = EA.mm.elementTypes.filter(type => count(type.id)).map(type => {
+        const layer = EA.layers[type.layer] || {};
+        const section = EA.sections[type.section];
+        const groups = {};
+        EA.ofType(type.id).forEach(element => {
+            const name = element.group || type.plural;
+            (groups[name] = groups[name] || []).push({
+                name: element.name, link: '../elements/' + encodeURIComponent(element.id) + '.html',
+                icon: EA.mediaSrc(EA.MEDIA.icons[element.id]) || EA.iconUri(type.section, layer.color),
+                description: type.name + ' ' + element.id + ' ' + (element.description || ''),
+            });
+        });
+        return {
+            id: 'type/' + type.id,
+            category: 'Repository',
+            title: type.plural,
+            tooltip: layer.name + ' layer',
+            icon: EA.iconUri(type.section, layer.color),
+            link: '../' + section.file + '#' + type.tab,
+            groups: Object.entries(groups).map(([name, items]) => ({name, items})),
+        };
+    });
+
+    const sections = [...phaseSections, ...typeSections].map(section => ({
+        ...section,
+        items: section.groups.flatMap(group => group.items.map(item => ({...item, groupName: group.name})))
+    }));
+    const allItems = [];
+    sections.forEach(section => {
+        section.items.forEach(item => {
+            item.section = section;
+            item.search = (item.name + ' ' + (item.description || '') + ' ' + item.groupName + ' ' + section.title).toLowerCase();
+            allItems.push(item);
+        });
+    });
+    const overviewItems = sections.map(section => ({name: section.title, link: section.link, section}));
+
+    // ---------- sidebar rendering ----------
+
+    const tree = document.getElementById('sidebarTree');
+    const filterInput = document.getElementById('filter_all');
+    // Sections start collapsed on every visit; only the open page's section is revealed.
+    const expanded = new Set();
+    const CHEVRON = '<svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5L7 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+    function highlight(text, query) {
+        if (!query) return escapeHtml(text);
+        const index = text.toLowerCase().indexOf(query);
+        if (index < 0) return escapeHtml(text);
+        return escapeHtml(text.slice(0, index)) + '<mark>' + escapeHtml(text.slice(index, index + query.length)) +
+            '</mark>' + escapeHtml(text.slice(index + query.length));
+    }
+
+    function itemHtml(item, query, extraClass) {
+        return '<a class="nav-item' + (extraClass || '') + '" href="' + escapeHtml(item.link) + '"' +
+            ' title="' + escapeHtml(item.groupName && item.groupName !== item.section.title ? item.groupName : '') + '">' +
+            '<img src="' + escapeHtml(item.icon || FALLBACK_ICON) + '" alt="" loading="lazy">' +
+            '<span class="nav-label">' + highlight(item.name, query) + '</span></a>';
+    }
+
+    function toggleHtml(section, count, isOpen) {
+        return '<button class="nav-toggle nav-section-header" type="button" data-toggle="' + escapeHtml(section.id) +
+            '" aria-expanded="' + isOpen + '" title="' + escapeHtml(section.tooltip || '') + '">' + CHEVRON +
+            '<img src="' + escapeHtml(section.icon) + '" alt="">' +
+            '<span class="nav-label">' + escapeHtml(section.title) + '</span>' +
+            (section.letter ? '<span class="nav-letter">' + escapeHtml(section.letter) + '</span>' : '<span class="count">' + count + '</span>') +
+            '</button>';
+    }
+
+    let lastCategory = '';
+
+    function categoryHtml(section) {
+        if (!section.category || section.category === lastCategory) return '';
+        lastCategory = section.category;
+        return '<div class="nav-category">' + escapeHtml(section.category) + '</div>';
+    }
+
+    function renderSidebar() {
+        lastCategory = '';
+        const query = filterInput.value.trim().toLowerCase();
+        let html = '';
+        let matches = 0;
+        if (!query) {
+            html += '<div class="nav-category">Start here</div>' +
+                '<a class="nav-item nav-single" href="#" data-home="1"><img src="' + EA.iconUri('start') + '" alt=""><span class="nav-label">ADM Overview</span></a>';
+        }
+        sections.forEach(section => {
+            const items = section.items.filter(item => !query || item.search.includes(query));
+            if (!items.length) return;
+            matches += items.length;
+            html += categoryHtml(section);
+            // While searching every section with a match is open; the remembered
+            // state returns when the search is cleared.
+            const sectionOpen = !!query || expanded.has(section.id);
+            html += '<div class="nav-section">' + toggleHtml(section, items.length, sectionOpen) +
+                '<div class="nav-body"' + (sectionOpen ? '' : ' hidden') + '>';
+            if (!query) {
+                html += itemHtml({name: 'Overview', link: section.link, icon: section.icon, section}, '', ' overview');
+            }
+            let lastGroup = '';
+            const grouped = section.groups.length > 1;
+            items.forEach(item => {
+                if (grouped && item.groupName !== lastGroup) {
+                    lastGroup = item.groupName;
+                    html += '<div class="nav-group">' + escapeHtml(item.groupName) + '</div>';
+                }
+                html += itemHtml(item, query);
+            });
+            html += '</div></div>';
+        });
+        tree.innerHTML = html || '<div class="nav-empty">Nothing matches "' + escapeHtml(query) + '"</div>';
+        document.getElementById('summary_all').textContent = query
+            ? matches + ' match' + (matches === 1 ? '' : 'es')
+            : allItems.length + ' views and elements';
+        document.getElementById('searchClear').hidden = !query;
+        document.getElementById('searchHint').hidden = !!query;
+        markActive();
+    }
+
+    tree.addEventListener('click', event => {
+        const toggle = event.target.closest('[data-toggle]');
+        if (toggle) {
+            const id = toggle.dataset.toggle;
+            const open = toggle.getAttribute('aria-expanded') !== 'true';
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.nextElementSibling.hidden = !open;
+            if (!filterInput.value.trim()) {
+                // Accordion: opening a top-level group closes all the others.
+                if (open) collapseOthers(id);
+                open ? expanded.add(id) : expanded.delete(id);
+            }
+            // Opening a section also shows its overview page.
+            const section = sections.find(candidate => candidate.id === id);
+            if (open && section && section.link) followLink(event, section.link, true);
+            return;
+        }
+        if (event.target.closest('[data-home]')) {
+            event.preventDefault();
+            goHome();
+            return;
+        }
+        const link = event.target.closest('a.nav-item');
+        if (link) followLink(event, link.getAttribute('href'));
+    });
+
+    // Arrow keys move through visible entries; Escape returns to the search box.
+    tree.addEventListener('keydown', event => {
+        const focusable = [...tree.querySelectorAll('.nav-toggle, .nav-item')].filter(el => el.offsetParent !== null);
+        const index = focusable.indexOf(document.activeElement);
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const next = focusable[index + (event.key === 'ArrowDown' ? 1 : -1)];
+            if (next) next.focus(); else if (event.key === 'ArrowUp') filterInput.focus();
+        } else if (event.key === 'Escape') {
+            filterInput.focus();
+        } else if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft') && document.activeElement.dataset.toggle) {
+            const isOpen = document.activeElement.getAttribute('aria-expanded') === 'true';
+            if (isOpen !== (event.key === 'ArrowRight')) document.activeElement.click();
+        }
+    });
+
+    function collapseOthers(id) {
+        expanded.clear();
+        tree.querySelectorAll('.nav-toggle[data-toggle]').forEach(other => {
+            if (other.dataset.toggle === id || other.getAttribute('aria-expanded') !== 'true') return;
+            other.setAttribute('aria-expanded', 'false');
+            other.nextElementSibling.hidden = true;
+        });
+    }
+
+    function setAllExpanded(open) {
+        expanded.clear();
+        if (open) sections.forEach(section => expanded.add(section.id));
+        renderSidebar();
+    }
+
+    document.getElementById('expandAll').addEventListener('click', () => setAllExpanded(true));
+    document.getElementById('collapseAll').addEventListener('click', () => setAllExpanded(false));
+
+    filterInput.addEventListener('input', renderSidebar);
+    filterInput.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            filterInput.value = '';
+            renderSidebar();
+        } else if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            const first = tree.querySelector('.nav-item');
+            if (first) first.focus();
+        } else if (event.key === 'Enter') {
+            const first = tree.querySelector('.nav-item:not(.overview)');
+            if (first) first.click();
+        }
+    });
+    document.getElementById('searchClear').addEventListener('click', () => {
+        filterInput.value = '';
+        renderSidebar();
+        filterInput.focus();
+    });
+    document.addEventListener('keydown', event => {
+        const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+        if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey) {
+            event.preventDefault();
+            showSidebar(true);
+            filterInput.focus();
+            filterInput.select();
+        }
+    });
+
+    // ---------- sidebar visibility ----------
+
+    const shell = document.getElementById('shell');
+    const isNarrow = () => window.matchMedia('(max-width: 900px)').matches;
+
+    function showSidebar(show) {
+        if (isNarrow()) {
+            shell.classList.toggle('sidebar-open', show);
+        } else {
+            shell.classList.toggle('sidebar-hidden', !show);
+            storageSet(SIDEBAR_HIDDEN_KEY, !show);
+        }
+    }
+
+    document.getElementById('sidebarToggle').addEventListener('click', () => {
+        showSidebar(isNarrow() ? !shell.classList.contains('sidebar-open') : shell.classList.contains('sidebar-hidden'));
+    });
+    document.getElementById('backdrop').addEventListener('click', () => showSidebar(false));
+    if (storageGet(SIDEBAR_HIDDEN_KEY, false)) shell.classList.add('sidebar-hidden');
+
+    // ---------- routing: #page=<relative link> shows that page inline ----------
+
+    const homeView = document.getElementById('homeView');
+    const frameView = document.getElementById('frameView');
+    const frame = document.getElementById('pageFrame');
+    const openExternal = document.getElementById('openExternal');
+    const topbarTitle = document.getElementById('topbarTitle');
+    let currentPage = '';
+    // The page the frame shows; it differs from its src after navigation inside the frame.
+    let framePage = '';
+
+    function followLink(event, link, keepSidebar) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!opensInline(link)) return;
+        event.preventDefault();
+        location.hash = 'page=' + encodeURIComponent(link);
+        if (isNarrow() && !keepSidebar) showSidebar(false);
+    }
+
+    function pageFromHash() {
+        const match = location.hash.match(/^#page=(.+)$/);
+        if (!match) return '';
+        const link = decodeURIComponent(match[1]);
+        return opensInline(link) ? link : '';
+    }
+
+    function findItem(link) {
+        const base = link.split('#')[0];
+        return allItems.find(item => item.link === link) ||
+            overviewItems.find(item => item.link === link) ||
+            allItems.find(item => item.link.split('#')[0] === base) ||
+            overviewItems.find(item => item.link.split('#')[0] === base);
+    }
+
+    function setTitle(item, fallbackTitle) {
+        let html = '<button class="link-button" type="button" id="crumbHome">' + escapeHtml(DOMAIN_NAME) + '</button>';
+        if (item && item.section && item.section.title !== item.name) html += '<span>/</span><span>' + escapeHtml(item.section.title) + '</span>';
+        if (item || fallbackTitle) html += '<span>/</span><strong>' + escapeHtml(item ? item.name : fallbackTitle) + '</strong>';
+        topbarTitle.innerHTML = item || fallbackTitle ? html : '<strong>ADM Overview</strong>';
+        const crumb = document.getElementById('crumbHome');
+        if (crumb) crumb.addEventListener('click', goHome);
+    }
+
+    function markActive() {
+        tree.querySelectorAll('.nav-item.active').forEach(el => el.classList.remove('active'));
+        const active = currentPage
+            ? [...tree.querySelectorAll('.nav-item')].find(el => el.getAttribute('href') === currentPage)
+            : tree.querySelector('[data-home]');
+        if (active) active.classList.add('active');
+    }
+
+    function revealActive(item) {
+        if (!item || filterInput.value.trim()) return;
+        if (!expanded.has(item.section.id)) {
+            expanded.clear();
+            expanded.add(item.section.id);
+            renderSidebar();
+        }
+        const active = tree.querySelector('.nav-item.active');
+        if (active) active.scrollIntoView({block: 'nearest'});
+    }
+
+    function route() {
+        currentPage = pageFromHash();
+        const item = currentPage ? findItem(currentPage) : null;
+        homeView.hidden = !!currentPage;
+        frameView.hidden = !currentPage;
+        document.getElementById('homeButton').hidden = !currentPage;
+        openExternal.hidden = !currentPage;
+        if (currentPage) {
+            // A change of #tab only scrolls the frame to that tab, without reloading it.
+            if (framePage !== currentPage) frame.setAttribute('src', currentPage);
+            framePage = currentPage;
+            openExternal.href = currentPage;
+            document.title = (item ? item.name : 'Page') + ' · ' + DOMAIN_NAME;
+        } else {
+            frame.removeAttribute('src');
+            framePage = '';
+            document.title = DOMAIN_NAME;
+        }
+        setTitle(item);
+        markActive();
+        revealActive(item);
+    }
+
+    function goHome() {
+        if (location.hash) history.pushState(null, '', location.pathname + location.search);
+        route();
+    }
+
+    // Relative link from this page's folder to an absolute URL, or '' when it
+    // leaves the site (different origin).
+    function relativeLink(href) {
+        const from = new URL('.', location.href);
+        const to = new URL(href);
+        if (from.origin !== to.origin || from.protocol !== to.protocol) return '';
+        const fromParts = from.pathname.split('/').filter(Boolean);
+        const toParts = to.pathname.split('/');
+        const fileName = toParts.pop();
+        const toDirs = toParts.filter(Boolean);
+        let common = 0;
+        while (common < fromParts.length && common < toDirs.length && fromParts[common] === toDirs[common]) common++;
+        return '../'.repeat(fromParts.length - common) + toDirs.slice(common).concat(fileName).join('/') + to.hash;
+    }
+
+    // Keep the address bar, title and sidebar in step with navigation inside the
+    // frame. Browsers block this for file:// pages; the frame still works there.
+    frame.addEventListener('load', () => {
+        let location_;
+        try {
+            location_ = frame.contentWindow.location.href;
+        } catch (e) {
+            return;
+        }
+        if (!location_ || location_ === 'about:blank') return;
+        const link = relativeLink(location_);
+        if (!link) return;
+        if (link.split('#')[0] === 'index.html' || link.split('#')[0] === '../start/index.html') {
+            // A "Home" link inside the frame: show the overview instead of nesting the start page.
+            goHome();
+            return;
+        }
+        framePage = link;
+        if (link !== currentPage) {
+            currentPage = link;
+            history.replaceState(null, '', '#page=' + encodeURIComponent(link));
+            openExternal.href = link;
+            const item = findItem(link);
+            let frameTitle = '';
+            try {
+                frameTitle = frame.contentDocument.title;
+            } catch (e) {
+                // ignore
+            }
+            setTitle(item, frameTitle);
+            document.title = (item ? item.name : frameTitle || 'Page') + ' · ' + DOMAIN_NAME;
+            markActive();
+            revealActive(item);
+        }
+    });
+
+    document.getElementById('brand').addEventListener('click', goHome);
+    document.getElementById('homeButton').addEventListener('click', goHome);
+    window.addEventListener('hashchange', route);
+    window.addEventListener('popstate', route);
+
+    // ---------- overview (home) content ----------
+
+    const org = A.organization || {};
+    EA.setText('orgMeta', [
+        org.industry && `<span>Industry <b>${EA.esc(org.industry)}</b></span>`,
+        org.headquarters && `<span>Headquarters <b>${EA.esc(org.headquarters)}</b></span>`,
+        (A.baselineDate || A.targetDate) && `<span>Horizon <b>${EA.esc(A.baselineDate || '?')} → ${EA.esc(A.targetDate || '?')}</b></span>`,
+        A.status && `<span>Status <b>${EA.esc(A.status)}</b> v${EA.esc(A.version || '')}</span>`,
+        `<span><b>${EA.R.elements.length}</b> elements · <b>${EA.R.relations.length}</b> relations</span>`,
+        org.website && `<span><a href="${EA.esc(org.website)}" target="_blank" rel="noopener">${EA.esc(org.website)}</a></span>`,
+    ].filter(Boolean).join(''));
+    // Optional enterprise overview illustration (eascapes.py images <arch> --kind overview).
+    if (EA.MEDIA.overview) {
+        const src = EA.esc(EA.mediaSrc(EA.MEDIA.overview));
+        EA.setText('overviewFigure', `<figure class="overview-figure"><a href="${src}" target="_blank" rel="noopener" title="Open the full picture">` +
+            `<img src="${src}" alt="${EA.esc(EA.MEDIA.overview.alt)}"></a></figure>`);
+    }
+    if (A.disclaimer) EA.setText('disclaimer', `<div class="disclaimer">${EA.esc(A.disclaimer)}</div>`);
+
+    const vision = EA.source('vision/vision.json');
+    EA.setText('visionCard', vision.statement
+        ? `<div class="panel-label">Architecture vision</div><p class="vision-quote">${EA.esc(vision.statement)}</p>` +
+          (vision.summary ? `<p class="vision-summary">${EA.esc(vision.summary)}</p>` : '') +
+          `<a class="text-link" href="../vision/index.html">Drivers, goals, objectives and stakeholders →</a>`
+        : '<div class="panel-label">Architecture vision</div><p class="vision-summary">No architecture vision yet. Author <code>vision/vision.json</code> in Phase A.</p>');
+
+    // ADM wheel
+    (function drawAdm() {
+        const svg = document.getElementById('adm');
+        const cx = 260, cy = 300, ring = 170, r = 46;
+        const ringPhases = [
+            {letter: 'A', name: 'Architecture Vision', section: 'vision'},
+            {letter: 'B', name: 'Business Architecture', section: 'business'},
+            {letter: 'C', name: 'Information Systems', section: 'applications'},
+            {letter: 'D', name: 'Technology Architecture', section: 'technology'},
+            {letter: 'E', name: 'Opportunities & Solutions', section: 'roadmap'},
+            {letter: 'F', name: 'Migration Planning', section: 'roadmap'},
+            {letter: 'G', name: 'Implementation Governance', section: 'governance'},
+            {letter: 'H', name: 'Change Management', section: 'governance'},
+        ];
+        let out = `<defs><marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>`;
+        out += `<circle cx="${cx}" cy="${cy}" r="${ring}" fill="none" stroke="#eef2f7" stroke-width="18"/>`;
+        ringPhases.forEach((p, i) => {
+            const a1 = (i / 8) * 2 * Math.PI - Math.PI / 2 + 0.3, a2 = ((i + 1) / 8) * 2 * Math.PI - Math.PI / 2 - 0.3;
+            const x1 = cx + Math.cos(a1) * ring, y1 = cy + Math.sin(a1) * ring, x2 = cx + Math.cos(a2) * ring, y2 = cy + Math.sin(a2) * ring;
+            out += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A ${ring} ${ring} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>`;
+        });
+        const node = (x, y, radius, letter, name, section, fill) => {
+            const words = name.split(' ');
+            const lines = words.length > 2 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : name.length > 16 ? words : [name];
+            return `<a href="../${EA.sections[section].file}"><title>${EA.esc(name)}</title>` +
+                `<circle class="node" cx="${x}" cy="${y}" r="${radius}" fill="${EA.tint(fill, 0.1)}" stroke="${fill}" stroke-width="2.5"/>` +
+                `<text x="${x}" y="${y - (lines.length > 1 ? 12 : 6)}" text-anchor="middle" font-size="${radius > 44 ? 20 : 16}" font-weight="700" fill="${fill}">${letter}</text>` +
+                lines.map((line, k) => `<text x="${x}" y="${y + 9 + k * 12}" text-anchor="middle" font-size="9.6" fill="#334155">${EA.esc(line)}</text>`).join('') + '</a>';
+        };
+        ringPhases.forEach((p, i) => {
+            const a = (i / 8) * 2 * Math.PI - Math.PI / 2;
+            out += node(Math.round(cx + Math.cos(a) * ring), Math.round(cy + Math.sin(a) * ring), r, p.letter, p.name, p.section, EA.sectionColor(p.section));
+        });
+        out += node(cx, cy, 62, '', 'Requirements Management', 'governance', EA.sectionColor('governance'));
+        out += `<line x1="${cx}" y1="68" x2="${cx}" y2="${cy - ring - r - 2}" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>`;
+        out += node(cx, 40, 34, 'P', 'Preliminary', 'preliminary', EA.sectionColor('preliminary'));
+        svg.innerHTML = out;
+    })();
+
+    // layer distribution
+    const byLayer = {};
+    EA.R.elements.forEach(e => { const l = EA.types[e.type].layer; byLayer[l] = (byLayer[l] || 0) + 1; });
+    const total = EA.R.elements.length || 1;
+    EA.setText('layerBar', EA.mm.layers.map(l => `<div title="${EA.esc(l.name)}: ${byLayer[l.id] || 0}" style="width:${(byLayer[l.id] || 0) / total * 100}%;background:${l.color}"></div>`).join(''));
+    EA.setText('layerLegend', EA.mm.layers.map(l => `<span><i style="background:${l.color}"></i>${EA.esc(l.name)} <b>${byLayer[l.id] || 0}</b></span>`).join(''));
+
+    // Phase cards, in the productscape app-card style
+    const sectionTypes = {};
+    EA.mm.elementTypes.forEach(t => (sectionTypes[t.section] = sectionTypes[t.section] || []).push(t));
+    function phaseCard(section) {
+        const phases = EA.mm.phases.filter(p => section.phaseIds.includes(p.id));
+        const counts = (sectionTypes[section.id] || []).filter(t => count(t.id))
+            .map(t => `<span class="app-count"><strong>${count(t.id)}</strong> ${EA.esc(count(t.id) === 1 ? t.name : t.plural)}</span>`).join('');
+        return `<a class="app" href="../${section.file}">` +
+            `<div class="app-icon">${EA.iconSvg(section.id)}</div>` +
+            `<div class="phase">Phase ${EA.esc(EA.phaseLetters(section.id))}</div>` +
+            `<div class="name">${EA.esc(phases.map(p => p.name).join(' · '))}</div>` +
+            `<div class="description">${EA.esc(phases.map(p => p.purpose).join(' '))}</div>` +
+            (counts ? `<div class="app-counts">${counts}</div>` : '') + '</a>';
+    }
+    const GROUPS = [
+        {group: 'Context and vision', ids: ['preliminary', 'vision']},
+        {group: 'Architecture domains', ids: ['business', 'data', 'applications', 'technology']},
+        {group: 'Planning and governance', ids: ['roadmap', 'governance']},
+    ];
+    const placed = new Set(GROUPS.flatMap(g => g.ids));
+    const extra = EA.mm.sections.filter(s => !placed.has(s.id)).map(s => s.id);
+    if (extra.length) GROUPS.push({group: 'More', ids: extra});
+    EA.setText('appGroups', '<h2 class="app-tab-title">Architecture Development Method</h2>' + GROUPS.map(g =>
+        `<div class="app-group"><h3 class="app-group-title">${EA.esc(g.group)}</h3><div class="app-grid">` +
+        g.ids.map(id => EA.sections[id]).filter(Boolean).map(phaseCard).join('') + '</div></div>').join(''));
+    EA.setText('footer', EA.footer());
+
+    // Relative links in the overview open in the viewer.
+    homeView.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        const href = link && link.getAttribute('href');
+        if (href && !link.target) followLink(event, href);
+    });
+
+    // ---------- description: three lines with a "more" toggle ----------
+
+    const descriptionContainer = document.getElementById('descriptionContainer');
+    const descriptionText = document.getElementById('domain-description');
+    const descriptionToggle = document.getElementById('domain-description-toggle');
+
+    function updateDescriptionToggle() {
+        const isExpanded = descriptionToggle.getAttribute('aria-expanded') === 'true';
+        descriptionContainer.classList.add('clamped');
+        const overflows = descriptionText.scrollHeight > descriptionText.clientHeight + 1;
+        descriptionContainer.classList.toggle('clamped', overflows && !isExpanded);
+        descriptionToggle.hidden = !overflows;
+        descriptionToggle.textContent = isExpanded ? 'less' : 'more';
+    }
+
+    descriptionToggle.addEventListener('click', () => {
+        const isExpanded = descriptionToggle.getAttribute('aria-expanded') === 'true';
+        descriptionToggle.setAttribute('aria-expanded', String(!isExpanded));
+        updateDescriptionToggle();
+    });
+    window.addEventListener('resize', updateDescriptionToggle);
+
+    renderSidebar();
+    route();
+    updateDescriptionToggle();
+    if (document.fonts) document.fonts.ready.then(updateDescriptionToggle);
+</script>
+</body>
+</html>

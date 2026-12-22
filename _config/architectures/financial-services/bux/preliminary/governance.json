@@ -1,0 +1,241 @@
+{
+  "bodies": [
+    {
+      "id": "gb-design-board",
+      "name": "Architecture & Design Board",
+      "purpose": "Approve the target architecture, significant solution designs and architecture decisions; own principles and the repository.",
+      "chairId": "sh-chief-architect",
+      "memberIds": [
+        "sh-cto",
+        "sh-cpo",
+        "sh-ciso",
+        "sh-delivery-leads",
+        "sh-data-lead"
+      ],
+      "cadence": "Bi-weekly",
+      "decisionRights": [
+        "Approve or reject architecture decisions with cross-team impact",
+        "Grant dispensations up to 12 months",
+        "Maintain the technology reference model"
+      ]
+    },
+    {
+      "id": "gb-change-board",
+      "name": "Change Portfolio Board",
+      "purpose": "Prioritize, fund and sequence work packages; track benefits against objectives.",
+      "chairId": "sh-ceo",
+      "memberIds": [
+        "sh-cfo",
+        "sh-cto",
+        "sh-cpo",
+        "sh-coo",
+        "sh-cro",
+        "sh-chief-architect"
+      ],
+      "cadence": "Monthly",
+      "decisionRights": [
+        "Approve work package funding and stage gates",
+        "Approve roadmap changes and change requests",
+        "Accept transition architectures"
+      ]
+    },
+    {
+      "id": "gb-risk-committee",
+      "name": "Risk & Compliance Committee",
+      "purpose": "Oversee regulatory, financial-crime, ICT and third-party risk; approve outsourcing and new data processing.",
+      "chairId": "sh-cro",
+      "memberIds": [
+        "sh-ciso",
+        "sh-cfo",
+        "sh-coo",
+        "sh-data-lead"
+      ],
+      "cadence": "Monthly",
+      "decisionRights": [
+        "Approve material outsourcing and ICT third-party contracts",
+        "Accept or escalate risks",
+        "Approve DPIAs and new uses of client data"
+      ]
+    },
+    {
+      "id": "gb-group-integration",
+      "name": "ABN AMRO Integration Board",
+      "purpose": "Align BUX's roadmap with ABN AMRO group platforms, policies and funding; decide which capabilities move onto group services.",
+      "chairId": "sh-abn-group",
+      "memberIds": [
+        "sh-ceo",
+        "sh-cfo",
+        "sh-cto",
+        "sh-cro",
+        "sh-chief-architect"
+      ],
+      "cadence": "Quarterly",
+      "decisionRights": [
+        "Approve moves of BUX capabilities onto group platforms",
+        "Agree group service levels and charges",
+        "Resolve conflicts between BUX and group standards"
+      ]
+    }
+  ],
+  "admTailoring": [
+    {
+      "phaseId": "preliminary",
+      "approach": "Refresh once a year with the group architecture function; principles are BUX-specific but must not contradict group policies.",
+      "depth": "Light",
+      "artifacts": [
+        "Principles catalogue",
+        "Governance charter"
+      ]
+    },
+    {
+      "phaseId": "a",
+      "approach": "One vision for the 2027-2029 integration cycle; each programme writes a one-page statement of work that references it.",
+      "depth": "Full",
+      "artifacts": [
+        "Architecture vision",
+        "Stakeholder map",
+        "Driver/goal/objective model"
+      ]
+    },
+    {
+      "phaseId": "b",
+      "approach": "Capability-based planning on a two-level map, with a yearly heatmap and an explicit flag for capabilities delivered by group platforms.",
+      "depth": "Full",
+      "artifacts": [
+        "Capability map",
+        "Capability heatmap",
+        "Value stream map",
+        "Organization map"
+      ]
+    },
+    {
+      "phaseId": "c-data",
+      "approach": "Conceptual entities with owners, classification and systems of record; logical models stay with the teams.",
+      "depth": "Medium",
+      "artifacts": [
+        "Data entity catalogue",
+        "Application/data matrix"
+      ]
+    },
+    {
+      "phaseId": "c-app",
+      "approach": "TIME assessment of every application twice a year, together with the ICT third-party register required by DORA.",
+      "depth": "Full",
+      "artifacts": [
+        "Application portfolio",
+        "TIME assessment",
+        "Interface catalogue"
+      ]
+    },
+    {
+      "phaseId": "d",
+      "approach": "Technology reference model with standards lifecycle; platform engineering owns the detailed design.",
+      "depth": "Medium",
+      "artifacts": [
+        "Technology reference model",
+        "Standards lifecycle"
+      ]
+    },
+    {
+      "phaseId": "e",
+      "approach": "Consolidated gap analysis grouped into programmes.",
+      "depth": "Full",
+      "artifacts": [
+        "Gap analysis",
+        "Work package catalogue"
+      ]
+    },
+    {
+      "phaseId": "f",
+      "approach": "Four plateaus: baseline 2026, control & clean-up 2027, group rails 2028 and the 2029 target.",
+      "depth": "Full",
+      "artifacts": [
+        "Transition architectures",
+        "Architecture roadmap"
+      ]
+    },
+    {
+      "phaseId": "g",
+      "approach": "Design review before build, go-live check before release; decisions recorded as ADRs.",
+      "depth": "Medium",
+      "artifacts": [
+        "Architecture decisions",
+        "Dispensations"
+      ]
+    },
+    {
+      "phaseId": "h",
+      "approach": "Quarterly review of change requests and risks with the risk committee.",
+      "depth": "Light",
+      "artifacts": [
+        "Change request log",
+        "Risk register"
+      ]
+    },
+    {
+      "phaseId": "requirements",
+      "approach": "Requirements managed centrally and traced to realizing elements, including regulatory obligations.",
+      "depth": "Medium",
+      "artifacts": [
+        "Requirements catalogue",
+        "Traceability matrix"
+      ]
+    }
+  ],
+  "compliance": {
+    "levels": [
+      {
+        "name": "Compliant",
+        "description": "Conforms to principles, standards and the target architecture."
+      },
+      {
+        "name": "Conformant with conditions",
+        "description": "Minor deviations with an agreed remediation date."
+      },
+      {
+        "name": "Dispensation required",
+        "description": "Material deviation; needs a time-boxed dispensation from the design board."
+      },
+      {
+        "name": "Non-compliant",
+        "description": "Cannot proceed until redesigned."
+      }
+    ],
+    "reviewPoints": [
+      {
+        "name": "Solution concept review",
+        "when": "Before funding of a work package stage",
+        "bodyId": "gb-change-board"
+      },
+      {
+        "name": "Solution design review",
+        "when": "Before build starts",
+        "bodyId": "gb-design-board"
+      },
+      {
+        "name": "Outsourcing and DPIA review",
+        "when": "Before contracting an ICT third party or processing new client data",
+        "bodyId": "gb-risk-committee"
+      },
+      {
+        "name": "Group platform alignment",
+        "when": "Before moving a capability onto or off a group platform",
+        "bodyId": "gb-group-integration"
+      },
+      {
+        "name": "Go-live compliance check",
+        "when": "Before production release of a transition step",
+        "bodyId": "gb-design-board"
+      }
+    ]
+  },
+  "repository": {
+    "description": "The architecture repository is this JSON model, versioned in Git and published as a static site; teams link ADRs and designs to repository element IDs.",
+    "tools": [
+      "ea-factory (this site)",
+      "Git",
+      "Architecture decision records",
+      "Miro for solution sketches (modelled)"
+    ]
+  }
+}

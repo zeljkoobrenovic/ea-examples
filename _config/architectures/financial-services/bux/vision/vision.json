@@ -1,0 +1,325 @@
+{
+  "statement": "By the end of 2029 BUX is ABN AMRO's digital investing and savings brand: clients invest and hold cash in a way they understand, at a cost they can verify, on a lean BUX product platform that runs on shared group rails for identity, clearing, finance and security.",
+  "summary": "BUX grew from a trading game into a mobile neobroker (BUX Zero, then the BUX app with Basic, Plus and Prime tiers, Investment Plans, interest on cash and stock lending) and stopped direct crypto in March 2024. ABN AMRO completed its acquisition of BUX in 2024. The baseline is a cloud-native but uneven landscape: strong client-facing services, run-off systems from earlier pivots, spreadsheet-based reconciliation and treasury, and back-office SaaS chosen as a stand-alone fintech. This vision frames a three-year cycle that strengthens control over client assets and evidence, launches BUX Savings with the group, moves commodity capabilities onto ABN AMRO platforms and lowers the cost to serve.",
+  "scope": {
+    "timeHorizon": "Baseline December 2026; target December 2029, with transitions at end-2027 and end-2028.",
+    "inScope": [
+      "All BUX client propositions: Basic, Plus and Prime tiers, stocks, ETFs and ETPs, Investment Plans and Prime plans, interest on cash, stock lending, portfolio transfer and the planned BUX Savings",
+      "Client channels, investment and payments operations, client service",
+      "Finance, treasury, risk, compliance, people and workplace capabilities of BUX",
+      "Integration with ABN AMRO Clearing and ABN AMRO group platforms",
+      "Data, cloud, security and engineering platforms"
+    ],
+    "outOfScope": [
+      "ABN AMRO banking outside the BUX relationship",
+      "Internal design of ABN AMRO Clearing and group platforms (only their interfaces and service boundaries)",
+      "Legal-entity, licence and capital structure decisions",
+      "Investment, legal or tax advice to clients"
+    ],
+    "constraints": [
+      "No order, deposit or withdrawal outage during market hours for migrations",
+      "Client money and securities stay segregated and reconciled daily",
+      "EU data residency for client data",
+      "Group policies apply from the integration date; BUX keeps its own app and brand"
+    ],
+    "assumptions": [
+      "Integration funding stays at the 2027 plan level",
+      "ABN AMRO group CIAM and finance platforms can onboard BUX as a tenant by 2028",
+      "BUX Savings is delivered with an ABN AMRO savings ledger rather than a BUX-built one"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "drv-group-integration",
+      "name": "Integration into ABN AMRO",
+      "kind": "internal",
+      "description": "Since the 2024 acquisition, BUX must adopt group policies and can reuse group platforms for identity, finance, security and clearing."
+    },
+    {
+      "id": "drv-competition",
+      "name": "Price and product competition",
+      "kind": "external",
+      "description": "Trade Republic, Scalable Capital, DEGIRO and banks compete on zero-cost orders, interest on cash and savings plans."
+    },
+    {
+      "id": "drv-regulation",
+      "name": "Investor-protection and resilience regulation",
+      "kind": "external",
+      "description": "MiFID II cost transparency and best execution, the EU ban on payment for order flow, DORA ICT resilience and AML rules raise the bar on evidence and controls."
+    },
+    {
+      "id": "drv-asset-safety",
+      "name": "Client asset safety and trust",
+      "kind": "external",
+      "description": "Clients and supervisors expect money and securities to be segregated and provable at any time."
+    },
+    {
+      "id": "drv-savings",
+      "name": "Expansion into savings",
+      "kind": "internal",
+      "description": "BUX announced savings accounts and term deposits developed with ABN AMRO; this changes BUX from a broker into a broker-plus-savings brand."
+    },
+    {
+      "id": "drv-legacy-pivots",
+      "name": "Run-off from earlier product pivots",
+      "kind": "internal",
+      "description": "CFDs, direct crypto (stopped March 2024) and older subscription models left systems, data and obligations that still cost money."
+    },
+    {
+      "id": "drv-cost",
+      "name": "Path to profitability",
+      "kind": "internal",
+      "description": "As part of a bank, BUX must show a lower cost to serve and a credible break-even path."
+    },
+    {
+      "id": "drv-cross-border",
+      "name": "Multi-country operation",
+      "kind": "external",
+      "description": "Clients in eight countries need correct local tax treatment, statements and language."
+    }
+  ],
+  "goals": [
+    {
+      "id": "goal-control",
+      "name": "Provable control of client assets and evidence",
+      "description": "Reconcile every position and cash balance daily and keep the evidence behind every client decision.",
+      "driverIds": [
+        "drv-asset-safety",
+        "drv-regulation"
+      ]
+    },
+    {
+      "id": "goal-group-rails",
+      "name": "Run commodity capabilities on group rails",
+      "description": "Move identity, finance, workforce IT, security operations and treasury onto ABN AMRO platforms where they fit.",
+      "driverIds": [
+        "drv-group-integration",
+        "drv-cost"
+      ]
+    },
+    {
+      "id": "goal-savings",
+      "name": "Launch and grow BUX Savings",
+      "description": "Offer savings and term deposits beside investing with a single client experience.",
+      "driverIds": [
+        "drv-savings",
+        "drv-competition"
+      ]
+    },
+    {
+      "id": "goal-clear-investing",
+      "name": "Clear, competitive investing",
+      "description": "Make costs, order results, plans and transfers clear and compete on price.",
+      "driverIds": [
+        "drv-competition",
+        "drv-regulation",
+        "drv-cross-border"
+      ]
+    },
+    {
+      "id": "goal-simplify",
+      "name": "A smaller, simpler portfolio",
+      "description": "Retire run-off and duplicated systems and standardize the technology estate.",
+      "driverIds": [
+        "drv-legacy-pivots",
+        "drv-cost"
+      ]
+    },
+    {
+      "id": "goal-resilient",
+      "name": "Secure and resilient by design",
+      "description": "Meet DORA and group security standards and keep critical services within impact tolerances.",
+      "driverIds": [
+        "drv-regulation",
+        "drv-group-integration"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj-auto-recon",
+      "name": "Automated daily reconciliation",
+      "description": "",
+      "goalIds": [
+        "goal-control"
+      ],
+      "ownerIds": [
+        "sh-coo"
+      ],
+      "measure": "Share of position and cash records reconciled automatically each business day",
+      "baseline": "61% (Dec 2026)",
+      "target": "98%",
+      "dueDate": "2028-06"
+    },
+    {
+      "id": "obj-break-age",
+      "name": "Fewer aged breaks",
+      "description": "",
+      "goalIds": [
+        "goal-control"
+      ],
+      "ownerIds": [
+        "org-investment-ops"
+      ],
+      "measure": "Reconciliation breaks older than 5 business days",
+      "baseline": "~140 (assumed)",
+      "target": "< 10",
+      "dueDate": "2028-06"
+    },
+    {
+      "id": "obj-evidence",
+      "name": "Evidence for every client decision",
+      "description": "",
+      "goalIds": [
+        "goal-control",
+        "goal-clear-investing"
+      ],
+      "ownerIds": [
+        "sh-cro"
+      ],
+      "measure": "Share of client-facing decision types writing versioned evidence to the records archive",
+      "baseline": "40%",
+      "target": "100%",
+      "dueDate": "2027-12"
+    },
+    {
+      "id": "obj-group-platforms",
+      "name": "Commodity capabilities on group platforms",
+      "description": "",
+      "goalIds": [
+        "goal-group-rails"
+      ],
+      "ownerIds": [
+        "sh-cto"
+      ],
+      "measure": "Number of commodity capabilities served by ABN AMRO group platforms",
+      "baseline": "1 (clearing & custody)",
+      "target": "7",
+      "dueDate": "2029-06"
+    },
+    {
+      "id": "obj-run-cost",
+      "name": "Lower IT run cost per client",
+      "description": "",
+      "goalIds": [
+        "goal-group-rails",
+        "goal-simplify"
+      ],
+      "ownerIds": [
+        "sh-cfo",
+        "sh-cto"
+      ],
+      "measure": "IT run cost per funded client per year",
+      "baseline": "Index 100 (2026)",
+      "target": "Index 70",
+      "dueDate": "2029-12"
+    },
+    {
+      "id": "obj-savings-clients",
+      "name": "Savings adoption",
+      "description": "",
+      "goalIds": [
+        "goal-savings"
+      ],
+      "ownerIds": [
+        "sh-cpo"
+      ],
+      "measure": "Share of active clients holding a BUX Savings product",
+      "baseline": "0% (not launched)",
+      "target": "25%",
+      "dueDate": "2029-12"
+    },
+    {
+      "id": "obj-fewer-apps",
+      "name": "Smaller application portfolio",
+      "description": "",
+      "goalIds": [
+        "goal-simplify"
+      ],
+      "ownerIds": [
+        "sh-chief-architect"
+      ],
+      "measure": "BUX-operated applications in production (group platforms excluded)",
+      "baseline": "51 (Dec 2026)",
+      "target": "43",
+      "dueDate": "2029-12"
+    },
+    {
+      "id": "obj-standard-tech",
+      "name": "No unsupported technology",
+      "description": "",
+      "goalIds": [
+        "goal-simplify",
+        "goal-resilient"
+      ],
+      "ownerIds": [
+        "sh-cto"
+      ],
+      "measure": "Applications running on Retired or past-end-of-support technology",
+      "baseline": "13",
+      "target": "0",
+      "dueDate": "2028-12"
+    },
+    {
+      "id": "obj-transfer-time",
+      "name": "Faster portfolio transfers",
+      "description": "",
+      "goalIds": [
+        "goal-clear-investing"
+      ],
+      "ownerIds": [
+        "sh-coo"
+      ],
+      "measure": "Median days from inbound transfer request to positions visible",
+      "baseline": "24 days (assumed)",
+      "target": "10 days",
+      "dueDate": "2028-12"
+    },
+    {
+      "id": "obj-withdrawal",
+      "name": "Faster withdrawals",
+      "description": "",
+      "goalIds": [
+        "goal-clear-investing",
+        "goal-savings"
+      ],
+      "ownerIds": [
+        "org-payments-ops"
+      ],
+      "measure": "Share of withdrawals paid out the next business day",
+      "baseline": "72%",
+      "target": "95%",
+      "dueDate": "2028-06"
+    },
+    {
+      "id": "obj-dora",
+      "name": "DORA control coverage",
+      "description": "",
+      "goalIds": [
+        "goal-resilient"
+      ],
+      "ownerIds": [
+        "sh-ciso"
+      ],
+      "measure": "Share of DORA control objectives implemented and evidenced",
+      "baseline": "68%",
+      "target": "100%",
+      "dueDate": "2027-12"
+    },
+    {
+      "id": "obj-contact-rate",
+      "name": "Lower contact rate",
+      "description": "",
+      "goalIds": [
+        "goal-clear-investing"
+      ],
+      "ownerIds": [
+        "org-client-service"
+      ],
+      "measure": "Support contacts per 1,000 active clients per month",
+      "baseline": "38",
+      "target": "22",
+      "dueDate": "2029-06"
+    }
+  ]
+}

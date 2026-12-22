@@ -1,0 +1,723 @@
+{
+  "subjectAreas": [
+    {
+      "id": "sa-client",
+      "name": "Client",
+      "description": "Who our clients are, how they access BUX and what they may do.",
+      "ownerId": "org-operations",
+      "entities": [
+        {
+          "id": "de-client",
+          "name": "Client",
+          "description": "A natural person with a BUX relationship, in one of the supported countries.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-operations",
+          "systemOfRecordId": "app-client-master",
+          "retention": "Relationship end + 5 years (AML)",
+          "keyAttributes": [
+            "client id",
+            "country",
+            "tax residence",
+            "status"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-investment-account",
+              "label": "holds",
+              "cardinality": "1..n"
+            },
+            {
+              "targetId": "de-kyc-record",
+              "label": "is verified by",
+              "cardinality": "1..n"
+            },
+            {
+              "targetId": "de-consent",
+              "label": "gives",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-investment-account",
+          "name": "Investment Account",
+          "description": "The account under which positions, cash and tier are held.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-operations",
+          "systemOfRecordId": "app-client-master",
+          "retention": "Relationship end + 5 years (AML)",
+          "keyAttributes": [
+            "account id",
+            "tier",
+            "currency",
+            "status"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-linked-bank-account",
+              "label": "is funded from",
+              "cardinality": "1..1"
+            },
+            {
+              "targetId": "de-tier-subscription",
+              "label": "has",
+              "cardinality": "1..n"
+            }
+          ]
+        },
+        {
+          "id": "de-kyc-record",
+          "name": "KYC Record",
+          "description": "Identity verification, screening results and risk rating with evidence.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-fincrime",
+          "systemOfRecordId": "app-onboarding",
+          "retention": "Relationship end + 5 years (AML)",
+          "keyAttributes": [
+            "verification result",
+            "screening hits",
+            "risk rating",
+            "review date"
+          ]
+        },
+        {
+          "id": "de-appropriateness-result",
+          "name": "Appropriateness Result",
+          "description": "Answers, test version and outcome per product class.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-risk-compliance",
+          "systemOfRecordId": "app-appropriateness",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "product class",
+            "test version",
+            "outcome",
+            "date"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-client",
+              "label": "belongs to",
+              "cardinality": "n..1"
+            }
+          ]
+        },
+        {
+          "id": "de-credential",
+          "name": "Credential & Device Binding",
+          "description": "Credentials, trusted devices and their revocation state.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-platform",
+          "systemOfRecordId": "app-client-identity",
+          "retention": "Until revoked + 1 year",
+          "keyAttributes": [
+            "login id",
+            "device id",
+            "binding state"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-client",
+              "label": "authenticates",
+              "cardinality": "n..1"
+            }
+          ]
+        },
+        {
+          "id": "de-consent",
+          "name": "Consent & Preference",
+          "description": "Marketing consents, lending opt-in reference and channel preferences.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-commercial",
+          "systemOfRecordId": "app-client-master",
+          "retention": "Relationship end + 2 years",
+          "keyAttributes": [
+            "purpose",
+            "status",
+            "channel",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-product",
+      "name": "Product & Instrument",
+      "description": "What BUX offers, at which price, and which instruments are investable.",
+      "ownerId": "org-commercial",
+      "entities": [
+        {
+          "id": "de-instrument",
+          "name": "Instrument",
+          "description": "Supported stocks, ETFs and ETPs with documents, restrictions and classification.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-trading-team",
+          "systemOfRecordId": "app-instrument-master",
+          "keyAttributes": [
+            "ISIN",
+            "listing",
+            "currency",
+            "complexity flag",
+            "KID reference"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-model-portfolio",
+              "label": "is used in",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-tier-subscription",
+          "name": "Tier Subscription",
+          "description": "The client's Basic, Plus or Prime tier with effective dates and allowances.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-commercial",
+          "systemOfRecordId": "app-billing",
+          "retention": "7 years (Dutch fiscal retention)",
+          "keyAttributes": [
+            "tier",
+            "start date",
+            "Zero Order allowance"
+          ]
+        },
+        {
+          "id": "de-tariff",
+          "name": "Tariff & Fee Schedule",
+          "description": "Dated tariffs, commission, service fee bands, FX markup and interest tiers.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-commercial",
+          "systemOfRecordId": "app-billing",
+          "retention": "Superseded + 7 years",
+          "keyAttributes": [
+            "tariff version",
+            "effective date",
+            "tier",
+            "fee type"
+          ]
+        },
+        {
+          "id": "de-model-portfolio",
+          "name": "Model Portfolio",
+          "description": "Partner-authored model versions, weights and disclosures.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-investing-team",
+          "systemOfRecordId": "app-model-portfolio",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "model id",
+            "version",
+            "weights",
+            "effective date"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-investment",
+      "name": "Investment Activity",
+      "description": "Instructions and their results.",
+      "ownerId": "org-trading-team",
+      "entities": [
+        {
+          "id": "de-investment-plan",
+          "name": "Investment Plan",
+          "description": "A recurring instruction with amount, allocation, schedule and cycle outcomes.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-investing-team",
+          "systemOfRecordId": "app-plan-engine",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "plan id",
+            "allocation",
+            "schedule",
+            "status"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-order",
+              "label": "creates",
+              "cardinality": "0..n"
+            },
+            {
+              "targetId": "de-model-portfolio",
+              "label": "may follow",
+              "cardinality": "0..1"
+            }
+          ]
+        },
+        {
+          "id": "de-order",
+          "name": "Order",
+          "description": "A client order and its state transitions.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-trading-team",
+          "systemOfRecordId": "app-oms",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "order id",
+            "type",
+            "instrument",
+            "quantity or amount",
+            "state"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-trade",
+              "label": "results in",
+              "cardinality": "0..n"
+            },
+            {
+              "targetId": "de-cost-disclosure",
+              "label": "is preceded by",
+              "cardinality": "1..1"
+            }
+          ]
+        },
+        {
+          "id": "de-trade",
+          "name": "Trade Execution",
+          "description": "Immutable fills from clearing and venues with corrections.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-trading-team",
+          "systemOfRecordId": "app-execution-gateway",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "execution id",
+            "venue",
+            "price",
+            "quantity",
+            "timestamp"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-fractional-allocation",
+              "label": "is allocated by",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-fractional-allocation",
+          "name": "Fractional Allocation",
+          "description": "Allocation of whole-share trades and events to fractional client interests.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-trading-team",
+          "systemOfRecordId": "app-fractional-engine",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "allocation id",
+            "client share",
+            "residual"
+          ]
+        },
+        {
+          "id": "de-cost-disclosure",
+          "name": "Cost Disclosure",
+          "description": "Itemized ex-ante and ex-post cost, tax and FX shown to the client.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-trading-team",
+          "systemOfRecordId": "app-cost-engine",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "quote id",
+            "commission",
+            "FX markup",
+            "transaction tax",
+            "shown at"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-money",
+      "name": "Client Money",
+      "description": "Cash balances, movements, charges and savings.",
+      "ownerId": "org-money-team",
+      "entities": [
+        {
+          "id": "de-linked-bank-account",
+          "name": "Linked Bank Account",
+          "description": "The verified own-name bank account used for deposits and withdrawals.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-money-team",
+          "systemOfRecordId": "app-payments-hub",
+          "retention": "Relationship end + 5 years (AML)",
+          "keyAttributes": [
+            "IBAN",
+            "holder name check",
+            "verification date"
+          ]
+        },
+        {
+          "id": "de-cash-ledger",
+          "name": "Client Cash Ledger Entry",
+          "description": "Available, reserved and pending client cash movements.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-payments-ops",
+          "systemOfRecordId": "app-client-money-ledger",
+          "retention": "7 years (Dutch fiscal retention)",
+          "keyAttributes": [
+            "entry id",
+            "type",
+            "amount",
+            "value date"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-payment",
+              "label": "is caused by",
+              "cardinality": "0..1"
+            }
+          ]
+        },
+        {
+          "id": "de-payment",
+          "name": "Payment Transaction",
+          "description": "Deposits, direct debits, returns and withdrawals.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-payments-ops",
+          "systemOfRecordId": "app-payments-hub",
+          "retention": "7 years (Dutch fiscal retention)",
+          "keyAttributes": [
+            "payment id",
+            "method",
+            "status",
+            "end-to-end id"
+          ]
+        },
+        {
+          "id": "de-interest-accrual",
+          "name": "Interest Accrual",
+          "description": "Daily accruals and monthly credits by rate version.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-money-team",
+          "systemOfRecordId": "app-interest-engine",
+          "retention": "7 years (Dutch fiscal retention)",
+          "keyAttributes": [
+            "date",
+            "balance",
+            "rate version",
+            "credited amount"
+          ]
+        },
+        {
+          "id": "de-fee-charge",
+          "name": "Fee Charge",
+          "description": "Calculated, charged and corrected subscription, service and order fees.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-finance",
+          "systemOfRecordId": "app-billing",
+          "retention": "7 years (Dutch fiscal retention)",
+          "keyAttributes": [
+            "charge id",
+            "fee type",
+            "tariff version",
+            "amount"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-tariff",
+              "label": "applies",
+              "cardinality": "n..1"
+            }
+          ]
+        },
+        {
+          "id": "de-savings-account",
+          "name": "Savings Account",
+          "description": "A flexible savings account or term deposit held with ABN AMRO for a BUX client.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-money-team",
+          "systemOfRecordId": "app-abn-savings-ledger",
+          "retention": "7 years (Dutch fiscal retention)",
+          "keyAttributes": [
+            "account id",
+            "product",
+            "rate",
+            "maturity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-asset",
+      "name": "Asset Servicing",
+      "description": "Positions after the trade and what happens to them.",
+      "ownerId": "org-investment-ops",
+      "entities": [
+        {
+          "id": "de-position",
+          "name": "Client Position",
+          "description": "Client entitlement per instrument, confirmed against custody records.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-investment-ops",
+          "systemOfRecordId": "app-position-keeping",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "account",
+            "ISIN",
+            "quantity",
+            "restriction"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-corporate-action",
+              "label": "is affected by",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-recon-break",
+          "name": "Reconciliation Break",
+          "description": "A difference between BUX records and custody or bank evidence, with owner and age.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-investment-ops",
+          "systemOfRecordId": "app-recon-legacy",
+          "retention": "7 years",
+          "keyAttributes": [
+            "break id",
+            "type",
+            "amount",
+            "age",
+            "owner"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-position",
+              "label": "concerns",
+              "cardinality": "0..1"
+            },
+            {
+              "targetId": "de-cash-ledger",
+              "label": "concerns",
+              "cardinality": "0..1"
+            }
+          ]
+        },
+        {
+          "id": "de-corporate-action",
+          "name": "Corporate Action",
+          "description": "Dividends, splits and elections with entitlements and tax.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-investment-ops",
+          "systemOfRecordId": "app-corporate-actions",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "event id",
+            "type",
+            "ex date",
+            "rate"
+          ]
+        },
+        {
+          "id": "de-lending-agreement",
+          "name": "Lending Agreement",
+          "description": "Opt-in consent, loans, collateral context and income shares.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-investment-ops",
+          "systemOfRecordId": "app-sec-lending",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "agreement version",
+            "opt-in date",
+            "income"
+          ]
+        },
+        {
+          "id": "de-transfer-case",
+          "name": "Transfer Case",
+          "description": "An inbound portfolio transfer with authorizations and broker exchanges.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-investment-ops",
+          "systemOfRecordId": "app-transfer-desk",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "case id",
+            "sending broker",
+            "ISINs",
+            "status"
+          ]
+        },
+        {
+          "id": "de-tax-record",
+          "name": "Tax Record",
+          "description": "Withheld taxes, tax events and annual statements per country.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-asset-team",
+          "systemOfRecordId": "app-tax-engine",
+          "retention": "7 years (Dutch fiscal retention)",
+          "keyAttributes": [
+            "tax year",
+            "country",
+            "withheld amount",
+            "statement version"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-service",
+      "name": "Service & Communications",
+      "description": "Client interactions.",
+      "ownerId": "org-client-service",
+      "entities": [
+        {
+          "id": "de-support-case",
+          "name": "Support Case",
+          "description": "Questions, complaints and their owner, evidence and outcome.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-client-service",
+          "systemOfRecordId": "app-support-desk",
+          "retention": "Closure + 5 years",
+          "keyAttributes": [
+            "case id",
+            "category",
+            "owner",
+            "outcome"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-client",
+              "label": "concerns",
+              "cardinality": "n..1"
+            }
+          ]
+        },
+        {
+          "id": "de-notification",
+          "name": "Notification Record",
+          "description": "Classified client messages with delivery evidence.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-commercial",
+          "systemOfRecordId": "app-notification-service",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "message id",
+            "class",
+            "channel",
+            "delivery status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-control",
+      "name": "Risk, Control & Finance",
+      "description": "Evidence and records that a regulated firm must keep.",
+      "ownerId": "org-risk-compliance",
+      "entities": [
+        {
+          "id": "de-risk-alert",
+          "name": "Risk Alert & Decision",
+          "description": "AML, fraud and sanctions alerts and reviewer decisions.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-fincrime",
+          "systemOfRecordId": "app-transaction-monitoring",
+          "retention": "Relationship end + 5 years (AML)",
+          "keyAttributes": [
+            "alert id",
+            "scenario",
+            "decision",
+            "reviewer"
+          ]
+        },
+        {
+          "id": "de-transaction-report",
+          "name": "Transaction Report",
+          "description": "MiFIR transaction reports and their acceptance status.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-risk-compliance",
+          "systemOfRecordId": "app-mifir-reporting",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "report id",
+            "trade ref",
+            "status"
+          ]
+        },
+        {
+          "id": "de-regulatory-record",
+          "name": "Regulatory Evidence Record",
+          "description": "Immutable evidence of what a client saw and which rule applied.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-risk-compliance",
+          "systemOfRecordId": "app-records-archive",
+          "retention": "5 years, up to 7 on supervisor request (MiFID II)",
+          "keyAttributes": [
+            "record id",
+            "decision type",
+            "rule version",
+            "hash"
+          ]
+        },
+        {
+          "id": "de-gl-journal",
+          "name": "General Ledger Journal",
+          "description": "Accounting entries for BUX's own books and client-money control accounts.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-finance",
+          "systemOfRecordId": "app-finance-erp",
+          "retention": "7 years (Dutch fiscal retention)",
+          "keyAttributes": [
+            "journal id",
+            "account",
+            "period",
+            "amount"
+          ]
+        },
+        {
+          "id": "de-ict-third-party",
+          "name": "ICT Third-Party Contract",
+          "description": "Register entry for an ICT service provider as required by DORA.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-risk-compliance",
+          "systemOfRecordId": "app-grc",
+          "retention": "Contract end + 5 years",
+          "keyAttributes": [
+            "provider",
+            "service",
+            "criticality",
+            "exit plan"
+          ]
+        }
+      ]
+    }
+  ]
+}

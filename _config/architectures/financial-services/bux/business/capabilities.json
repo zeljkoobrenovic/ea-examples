@@ -1,0 +1,545 @@
+{
+  "capabilities": [
+    {
+      "id": "cap-acquisition",
+      "name": "Client Acquisition & Onboarding",
+      "description": "Attract clients and open accounts safely in every country.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-commercial",
+      "children": [
+        {
+          "id": "cap-marketing",
+          "name": "Marketing & Campaigns",
+          "description": "Brand, campaigns, referrals-free acquisition and lifecycle marketing.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-commercial"
+        },
+        {
+          "id": "cap-onboarding",
+          "name": "Client Onboarding",
+          "description": "Collect client, residence, tax and linked-account details and reach an account decision.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-investing-team"
+        },
+        {
+          "id": "cap-kyc",
+          "name": "KYC & Identity Verification",
+          "description": "Verify identity, screen sanctions and PEP lists and refresh due diligence.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-fincrime"
+        },
+        {
+          "id": "cap-appropriateness",
+          "name": "Appropriateness Assessment",
+          "description": "Test product knowledge before complex products such as ETCs and crypto ETPs.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-risk-compliance"
+        },
+        {
+          "id": "cap-client-auth",
+          "name": "Client Authentication & Device Trust",
+          "description": "Authenticate clients, bind trusted devices and confirm sensitive actions.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-platform"
+        }
+      ]
+    },
+    {
+      "id": "cap-proposition",
+      "name": "Proposition & Pricing",
+      "description": "Define tiers, tariffs and the investable universe.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-commercial",
+      "children": [
+        {
+          "id": "cap-tiers",
+          "name": "Service Tier & Subscription Management",
+          "description": "Manage Basic, Plus and Prime entitlements, upgrades and allowances.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-commercial"
+        },
+        {
+          "id": "cap-pricing",
+          "name": "Pricing & Fee Charging",
+          "description": "Govern dated tariffs and charge subscription, service and order fees and FX markup.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-commercial"
+        },
+        {
+          "id": "cap-instrument-data",
+          "name": "Instrument & Market Data",
+          "description": "Maintain supported instruments, documents, restrictions and licensed prices.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-trading-team"
+        }
+      ]
+    },
+    {
+      "id": "cap-investing",
+      "name": "Investing & Trading",
+      "description": "Help clients decide, place orders and run plans.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-product-eng",
+      "children": [
+        {
+          "id": "cap-discovery",
+          "name": "Discovery & Investor Education",
+          "description": "Search, compare and explain instruments and risks.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-investing-team"
+        },
+        {
+          "id": "cap-investment-plans",
+          "name": "Investment Plan Management",
+          "description": "Run recurring fractional plans funded by direct debit.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-investing-team"
+        },
+        {
+          "id": "cap-model-portfolios",
+          "name": "Model Portfolio Management",
+          "description": "Publish partner-built model portfolios and apply authorized changes.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-investing-team"
+        },
+        {
+          "id": "cap-order-mgmt",
+          "name": "Order Management",
+          "description": "Capture market, limit, GTC and Zero Orders and keep one order state.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-trading-team"
+        },
+        {
+          "id": "cap-execution",
+          "name": "Execution & Order Routing",
+          "description": "Route orders to clearing and venues and capture trades.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-trading-team"
+        },
+        {
+          "id": "cap-fractional",
+          "name": "Fractional Share Allocation",
+          "description": "Allocate whole-share trades and events across fractional holdings.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-trading-team"
+        },
+        {
+          "id": "cap-cost-disclosure",
+          "name": "Cost, Tax & FX Disclosure",
+          "description": "Show itemized costs, taxes and FX before and after an order.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-trading-team"
+        },
+        {
+          "id": "cap-portfolio-reporting",
+          "name": "Portfolio & Performance Reporting",
+          "description": "Explain holdings, returns, income and costs from reconciled records.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-investing-team"
+        }
+      ]
+    },
+    {
+      "id": "cap-money",
+      "name": "Client Money & Savings",
+      "description": "Move, safeguard and reward client cash.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-money-team",
+      "children": [
+        {
+          "id": "cap-payments",
+          "name": "Deposits, Withdrawals & Linked Accounts",
+          "description": "Process deposits, direct debits and withdrawals through a verified linked account.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-money-team"
+        },
+        {
+          "id": "cap-cash-interest",
+          "name": "Cash Interest Management",
+          "description": "Accrue daily and pay monthly interest by tier and balance.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-money-team"
+        },
+        {
+          "id": "cap-savings",
+          "name": "Savings Product Access",
+          "description": "Give access to flexible savings and term deposits held with ABN AMRO.",
+          "importance": "high",
+          "maturity": 1,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-money-team",
+          "notes": "Planned; BUX Savings was announced but is not live at baseline."
+        },
+        {
+          "id": "cap-safeguarding",
+          "name": "Client Money Safeguarding & Reconciliation",
+          "description": "Segregate client money and reconcile it daily with bank accounts.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-payments-ops"
+        }
+      ]
+    },
+    {
+      "id": "cap-asset-servicing",
+      "name": "Asset Servicing",
+      "description": "Keep client securities correct after the trade.",
+      "importance": "high",
+      "maturity": 2,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-investment-ops",
+      "children": [
+        {
+          "id": "cap-custody",
+          "name": "Custody & Position Reconciliation",
+          "description": "Reconcile client positions with BUX Custody and ABN AMRO Clearing records.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-investment-ops"
+        },
+        {
+          "id": "cap-corporate-actions",
+          "name": "Corporate Actions & Dividends",
+          "description": "Apply dividends, splits and elections with correct tax.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-investment-ops"
+        },
+        {
+          "id": "cap-securities-lending",
+          "name": "Securities Lending",
+          "description": "Manage opt-in lending, collateral information and income sharing.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-investment-ops"
+        },
+        {
+          "id": "cap-portfolio-transfer",
+          "name": "Portfolio Transfer",
+          "description": "Check, authorize and track inbound transfers from other brokers.",
+          "importance": "medium",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-investment-ops"
+        },
+        {
+          "id": "cap-client-tax",
+          "name": "Client Tax Processing & Statements",
+          "description": "Withhold supported taxes and publish annual statements per country.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-asset-team"
+        }
+      ]
+    },
+    {
+      "id": "cap-client-service",
+      "name": "Client Service",
+      "description": "Answer, resolve and inform clients.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-client-service",
+      "children": [
+        {
+          "id": "cap-support",
+          "name": "Client Support & Case Management",
+          "description": "Help centre, conversations, cases and complaints with one owner.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-client-service"
+        },
+        {
+          "id": "cap-notifications",
+          "name": "Client Communications & Notifications",
+          "description": "Deliver account, plan, rate and event messages with delivery evidence.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-commercial"
+        }
+      ]
+    },
+    {
+      "id": "cap-risk-compliance",
+      "name": "Risk, Compliance & Financial Crime",
+      "description": "Detect, control and report as a regulated investment firm.",
+      "importance": "high",
+      "maturity": 2,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-risk-compliance",
+      "children": [
+        {
+          "id": "cap-transaction-monitoring",
+          "name": "Transaction Monitoring & Fraud Prevention",
+          "description": "Detect suspicious money and access activity and keep reviewable decisions.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-fincrime"
+        },
+        {
+          "id": "cap-regulatory-reporting",
+          "name": "Regulatory & Transaction Reporting",
+          "description": "MiFIR transaction reporting and supervisory returns.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-risk-compliance"
+        },
+        {
+          "id": "cap-execution-quality",
+          "name": "Best Execution & Record Keeping",
+          "description": "Monitor execution quality and retain trade and communication records.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-risk-compliance"
+        },
+        {
+          "id": "cap-compliance-risk",
+          "name": "Compliance, Operational & ICT Risk Management",
+          "description": "Policies, controls testing, incidents and the ICT third-party register.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-risk-compliance"
+        }
+      ]
+    },
+    {
+      "id": "cap-finance",
+      "name": "Finance & Treasury",
+      "description": "Account, fund and report BUX as a group subsidiary.",
+      "importance": "high",
+      "maturity": 2,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-finance",
+      "children": [
+        {
+          "id": "cap-accounting",
+          "name": "Financial Accounting & Close",
+          "description": "General ledger, month-end close and group consolidation input.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-finance"
+        },
+        {
+          "id": "cap-treasury",
+          "name": "Treasury & Liquidity Management",
+          "description": "Manage own funds, liquidity and the placement of client cash.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-finance"
+        },
+        {
+          "id": "cap-prudential-reporting",
+          "name": "Prudential & Group Financial Reporting",
+          "description": "IFR/IFD prudential returns and group reporting packs.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-finance"
+        },
+        {
+          "id": "cap-procurement",
+          "name": "Procurement & Vendor Management",
+          "description": "Contract, onboard and review suppliers, including ICT third parties.",
+          "importance": "medium",
+          "maturity": 2,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-finance"
+        }
+      ]
+    },
+    {
+      "id": "cap-enterprise",
+      "name": "Enterprise Support",
+      "description": "Run BUX as an employer and workplace.",
+      "importance": "medium",
+      "maturity": 3,
+      "targetMaturity": 3,
+      "investment": "maintain",
+      "ownerId": "org-people",
+      "children": [
+        {
+          "id": "cap-hr",
+          "name": "People Management & Payroll",
+          "description": "Recruitment, HR records, performance and payroll interface.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-people"
+        },
+        {
+          "id": "cap-workplace",
+          "name": "Workplace & Collaboration",
+          "description": "Email, documents, chat and endpoint management.",
+          "importance": "low",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-people"
+        }
+      ]
+    },
+    {
+      "id": "cap-technology",
+      "name": "Technology & Data Management",
+      "description": "Secure, deliver and analyse.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-platform",
+      "children": [
+        {
+          "id": "cap-security-ops",
+          "name": "Security Operations",
+          "description": "Detect and respond to security events; vulnerability management.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-security"
+        },
+        {
+          "id": "cap-workforce-iam",
+          "name": "Workforce Identity & Access",
+          "description": "Employee and contractor identity, privileged access and joiner-mover-leaver.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-security"
+        },
+        {
+          "id": "cap-data-analytics",
+          "name": "Data & Analytics",
+          "description": "Data platform, BI, product analytics and data governance.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-data"
+        },
+        {
+          "id": "cap-engineering-platform",
+          "name": "Software Delivery & Cloud Platform",
+          "description": "CI/CD, landing zone, observability and developer self-service.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-platform"
+        },
+        {
+          "id": "cap-architecture",
+          "name": "Architecture & Portfolio Management",
+          "description": "Architecture repository, design governance and TIME assessment.",
+          "importance": "medium",
+          "maturity": 2,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-ea"
+        }
+      ]
+    }
+  ]
+}

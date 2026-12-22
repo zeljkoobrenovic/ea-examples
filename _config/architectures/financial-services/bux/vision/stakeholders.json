@@ -1,0 +1,340 @@
+{
+  "stakeholders": [
+    {
+      "id": "sh-ceo",
+      "name": "CEO & Management Board",
+      "category": "Executive",
+      "description": "Accountable for BUX strategy, growth and the integration plan agreed with ABN AMRO.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Client growth and retention against Trade Republic and Scalable",
+        "Path to profitability",
+        "Autonomy of the BUX brand inside the group"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Monthly change portfolio board"
+    },
+    {
+      "id": "sh-cfo",
+      "name": "Chief Financial Officer",
+      "category": "Executive",
+      "description": "Owns finance, treasury, procurement and the business case for the integration programme.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Run cost per client",
+        "Group reporting deadlines",
+        "Revenue from fees, FX and interest margin"
+      ],
+      "viewpoints": [
+        "roadmap",
+        "applications"
+      ],
+      "communication": "Change portfolio board and group finance calls"
+    },
+    {
+      "id": "sh-cto",
+      "name": "Chief Technology Officer",
+      "category": "Executive",
+      "description": "Owns engineering, platform, data and IT operations.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Legacy services and Java 8 estate",
+        "Delivery capacity during integration",
+        "Reliability at market open"
+      ],
+      "viewpoints": [
+        "applications",
+        "technology",
+        "roadmap"
+      ],
+      "communication": "Weekly with the lead architect"
+    },
+    {
+      "id": "sh-cpo",
+      "name": "Chief Product Officer",
+      "category": "Executive",
+      "description": "Owns the client propositions: tiers, investing, plans, cash and savings.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Time-to-market for propositions",
+        "Savings launch",
+        "Clear costs and order results for clients"
+      ],
+      "viewpoints": [
+        "business",
+        "vision"
+      ],
+      "communication": "Quarterly capability review"
+    },
+    {
+      "id": "sh-coo",
+      "name": "Chief Operating Officer",
+      "category": "Executive",
+      "description": "Owns client service and investment and payments operations.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Manual reconciliation and transfer work",
+        "Case backlog",
+        "Operational incidents"
+      ],
+      "viewpoints": [
+        "business",
+        "applications"
+      ],
+      "communication": "Monthly operations review"
+    },
+    {
+      "id": "sh-cro",
+      "name": "Chief Risk & Compliance Officer",
+      "category": "Risk & Compliance",
+      "description": "Second line for compliance, financial crime, operational and ICT risk; regulatory liaison.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "MiFID II and DORA compliance",
+        "AML and sanctions controls",
+        "Outsourcing to group and vendors"
+      ],
+      "viewpoints": [
+        "governance",
+        "data"
+      ],
+      "communication": "Chairs the risk & compliance committee"
+    },
+    {
+      "id": "sh-ciso",
+      "name": "Chief Information Security Officer",
+      "category": "Risk & Compliance",
+      "description": "Accountable for information security and alignment with group security standards.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Account takeover",
+        "Third-party security",
+        "Detection and response coverage"
+      ],
+      "viewpoints": [
+        "technology",
+        "governance"
+      ],
+      "communication": "Design board and risk committee"
+    },
+    {
+      "id": "sh-data-lead",
+      "name": "Head of Data & Privacy",
+      "category": "Risk & Compliance",
+      "description": "Leads data governance, analytics and the privacy office (DPO role modelled here).",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Data ownership",
+        "Data sharing with the parent bank",
+        "Analytics on reconciled data"
+      ],
+      "viewpoints": [
+        "data",
+        "governance"
+      ],
+      "communication": "Risk & compliance committee"
+    },
+    {
+      "id": "sh-chief-architect",
+      "name": "Lead Enterprise Architect",
+      "category": "Architecture",
+      "description": "Leads the architecture & portfolio office and chairs the design board.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Coherent target state",
+        "Traceability from objectives to change",
+        "Fit with group architecture"
+      ],
+      "viewpoints": [
+        "preliminary",
+        "vision",
+        "business",
+        "applications",
+        "roadmap",
+        "governance"
+      ],
+      "communication": "Owns the repository; bi-weekly design board"
+    },
+    {
+      "id": "sh-abn-group",
+      "name": "ABN AMRO Group (shareholder)",
+      "category": "Owner",
+      "description": "Parent company since 2024; sets group policies, platforms and funding and chairs the integration board.",
+      "power": "high",
+      "interest": "medium",
+      "concerns": [
+        "Return on the acquisition",
+        "Group risk appetite and policies",
+        "Use of group platforms and shared services"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Quarterly integration board"
+    },
+    {
+      "id": "sh-regulators",
+      "name": "Supervisors (AFM, DNB)",
+      "category": "External",
+      "description": "Dutch conduct and prudential supervisors; host-country supervisors through passporting.",
+      "power": "high",
+      "interest": "low",
+      "concerns": [
+        "Client asset protection",
+        "Best execution and cost transparency",
+        "ICT resilience and outsourcing"
+      ],
+      "viewpoints": [
+        "governance"
+      ],
+      "communication": "Through risk & compliance"
+    },
+    {
+      "id": "sh-investors",
+      "name": "Retail investors",
+      "category": "Customer",
+      "description": "Clients on Basic, Plus and Prime who buy stocks and ETFs or run Investment Plans.",
+      "power": "low",
+      "interest": "high",
+      "concerns": [
+        "Clear costs before an order",
+        "Reliable orders at market open",
+        "Correct statements and tax records"
+      ],
+      "viewpoints": [
+        "business"
+      ],
+      "communication": "Client research, app reviews and support insights"
+    },
+    {
+      "id": "sh-savers",
+      "name": "Cash & savings clients",
+      "category": "Customer",
+      "description": "Clients who hold uninvested cash for interest or will use BUX Savings.",
+      "power": "low",
+      "interest": "high",
+      "concerns": [
+        "Rate clarity",
+        "Fast withdrawals",
+        "Deposit protection"
+      ],
+      "viewpoints": [
+        "business"
+      ],
+      "communication": "Client research"
+    },
+    {
+      "id": "sh-client-ops",
+      "name": "Client service & operations staff",
+      "category": "Employee",
+      "description": "Support agents and investment, payments and transfer operations specialists.",
+      "power": "low",
+      "interest": "high",
+      "concerns": [
+        "One view of the client's evidence",
+        "Fewer spreadsheets and swivel-chair tasks",
+        "Clear ownership of breaks"
+      ],
+      "viewpoints": [
+        "applications"
+      ],
+      "communication": "Operations panel per release"
+    },
+    {
+      "id": "sh-delivery-leads",
+      "name": "Product & engineering leads",
+      "category": "Delivery",
+      "description": "Leads of the product teams and the platform team.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Clear target state",
+        "Platform self-service",
+        "Realistic sequencing with group dependencies"
+      ],
+      "viewpoints": [
+        "applications",
+        "technology",
+        "roadmap"
+      ],
+      "communication": "Engineering all-hands and architecture guild"
+    },
+    {
+      "id": "sh-clearing",
+      "name": "ABN AMRO Clearing & market partners",
+      "category": "Partner",
+      "description": "Clearing, custody and execution partners and the payment providers BUX relies on.",
+      "power": "medium",
+      "interest": "medium",
+      "concerns": [
+        "Stable interface contracts",
+        "Cut-off times and file quality"
+      ],
+      "viewpoints": [
+        "applications"
+      ],
+      "communication": "Monthly service review"
+    },
+    {
+      "id": "sh-asset-manager",
+      "name": "Model portfolio partner",
+      "category": "Partner",
+      "description": "J.P. Morgan Asset Management, which creates the Prime Investment Plan model portfolios (public fact).",
+      "power": "medium",
+      "interest": "low",
+      "concerns": [
+        "Correct implementation of model changes",
+        "Disclosure accuracy"
+      ],
+      "viewpoints": [
+        "business"
+      ],
+      "communication": "Quarterly partner review"
+    },
+    {
+      "id": "sh-vendors",
+      "name": "SaaS & data vendors",
+      "category": "Partner",
+      "description": "Suppliers of identity verification, support, messaging, market data and reporting services.",
+      "power": "low",
+      "interest": "medium",
+      "concerns": [
+        "Roadmap alignment",
+        "Contract scope and exit terms"
+      ],
+      "viewpoints": [
+        "technology"
+      ],
+      "communication": "Quarterly vendor reviews"
+    },
+    {
+      "id": "sh-works-council",
+      "name": "Works council",
+      "category": "Employee",
+      "description": "Employee representation consulted on organizational change during integration.",
+      "power": "medium",
+      "interest": "medium",
+      "concerns": [
+        "Impact of group shared services on roles",
+        "Employee monitoring"
+      ],
+      "viewpoints": [
+        "vision"
+      ],
+      "communication": "Formal advice requests"
+    }
+  ]
+}

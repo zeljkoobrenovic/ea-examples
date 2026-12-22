@@ -1,0 +1,172 @@
+{
+  "principles": [
+    {
+      "id": "pr-client-outcome",
+      "name": "Clear client outcome first",
+      "domain": "business",
+      "statement": "Architecture choices are justified by a client or business outcome that can be measured, such as a clearer cost, a faster deposit or a correct statement.",
+      "rationale": "BUX competes with Trade Republic, Scalable Capital and DEGIRO on simplicity and price; change that does not move an outcome adds cost and risk.",
+      "implications": [
+        "Every work package names the objectives it contributes to.",
+        "Designs state which client journey or value stream they change.",
+        "Proposals without an outcome hypothesis are returned by the design board."
+      ]
+    },
+    {
+      "id": "pr-capability-ownership",
+      "name": "One accountable owner per capability",
+      "domain": "business",
+      "statement": "Each business capability has one accountable owner, whether it is run by a BUX team, a BUX operations desk or an ABN AMRO group platform.",
+      "rationale": "Capabilities split between BUX, ABN AMRO Clearing and SaaS vendors fall between chairs, especially reconciliation and tax.",
+      "implications": [
+        "The capability map records an owner for every capability.",
+        "Capabilities delivered by a group platform keep a BUX owner for the client outcome.",
+        "Outsourced capabilities have a named vendor manager."
+      ]
+    },
+    {
+      "id": "pr-client-assets-safe",
+      "name": "Client assets are segregated and provable",
+      "domain": "business",
+      "statement": "Client money and securities are always recorded separately from BUX's own, and every client balance can be proven against an independent custody or bank record.",
+      "rationale": "Asset protection is the core promise of a regulated broker and a supervisory priority.",
+      "implications": [
+        "Daily position and cash reconciliation against custody and bank statements.",
+        "Unreconciled breaks are owned, aged and reported.",
+        "No change to ledgers goes live without reconciliation evidence."
+      ]
+    },
+    {
+      "id": "pr-single-source",
+      "name": "One system of record per entity",
+      "domain": "data",
+      "statement": "Each data entity is mastered in exactly one system of record; other copies are read-only replicas or caches.",
+      "rationale": "Positions, cash and fees are duplicated across the order system, ledgers, the clearing feed and spreadsheets, which causes breaks and client complaints.",
+      "implications": [
+        "Migrations move mastership explicitly and retire the old master.",
+        "Spreadsheets are never a system of record.",
+        "Two-way synchronization requires a dispensation."
+      ]
+    },
+    {
+      "id": "pr-evidence-by-design",
+      "name": "Keep the evidence with the decision",
+      "domain": "data",
+      "statement": "Every client-facing decision (account approval, appropriateness, cost quote, order result, interest, tax withheld) stores what was shown, which rule version applied and the outcome.",
+      "rationale": "MiFID II record keeping, complaints and audits require the firm to reproduce what a client saw and why.",
+      "implications": [
+        "Rule and tariff versions are dated and referenced by each decision.",
+        "Evidence is written to the regulatory records archive.",
+        "Support can retrieve evidence without database access."
+      ]
+    },
+    {
+      "id": "pr-data-classified",
+      "name": "Data is owned, classified and retained deliberately",
+      "domain": "data",
+      "statement": "Every data entity has an owner, a classification and a retention period that is enforced technically.",
+      "rationale": "Client identity, holdings and tax data are confidential or restricted; retention differs between AML, MiFID and GDPR obligations.",
+      "implications": [
+        "Entities without owner or classification fail design review.",
+        "Retention jobs run per entity.",
+        "Test environments use synthetic or masked data."
+      ]
+    },
+    {
+      "id": "pr-reuse-group",
+      "name": "Reuse group platforms, then buy, then build",
+      "domain": "application",
+      "statement": "Prefer an ABN AMRO group platform where it meets BUX's needs, then a market product, and build only where BUX differentiates for the client.",
+      "rationale": "Since the 2024 acquisition, duplicated back-office platforms cost money and duplicate controls; BUX differentiates on the app, plans and pricing, not on general ledger or workforce identity.",
+      "implications": [
+        "New back-office needs are first mapped to group platforms.",
+        "Custom builds require a differentiation argument in the decision record.",
+        "Client-facing experience stays under BUX control."
+      ]
+    },
+    {
+      "id": "pr-api-event",
+      "name": "API- and event-first integration",
+      "domain": "application",
+      "statement": "Applications integrate through versioned APIs and business events on the event backbone; no new shared-database or spreadsheet integration.",
+      "rationale": "Point-to-point and file-based links to clearing, payments and reporting make every change and every migration expensive.",
+      "implications": [
+        "New interfaces are published through the API gateway or the event backbone.",
+        "File interfaces with external parties are wrapped by an owned adapter.",
+        "Interface contracts have an owner and listed consumers."
+      ]
+    },
+    {
+      "id": "pr-retire-before-add",
+      "name": "Retire before you add",
+      "domain": "application",
+      "statement": "Every change that adds an application names what it retires or why the portfolio may grow.",
+      "rationale": "Product pivots (CFDs, crypto, zero-commission, plans, savings) left run-off systems and tools behind.",
+      "implications": [
+        "Business cases include decommissioning cost and date.",
+        "Applications rated Eliminate have a retirement plateau.",
+        "Portfolio size is reported to the portfolio board."
+      ]
+    },
+    {
+      "id": "pr-cloud-native",
+      "name": "Cloud-native on the standard landing zone",
+      "domain": "technology",
+      "statement": "Workloads run on the standard AWS EU landing zone as managed services or containers, unless a group platform is chosen.",
+      "rationale": "A small engineering organization cannot afford to patch servers; group integration should not reintroduce data-centre hosting.",
+      "implications": [
+        "Self-managed EC2 hosts are Containment.",
+        "Client data stays in EU regions.",
+        "Group-hosted workloads follow the group landing zone standards."
+      ]
+    },
+    {
+      "id": "pr-standard-platforms",
+      "name": "Few standard technologies",
+      "domain": "technology",
+      "statement": "Use technology rated Standard in the technology reference model; Containment technology is not used for new work.",
+      "rationale": "A small team cannot staff many stacks; Java 8, MySQL 5.7 and self-hosted logging are already overdue.",
+      "implications": [
+        "Standards are reviewed twice a year.",
+        "Emerging technology needs a time-boxed trial.",
+        "End-of-support dates drive the roadmap."
+      ]
+    },
+    {
+      "id": "pr-zero-trust",
+      "name": "Zero trust and least privilege",
+      "domain": "security",
+      "statement": "No implicit trust from network location; every human and service access is authenticated, authorized and logged with least privilege.",
+      "rationale": "Brokers are targets for account takeover and payment fraud; DORA and group security standards require demonstrable access control.",
+      "implications": [
+        "Production access is just-in-time and recorded.",
+        "Clients confirm sensitive actions on a trusted device.",
+        "Service-to-service calls use workload identity."
+      ]
+    },
+    {
+      "id": "pr-operational-resilience",
+      "name": "Operational resilience is tested",
+      "domain": "security",
+      "statement": "Critical services (login, orders, deposits and withdrawals, statements) have impact tolerances that are tested, including for third parties.",
+      "rationale": "DORA applies to investment firms and their ICT third parties from January 2025; outages during market hours harm clients directly.",
+      "implications": [
+        "Critical services define RTO, RPO and impact tolerances.",
+        "ICT third parties are in the register with exit plans.",
+        "Failover and market-open load tests are part of release governance."
+      ]
+    },
+    {
+      "id": "pr-privacy-by-design",
+      "name": "Privacy by design",
+      "domain": "security",
+      "statement": "Personal data processing is minimized, purpose-bound and assessed before it starts.",
+      "rationale": "GDPR applies to every client in eight countries, and sharing data with the parent bank needs a lawful basis.",
+      "implications": [
+        "DPIAs gate new processing and any new data flow to the group.",
+        "Marketing uses consented data only.",
+        "AI use of client data goes through an approved gateway."
+      ]
+    }
+  ]
+}

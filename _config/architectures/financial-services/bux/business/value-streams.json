@@ -1,0 +1,388 @@
+{
+  "valueStreams": [
+    {
+      "id": "vs-first-investment",
+      "name": "Become an investor",
+      "description": "From downloading the app to a first funded investment.",
+      "trigger": "A prospect downloads the BUX app.",
+      "valueProposition": "Open an account in minutes, fund it from your own bank and make a first investment from EUR 10 with clear costs.",
+      "stakeholderIds": [
+        "sh-investors"
+      ],
+      "stages": [
+        {
+          "id": "discover",
+          "name": "Discover",
+          "description": "Learn what BUX offers and which tier fits.",
+          "capabilityIds": [
+            "cap-marketing",
+            "cap-discovery",
+            "cap-tiers"
+          ]
+        },
+        {
+          "id": "apply",
+          "name": "Apply & verify",
+          "description": "Provide details, verify identity, screen and decide.",
+          "capabilityIds": [
+            "cap-onboarding",
+            "cap-kyc",
+            "cap-client-auth"
+          ],
+          "exitCriteria": "Account approved"
+        },
+        {
+          "id": "fund",
+          "name": "Fund",
+          "description": "Link the bank account and deposit money.",
+          "capabilityIds": [
+            "cap-payments",
+            "cap-safeguarding",
+            "cap-transaction-monitoring"
+          ]
+        },
+        {
+          "id": "first-order",
+          "name": "First investment",
+          "description": "Pass any test, see costs and place the first order.",
+          "capabilityIds": [
+            "cap-appropriateness",
+            "cap-cost-disclosure",
+            "cap-order-mgmt",
+            "cap-execution",
+            "cap-fractional"
+          ],
+          "exitCriteria": "First trade settled"
+        },
+        {
+          "id": "welcome",
+          "name": "Welcome",
+          "description": "Confirm, explain and guide next steps.",
+          "capabilityIds": [
+            "cap-notifications",
+            "cap-portfolio-reporting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-recurring-investing",
+      "name": "Invest automatically through a plan",
+      "description": "From choosing a plan to monthly cycles that complete or explain exceptions.",
+      "trigger": "A client creates an Investment Plan or chooses a Prime plan.",
+      "valueProposition": "Build wealth automatically from EUR 5 per asset and always know what each cycle did.",
+      "stakeholderIds": [
+        "sh-investors",
+        "sh-asset-manager"
+      ],
+      "stages": [
+        {
+          "id": "choose",
+          "name": "Choose plan",
+          "description": "Build an allocation or pick a model portfolio.",
+          "capabilityIds": [
+            "cap-investment-plans",
+            "cap-model-portfolios",
+            "cap-appropriateness"
+          ]
+        },
+        {
+          "id": "collect",
+          "name": "Collect funding",
+          "description": "Collect the direct debit on schedule.",
+          "capabilityIds": [
+            "cap-payments",
+            "cap-safeguarding"
+          ]
+        },
+        {
+          "id": "execute",
+          "name": "Execute cycle",
+          "description": "Buy fractional amounts for each asset.",
+          "capabilityIds": [
+            "cap-order-mgmt",
+            "cap-execution",
+            "cap-fractional"
+          ]
+        },
+        {
+          "id": "rebalance",
+          "name": "Apply model changes",
+          "description": "Apply partner model changes after review.",
+          "capabilityIds": [
+            "cap-model-portfolios"
+          ]
+        },
+        {
+          "id": "report",
+          "name": "Report",
+          "description": "Show the outcome and costs of every cycle.",
+          "capabilityIds": [
+            "cap-portfolio-reporting",
+            "cap-notifications",
+            "cap-cost-disclosure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-trade-to-settle",
+      "name": "Place and settle a trade",
+      "description": "From an order ticket to a settled, reconciled and reported position.",
+      "trigger": "A client opens an order ticket.",
+      "valueProposition": "Know the cost before you trade and trust that the result is exactly what you were shown.",
+      "stakeholderIds": [
+        "sh-investors",
+        "sh-clearing",
+        "sh-regulators"
+      ],
+      "stages": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Show price, costs, taxes and FX.",
+          "capabilityIds": [
+            "cap-instrument-data",
+            "cap-cost-disclosure",
+            "cap-pricing"
+          ]
+        },
+        {
+          "id": "order",
+          "name": "Order",
+          "description": "Validate and accept the order.",
+          "capabilityIds": [
+            "cap-order-mgmt",
+            "cap-appropriateness",
+            "cap-tiers"
+          ]
+        },
+        {
+          "id": "route",
+          "name": "Route & fill",
+          "description": "Route to clearing and capture fills.",
+          "capabilityIds": [
+            "cap-execution",
+            "cap-fractional"
+          ]
+        },
+        {
+          "id": "settle",
+          "name": "Settle & reconcile",
+          "description": "Settle and reconcile positions and cash.",
+          "capabilityIds": [
+            "cap-custody",
+            "cap-safeguarding"
+          ]
+        },
+        {
+          "id": "report-trade",
+          "name": "Report",
+          "description": "Report to the client and the supervisor.",
+          "capabilityIds": [
+            "cap-regulatory-reporting",
+            "cap-execution-quality",
+            "cap-portfolio-reporting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-cash-to-savings",
+      "name": "Hold cash and save",
+      "description": "From uninvested cash earning interest to a savings product and a fast withdrawal.",
+      "trigger": "A client keeps cash on BUX or opens BUX Savings.",
+      "valueProposition": "Earn a clear rate on your cash, keep it protected and get it back quickly.",
+      "stakeholderIds": [
+        "sh-savers"
+      ],
+      "stages": [
+        {
+          "id": "hold",
+          "name": "Hold cash",
+          "description": "Safeguard uninvested cash.",
+          "capabilityIds": [
+            "cap-safeguarding",
+            "cap-treasury"
+          ]
+        },
+        {
+          "id": "accrue",
+          "name": "Earn interest",
+          "description": "Accrue daily, pay monthly by tier.",
+          "capabilityIds": [
+            "cap-cash-interest",
+            "cap-tiers"
+          ]
+        },
+        {
+          "id": "save",
+          "name": "Open savings",
+          "description": "Open a savings account or term deposit with ABN AMRO.",
+          "capabilityIds": [
+            "cap-savings",
+            "cap-kyc"
+          ]
+        },
+        {
+          "id": "withdraw",
+          "name": "Withdraw",
+          "description": "Pay out to the linked account.",
+          "capabilityIds": [
+            "cap-payments",
+            "cap-transaction-monitoring"
+          ],
+          "exitCriteria": "Money received by the client"
+        }
+      ]
+    },
+    {
+      "id": "vs-transfer-in",
+      "name": "Switch a portfolio to BUX",
+      "description": "From a transfer request to holdings visible with the right cost basis.",
+      "trigger": "A client asks to move holdings from another broker.",
+      "valueProposition": "Bring your existing portfolio without selling, and see clearly what can and cannot move.",
+      "stakeholderIds": [
+        "sh-investors",
+        "sh-clearing"
+      ],
+      "stages": [
+        {
+          "id": "check",
+          "name": "Check eligibility",
+          "description": "Check instruments and whole units.",
+          "capabilityIds": [
+            "cap-portfolio-transfer",
+            "cap-instrument-data"
+          ]
+        },
+        {
+          "id": "authorize",
+          "name": "Authorize",
+          "description": "Collect authorizations and contact the sending broker.",
+          "capabilityIds": [
+            "cap-portfolio-transfer",
+            "cap-kyc"
+          ]
+        },
+        {
+          "id": "receive",
+          "name": "Receive & book",
+          "description": "Receive holdings and book positions.",
+          "capabilityIds": [
+            "cap-custody",
+            "cap-portfolio-transfer"
+          ]
+        },
+        {
+          "id": "confirm",
+          "name": "Confirm",
+          "description": "Show positions and history.",
+          "capabilityIds": [
+            "cap-portfolio-reporting",
+            "cap-notifications"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-year-end",
+      "name": "Close the tax year",
+      "description": "From dividends and taxes during the year to a correct annual statement.",
+      "trigger": "Corporate events and trades occur during the year.",
+      "valueProposition": "Receive dividends correctly and an annual statement you can rely on for your own tax return.",
+      "stakeholderIds": [
+        "sh-investors",
+        "sh-regulators"
+      ],
+      "stages": [
+        {
+          "id": "events",
+          "name": "Process events",
+          "description": "Apply dividends, splits and withholding.",
+          "capabilityIds": [
+            "cap-corporate-actions",
+            "cap-fractional"
+          ]
+        },
+        {
+          "id": "taxes",
+          "name": "Apply taxes",
+          "description": "Withhold supported transaction and dividend taxes.",
+          "capabilityIds": [
+            "cap-client-tax",
+            "cap-cost-disclosure"
+          ]
+        },
+        {
+          "id": "statement",
+          "name": "Publish statement",
+          "description": "Build and publish annual statements per country.",
+          "capabilityIds": [
+            "cap-client-tax",
+            "cap-notifications"
+          ]
+        },
+        {
+          "id": "correct",
+          "name": "Correct",
+          "description": "Handle questions and corrections.",
+          "capabilityIds": [
+            "cap-support",
+            "cap-custody"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-resolve-issue",
+      "name": "Resolve a client issue",
+      "description": "From a question or complaint to a verified resolution.",
+      "trigger": "A client contacts support or an alert creates a case.",
+      "valueProposition": "Get one owner and an answer based on the actual evidence.",
+      "stakeholderIds": [
+        "sh-investors",
+        "sh-client-ops"
+      ],
+      "stages": [
+        {
+          "id": "ask",
+          "name": "Ask",
+          "description": "Self-service help or contact.",
+          "capabilityIds": [
+            "cap-support",
+            "cap-discovery"
+          ]
+        },
+        {
+          "id": "investigate",
+          "name": "Investigate",
+          "description": "Retrieve order, money and position evidence.",
+          "capabilityIds": [
+            "cap-support",
+            "cap-execution-quality",
+            "cap-custody"
+          ]
+        },
+        {
+          "id": "resolve",
+          "name": "Resolve",
+          "description": "Correct, compensate or explain.",
+          "capabilityIds": [
+            "cap-support",
+            "cap-safeguarding"
+          ]
+        },
+        {
+          "id": "learn",
+          "name": "Learn",
+          "description": "Feed root causes into products and controls.",
+          "capabilityIds": [
+            "cap-data-analytics",
+            "cap-compliance-risk"
+          ]
+        }
+      ]
+    }
+  ]
+}

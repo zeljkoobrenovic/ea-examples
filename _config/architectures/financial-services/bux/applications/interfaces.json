@@ -1,0 +1,786 @@
+{
+  "interfaces": [
+    {
+      "id": "if-app-bff",
+      "name": "App APIs",
+      "sourceId": "app-bux-app",
+      "targetId": "app-client-bff",
+      "pattern": "api",
+      "protocol": "REST/JSON",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-order",
+        "de-position",
+        "de-investment-plan"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-bff-portfolio",
+      "name": "Portfolio views",
+      "sourceId": "app-portfolio-service",
+      "targetId": "app-client-bff",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-position",
+        "de-cash-ledger"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-bff-orders",
+      "name": "Order submission",
+      "sourceId": "app-client-bff",
+      "targetId": "app-oms",
+      "pattern": "api",
+      "protocol": "REST (idempotent)",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-order"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-app-login",
+      "name": "Client login & step-up",
+      "sourceId": "app-bux-app",
+      "targetId": "app-client-identity",
+      "pattern": "api",
+      "protocol": "OIDC / OAuth 2.0",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-credential"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-app-login-group",
+      "name": "Client login via group CIAM",
+      "sourceId": "app-bux-app",
+      "targetId": "app-group-ciam",
+      "pattern": "api",
+      "protocol": "OIDC / FIDO2",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-credential"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-onb-idv",
+      "name": "Identity verification request",
+      "sourceId": "app-onboarding",
+      "targetId": "app-idv",
+      "pattern": "api",
+      "protocol": "REST + webhook",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-kyc-record"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-onb-screen",
+      "name": "Name screening",
+      "sourceId": "app-onboarding",
+      "targetId": "app-screening",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time and daily",
+      "dataEntityIds": [
+        "de-kyc-record",
+        "de-risk-alert"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-onb-client",
+      "name": "Client and account created",
+      "sourceId": "app-onboarding",
+      "targetId": "app-client-master",
+      "pattern": "event",
+      "protocol": "ClientOnboarded event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-client",
+        "de-investment-account"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-client-events",
+      "name": "Client changes",
+      "sourceId": "app-client-master",
+      "targetId": "app-transaction-monitoring",
+      "pattern": "event",
+      "protocol": "ClientChanged event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-client"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-oms-appr",
+      "name": "Product access check",
+      "sourceId": "app-oms",
+      "targetId": "app-appropriateness",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-appropriateness-result"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-oms-cost",
+      "name": "Ex-ante cost quote",
+      "sourceId": "app-oms",
+      "targetId": "app-cost-engine",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-cost-disclosure"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-oms-tier",
+      "name": "Entitlement check",
+      "sourceId": "app-oms",
+      "targetId": "app-billing",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-tier-subscription"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-instrument-oms",
+      "name": "Instrument reference",
+      "sourceId": "app-instrument-master",
+      "targetId": "app-oms",
+      "pattern": "event",
+      "protocol": "InstrumentChanged event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-instrument"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-mdata-instr",
+      "name": "Reference and price data",
+      "sourceId": "app-market-data",
+      "targetId": "app-instrument-master",
+      "pattern": "api",
+      "protocol": "Vendor streaming API",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-instrument"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-oms-exec",
+      "name": "Routable orders",
+      "sourceId": "app-oms",
+      "targetId": "app-execution-gateway",
+      "pattern": "event",
+      "protocol": "OrderAccepted event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-order"
+      ],
+      "viaId": "tech-rabbitmq",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-batch-exec",
+      "name": "Zero Order batches",
+      "sourceId": "app-zero-order-batch",
+      "targetId": "app-execution-gateway",
+      "pattern": "database",
+      "protocol": "Shared MySQL tables",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-order"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-exec-clearing",
+      "name": "Orders and fills",
+      "sourceId": "app-execution-gateway",
+      "targetId": "app-clearing-platform",
+      "pattern": "api",
+      "protocol": "FIX 4.4",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-order",
+        "de-trade"
+      ],
+      "viaId": "tech-fix",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-exec-fills",
+      "name": "Fills to order state",
+      "sourceId": "app-execution-gateway",
+      "targetId": "app-oms",
+      "pattern": "event",
+      "protocol": "TradeExecuted event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-trade"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-exec-frac",
+      "name": "Fills for allocation",
+      "sourceId": "app-execution-gateway",
+      "targetId": "app-fractional-engine",
+      "pattern": "event",
+      "protocol": "TradeExecuted event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-trade"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-frac-pos",
+      "name": "Allocated positions",
+      "sourceId": "app-fractional-engine",
+      "targetId": "app-position-keeping",
+      "pattern": "event",
+      "protocol": "PositionAllocated event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-fractional-allocation",
+        "de-position"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-plan-oms",
+      "name": "Plan cycle orders",
+      "sourceId": "app-plan-engine",
+      "targetId": "app-oms",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Scheduled",
+      "dataEntityIds": [
+        "de-order"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-plan-pay",
+      "name": "Direct debit collection",
+      "sourceId": "app-plan-engine",
+      "targetId": "app-payments-hub",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Scheduled",
+      "dataEntityIds": [
+        "de-payment"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-model-plan",
+      "name": "Model changes to plans",
+      "sourceId": "app-model-portfolio",
+      "targetId": "app-plan-engine",
+      "pattern": "event",
+      "protocol": "ModelVersionPublished event",
+      "frequency": "On change",
+      "dataEntityIds": [
+        "de-model-portfolio"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-pay-psp",
+      "name": "Payment initiation & results",
+      "sourceId": "app-payments-hub",
+      "targetId": "app-psp",
+      "pattern": "api",
+      "protocol": "REST + webhook",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-payment"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-pay-ledger",
+      "name": "Cash movements",
+      "sourceId": "app-payments-hub",
+      "targetId": "app-client-money-ledger",
+      "pattern": "event",
+      "protocol": "PaymentSettled event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-payment",
+        "de-cash-ledger"
+      ],
+      "viaId": "tech-rabbitmq",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-pay-tm",
+      "name": "Payments for monitoring",
+      "sourceId": "app-payments-hub",
+      "targetId": "app-transaction-monitoring",
+      "pattern": "event",
+      "protocol": "PaymentSettled event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-payment"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-ledger-interest",
+      "name": "Daily closing balances",
+      "sourceId": "app-client-money-ledger",
+      "targetId": "app-interest-engine",
+      "pattern": "batch",
+      "protocol": "Nightly extract",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-cash-ledger"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-interest-ledger",
+      "name": "Interest credits",
+      "sourceId": "app-interest-engine",
+      "targetId": "app-client-money-ledger",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Monthly",
+      "dataEntityIds": [
+        "de-interest-accrual",
+        "de-cash-ledger"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-billing-ledger",
+      "name": "Fee debits",
+      "sourceId": "app-billing",
+      "targetId": "app-client-money-ledger",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Monthly and per order",
+      "dataEntityIds": [
+        "de-fee-charge",
+        "de-cash-ledger"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-legacy-sub-ledger",
+      "name": "Legacy subscription debits",
+      "sourceId": "app-subscription-legacy",
+      "targetId": "app-client-money-ledger",
+      "pattern": "database",
+      "protocol": "Direct table writes",
+      "frequency": "Monthly",
+      "dataEntityIds": [
+        "de-tier-subscription",
+        "de-cash-ledger"
+      ],
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-savings-abn",
+      "name": "Savings account and balances",
+      "sourceId": "app-savings-gateway",
+      "targetId": "app-abn-savings-ledger",
+      "pattern": "api",
+      "protocol": "Group REST APIs",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-savings-account"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-clearing-positions",
+      "name": "Daily position statements",
+      "sourceId": "app-clearing-platform",
+      "targetId": "app-recon-legacy",
+      "pattern": "file",
+      "protocol": "CSV over SFTP",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-position"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-clearing-positions-new",
+      "name": "Position and cash statements to recon platform",
+      "sourceId": "app-clearing-platform",
+      "targetId": "app-recon-platform",
+      "pattern": "file",
+      "protocol": "Statement files over SFTP",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-position",
+        "de-cash-ledger"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-pos-recon",
+      "name": "BUX positions for reconciliation",
+      "sourceId": "app-position-keeping",
+      "targetId": "app-recon-legacy",
+      "pattern": "database",
+      "protocol": "Read replica query",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-position"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-pos-recon-new",
+      "name": "BUX positions to recon platform",
+      "sourceId": "app-position-keeping",
+      "targetId": "app-recon-platform",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-position"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-clearing-ca",
+      "name": "Corporate action notices",
+      "sourceId": "app-clearing-platform",
+      "targetId": "app-corporate-actions",
+      "pattern": "file",
+      "protocol": "Event files over SFTP",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-corporate-action"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-ca-ledger",
+      "name": "Dividend cash",
+      "sourceId": "app-corporate-actions",
+      "targetId": "app-client-money-ledger",
+      "pattern": "database",
+      "protocol": "Direct table writes",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-cash-ledger"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-ca-tax",
+      "name": "Tax events",
+      "sourceId": "app-corporate-actions",
+      "targetId": "app-tax-engine",
+      "pattern": "batch",
+      "protocol": "Nightly extract",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-corporate-action",
+        "de-tax-record"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-lending-agent",
+      "name": "Loans and income",
+      "sourceId": "app-clearing-platform",
+      "targetId": "app-sec-lending",
+      "pattern": "file",
+      "protocol": "CSV over SFTP",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-lending-agreement"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-transfer-clearing",
+      "name": "Inbound transfer instructions",
+      "sourceId": "app-transfer-desk",
+      "targetId": "app-clearing-platform",
+      "pattern": "manual",
+      "protocol": "E-mail and portal",
+      "frequency": "Per case",
+      "dataEntityIds": [
+        "de-transfer-case"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-trade-mifir",
+      "name": "Transaction reports",
+      "sourceId": "app-execution-gateway",
+      "targetId": "app-mifir-reporting",
+      "pattern": "file",
+      "protocol": "XML over SFTP",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-trade",
+        "de-transaction-report"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-evidence-archive",
+      "name": "Decision evidence",
+      "sourceId": "app-cost-engine",
+      "targetId": "app-records-archive",
+      "pattern": "event",
+      "protocol": "EvidenceRecorded event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-cost-disclosure",
+        "de-regulatory-record"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-oms-archive",
+      "name": "Order records",
+      "sourceId": "app-oms",
+      "targetId": "app-records-archive",
+      "pattern": "event",
+      "protocol": "OrderStateChanged event",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-order",
+        "de-regulatory-record"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-notify",
+      "name": "Service notices",
+      "sourceId": "app-notification-service",
+      "targetId": "app-engagement",
+      "pattern": "api",
+      "protocol": "Braze REST API",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-notification"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-support-workbench",
+      "name": "Evidence lookup for agents",
+      "sourceId": "app-ops-workbench",
+      "targetId": "app-support-desk",
+      "pattern": "manual",
+      "protocol": "Copy and paste",
+      "frequency": "Per case",
+      "dataEntityIds": [
+        "de-support-case"
+      ],
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-case-evidence",
+      "name": "Evidence panels for cases",
+      "sourceId": "app-client-bff",
+      "targetId": "app-service-cloud",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-order",
+        "de-payment",
+        "de-position"
+      ],
+      "viaId": "tech-api-gateway",
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-dwh-finance",
+      "name": "Finance extracts",
+      "sourceId": "app-legacy-dwh",
+      "targetId": "app-finance-erp",
+      "pattern": "file",
+      "protocol": "CSV upload",
+      "frequency": "Monthly",
+      "dataEntityIds": [
+        "de-gl-journal",
+        "de-fee-charge"
+      ],
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-ledger-gl",
+      "name": "Client money control postings",
+      "sourceId": "app-client-money-ledger",
+      "targetId": "app-group-finance",
+      "pattern": "batch",
+      "protocol": "Daily journal file",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-gl-journal",
+        "de-cash-ledger"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-ledger-treasury",
+      "name": "Client cash positions",
+      "sourceId": "app-client-money-ledger",
+      "targetId": "app-treasury-sheets",
+      "pattern": "file",
+      "protocol": "Spreadsheet export",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-cash-ledger"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-events-dp",
+      "name": "Business events to data platform",
+      "sourceId": "app-oms",
+      "targetId": "app-data-platform",
+      "pattern": "event",
+      "protocol": "Kafka connector",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-order",
+        "de-trade"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-dwh-prudential",
+      "name": "Prudential extracts",
+      "sourceId": "app-legacy-dwh",
+      "targetId": "app-prudential-reporting",
+      "pattern": "file",
+      "protocol": "Spreadsheet export",
+      "frequency": "Monthly",
+      "dataEntityIds": [
+        "de-gl-journal"
+      ],
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-plan-notify",
+      "name": "Plan cycle outcomes",
+      "sourceId": "app-plan-engine",
+      "targetId": "app-notification-service",
+      "pattern": "event",
+      "protocol": "PlanCycleCompleted event",
+      "frequency": "Scheduled",
+      "dataEntityIds": [
+        "de-investment-plan",
+        "de-notification"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-tax-statement",
+      "name": "Annual statements",
+      "sourceId": "app-tax-engine",
+      "targetId": "app-notification-service",
+      "pattern": "batch",
+      "protocol": "Document batch",
+      "frequency": "Yearly",
+      "dataEntityIds": [
+        "de-tax-record",
+        "de-notification"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-hr-iam",
+      "name": "Joiners, movers and leavers",
+      "sourceId": "app-hr-suite",
+      "targetId": "app-workforce-iam",
+      "pattern": "api",
+      "protocol": "SCIM",
+      "frequency": "Daily",
+      "dataEntityIds": [],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-logs-soc",
+      "name": "Security logs to group SOC",
+      "sourceId": "app-security-monitoring",
+      "targetId": "app-group-soc",
+      "pattern": "event",
+      "protocol": "Log forwarding",
+      "frequency": "Real-time",
+      "dataEntityIds": [],
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-crypto-archive",
+      "name": "Crypto ledger records to archive",
+      "sourceId": "app-crypto-ledger",
+      "targetId": "app-records-archive",
+      "pattern": "batch",
+      "protocol": "One-off export",
+      "frequency": "Once",
+      "dataEntityIds": [
+        "de-regulatory-record",
+        "de-tax-record"
+      ],
+      "viaId": "tech-s3-worm",
+      "lifecycle": "planned"
+    }
+  ]
+}

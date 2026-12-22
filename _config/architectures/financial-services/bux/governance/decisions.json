@@ -1,0 +1,492 @@
+{
+  "decisions": [
+    {
+      "id": "adr-001",
+      "title": "ABN AMRO Clearing remains the clearing and custody provider",
+      "status": "accepted",
+      "date": "2024-09",
+      "bodyId": "gb-group-integration",
+      "context": "BUX already cleared and held client assets through ABN AMRO Clearing before the acquisition (public fact); the question was whether to change provider.",
+      "decision": "Keep ABN AMRO Clearing for clearing, settlement and custody; invest in BUX-side reconciliation and interfaces instead.",
+      "consequences": [
+        "Clearing interfaces stay file- and FIX-based for now",
+        "Reconciliation quality becomes a BUX responsibility"
+      ],
+      "alternatives": [
+        "Second clearing provider",
+        "Self-clearing"
+      ],
+      "principleIds": [
+        "pr-reuse-group",
+        "pr-client-assets-safe"
+      ],
+      "elementIds": [
+        "app-clearing-platform",
+        "cap-custody",
+        "cap-execution"
+      ]
+    },
+    {
+      "id": "adr-002",
+      "title": "BUX keeps the client experience; commodity capabilities move to group platforms",
+      "status": "accepted",
+      "date": "2025-03",
+      "bodyId": "gb-group-integration",
+      "context": "After the acquisition, group and BUX needed a rule for which capabilities to integrate.",
+      "decision": "The BUX app, product services, plans, pricing and engagement stay under BUX control; identity, finance, treasury, security operations, workforce IT and savings ledgers use group platforms.",
+      "consequences": [
+        "Seven capabilities move onto group platforms by 2029",
+        "BUX keeps its own release cadence for the app"
+      ],
+      "alternatives": [
+        "Full integration into group channels",
+        "Stand-alone BUX"
+      ],
+      "principleIds": [
+        "pr-reuse-group",
+        "pr-client-outcome"
+      ],
+      "elementIds": [
+        "cap-client-auth",
+        "cap-accounting",
+        "cap-treasury",
+        "cap-security-ops",
+        "cap-workforce-iam",
+        "cap-savings"
+      ]
+    },
+    {
+      "id": "adr-003",
+      "title": "Buy a reconciliation platform",
+      "status": "accepted",
+      "date": "2026-09",
+      "bodyId": "gb-design-board",
+      "context": "Spreadsheet reconciliation is the largest control weakness; building rules in-house would compete with product work.",
+      "decision": "Contract a SaaS reconciliation platform with configurable rules and a break workflow.",
+      "consequences": [
+        "New ICT third party in the DORA register",
+        "Investment Operations owns rule sets"
+      ],
+      "alternatives": [
+        "Build on the data platform",
+        "Extend the scripts"
+      ],
+      "principleIds": [
+        "pr-client-assets-safe",
+        "pr-single-source"
+      ],
+      "elementIds": [
+        "app-recon-platform",
+        "app-recon-legacy"
+      ]
+    },
+    {
+      "id": "adr-004",
+      "title": "BUX Savings runs on the ABN AMRO savings ledger",
+      "status": "accepted",
+      "date": "2026-06",
+      "bodyId": "gb-group-integration",
+      "context": "BUX announced savings developed with ABN AMRO; BUX has no banking licence for deposits in this model.",
+      "decision": "Savings accounts and term deposits are held on the group savings ledger; BUX builds journeys and a gateway only.",
+      "consequences": [
+        "Group APIs become a critical dependency",
+        "Savings data is mastered by the group"
+      ],
+      "alternatives": [
+        "BUX-built savings ledger",
+        "Third-party savings marketplace"
+      ],
+      "principleIds": [
+        "pr-reuse-group",
+        "pr-single-source"
+      ],
+      "elementIds": [
+        "app-abn-savings-ledger",
+        "app-savings-gateway",
+        "de-savings-account"
+      ]
+    },
+    {
+      "id": "adr-005",
+      "title": "Client login moves to group CIAM",
+      "status": "accepted",
+      "date": "2026-11",
+      "bodyId": "gb-group-integration",
+      "context": "Keycloak needs an upgrade and BUX's step-up flows are custom; group CIAM offers FIDO2 and fraud signals.",
+      "decision": "Migrate client authentication to the group CIAM tenant with BUX-branded journeys; Keycloak is Containment.",
+      "consequences": [
+        "Credential migration in waves",
+        "App release coordinated with group"
+      ],
+      "alternatives": [
+        "Upgrade Keycloak",
+        "Commercial CIAM"
+      ],
+      "principleIds": [
+        "pr-reuse-group",
+        "pr-zero-trust"
+      ],
+      "elementIds": [
+        "app-client-identity",
+        "app-group-ciam",
+        "tech-keycloak",
+        "tech-group-ciam"
+      ]
+    },
+    {
+      "id": "adr-006",
+      "title": "Versioned evidence for every client-facing decision",
+      "status": "accepted",
+      "date": "2026-05",
+      "bodyId": "gb-design-board",
+      "context": "Complaints and audits showed that BUX could not always reproduce the cost quote or test a client saw.",
+      "decision": "Every client-facing decision writes an evidence record with the rule or tariff version to the immutable archive.",
+      "consequences": [
+        "Teams add evidence events to their services",
+        "Support gets evidence lookup"
+      ],
+      "alternatives": [
+        "Rely on application logs"
+      ],
+      "principleIds": [
+        "pr-evidence-by-design",
+        "pr-data-classified"
+      ],
+      "elementIds": [
+        "app-records-archive",
+        "de-regulatory-record",
+        "app-cost-engine",
+        "app-appropriateness"
+      ]
+    },
+    {
+      "id": "adr-007",
+      "title": "Replatform the execution gateway",
+      "status": "accepted",
+      "date": "2026-10",
+      "bodyId": "gb-design-board",
+      "context": "The FIX gateway is a single instance on Java 8; an outage at market open blocks all orders.",
+      "decision": "Rebuild the gateway on Kotlin and EKS with active-passive FIX sessions, durable queueing and replay; absorb the Zero Order batch.",
+      "consequences": [
+        "Dispensation for Java 8 until mid-2028",
+        "Market-open load tests become a release gate"
+      ],
+      "alternatives": [
+        "Buy an order router",
+        "Harden the current host"
+      ],
+      "principleIds": [
+        "pr-operational-resilience",
+        "pr-standard-platforms"
+      ],
+      "elementIds": [
+        "app-execution-gateway",
+        "app-zero-order-batch",
+        "tech-quickfixj",
+        "tech-java8"
+      ]
+    },
+    {
+      "id": "adr-008",
+      "title": "Client service on a group-aligned case platform",
+      "status": "proposed",
+      "date": "2026-11",
+      "bodyId": "gb-design-board",
+      "context": "The support desk has no evidence integration; the group uses a CRM that BUX could align with.",
+      "decision": "Adopt Salesforce Service Cloud (modelled) in a BUX org, aligned with group CRM patterns.",
+      "consequences": [
+        "Help-centre content migration",
+        "New ICT third-party assessment"
+      ],
+      "alternatives": [
+        "Extend Freshdesk",
+        "Use the group CRM org directly"
+      ],
+      "principleIds": [
+        "pr-reuse-group",
+        "pr-evidence-by-design"
+      ],
+      "elementIds": [
+        "app-service-cloud",
+        "app-support-desk"
+      ]
+    },
+    {
+      "id": "adr-009",
+      "title": "Kafka is the only event backbone",
+      "status": "accepted",
+      "date": "2025-09",
+      "bodyId": "gb-design-board",
+      "context": "Services use RabbitMQ, SQS and Kafka for business events.",
+      "decision": "New business events use Amazon MSK; RabbitMQ is Retired and SQS is Containment.",
+      "consequences": [
+        "Older services migrate when touched",
+        "Event contracts are catalogued"
+      ],
+      "alternatives": [
+        "Keep all three"
+      ],
+      "principleIds": [
+        "pr-api-event",
+        "pr-standard-platforms"
+      ],
+      "elementIds": [
+        "tech-kafka",
+        "tech-rabbitmq",
+        "tech-sqs"
+      ]
+    },
+    {
+      "id": "adr-010",
+      "title": "BUX on group finance and treasury",
+      "status": "accepted",
+      "date": "2026-12",
+      "bodyId": "gb-group-integration",
+      "context": "Group close deadlines and liquidity reporting cannot be met from an SME package and workbooks.",
+      "decision": "Onboard BUX as a company code on group S/4HANA and use group treasury services.",
+      "consequences": [
+        "Exact Online and treasury workbooks retired in 2028",
+        "Client-money control postings via file"
+      ],
+      "alternatives": [
+        "Upgrade to a mid-market ERP"
+      ],
+      "principleIds": [
+        "pr-reuse-group",
+        "pr-single-source"
+      ],
+      "elementIds": [
+        "app-group-finance",
+        "app-finance-erp",
+        "app-treasury-sheets"
+      ]
+    },
+    {
+      "id": "adr-011",
+      "title": "Archive direct-crypto records and retire the crypto ledger",
+      "status": "accepted",
+      "date": "2026-08",
+      "bodyId": "gb-design-board",
+      "context": "Direct crypto stopped in March 2024 (public fact), but the ledger still runs for statements and record requests.",
+      "decision": "Export all records to the regulatory archive and switch off the ledger by end of 2027.",
+      "consequences": [
+        "Statements for past years generated from the archive"
+      ],
+      "alternatives": [
+        "Keep the ledger read-only"
+      ],
+      "principleIds": [
+        "pr-retire-before-add",
+        "pr-evidence-by-design"
+      ],
+      "elementIds": [
+        "app-crypto-ledger",
+        "app-records-archive"
+      ]
+    },
+    {
+      "id": "adr-012",
+      "title": "Keep a BUX data platform beside the group data lake",
+      "status": "proposed",
+      "date": "2026-12",
+      "bodyId": "gb-group-integration",
+      "context": "The group offers a data lake; BUX analytics and best-execution monitoring run on Snowflake.",
+      "decision": "Keep Snowflake for BUX product analytics and publish governed data products to the group.",
+      "consequences": [
+        "Two platforms to govern",
+        "Data-sharing agreements needed"
+      ],
+      "alternatives": [
+        "Move to the group data lake"
+      ],
+      "principleIds": [
+        "pr-reuse-group",
+        "pr-privacy-by-design"
+      ],
+      "elementIds": [
+        "app-data-platform",
+        "tech-snowflake"
+      ]
+    },
+    {
+      "id": "adr-013",
+      "title": "Retain Braze for client engagement",
+      "status": "accepted",
+      "date": "2025-11",
+      "bodyId": "gb-design-board",
+      "context": "The group marketing cloud does not support BUX's in-app messaging patterns.",
+      "decision": "Keep Braze for engagement and route service notices through the BUX notification service.",
+      "consequences": [
+        "Consent stays mastered in the client master"
+      ],
+      "alternatives": [
+        "Group marketing cloud"
+      ],
+      "principleIds": [
+        "pr-client-outcome",
+        "pr-reuse-group"
+      ],
+      "elementIds": [
+        "app-engagement",
+        "app-notification-service",
+        "tech-braze"
+      ]
+    }
+  ],
+  "dispensations": [
+    {
+      "id": "disp-001",
+      "title": "Java 8 beyond end of support for core services",
+      "date": "2026-11",
+      "expires": "2028-06",
+      "bodyId": "gb-design-board",
+      "reason": "The execution gateway, client money ledger, corporate actions and tax services cannot all be replatformed before Java 8 support ends.",
+      "conditions": [
+        "Commercial OpenJDK support contract",
+        "No new services on Java 8",
+        "Quarterly vulnerability review"
+      ],
+      "waivesIds": [
+        "pr-standard-platforms",
+        "tech-java8"
+      ],
+      "elementIds": [
+        "app-execution-gateway",
+        "app-client-money-ledger",
+        "app-corporate-actions",
+        "app-tax-engine"
+      ]
+    },
+    {
+      "id": "disp-002",
+      "title": "Spreadsheet reconciliation as a critical control",
+      "date": "2026-09",
+      "expires": "2028-06",
+      "bodyId": "gb-design-board",
+      "reason": "Reconciliation must continue on scripts and spreadsheets until the reconciliation platform passes two quarter-ends.",
+      "conditions": [
+        "Four-eyes sign-off of daily results",
+        "Scripts under version control",
+        "Weekly break report to the COO"
+      ],
+      "waivesIds": [
+        "pr-single-source",
+        "tech-excel-euc"
+      ],
+      "elementIds": [
+        "app-recon-legacy"
+      ]
+    },
+    {
+      "id": "disp-003",
+      "title": "Direct database access from the operations workbench",
+      "date": "2026-07",
+      "expires": "2027-12",
+      "bodyId": "gb-design-board",
+      "reason": "Operations tools query service databases directly until service APIs and evidence panels exist.",
+      "conditions": [
+        "Read replicas only, except listed correction screens",
+        "Monthly access review"
+      ],
+      "waivesIds": [
+        "pr-api-event",
+        "adr-009"
+      ],
+      "elementIds": [
+        "app-ops-workbench"
+      ]
+    },
+    {
+      "id": "disp-004",
+      "title": "MySQL 5.7 on RDS extended support",
+      "date": "2026-06",
+      "expires": "2027-12",
+      "bodyId": "gb-design-board",
+      "reason": "Services on MySQL 5.7 move with their replatforming work packages.",
+      "conditions": [
+        "Paid extended support",
+        "No schema growth"
+      ],
+      "waivesIds": [
+        "tech-mysql57"
+      ],
+      "elementIds": [
+        "app-client-money-ledger",
+        "app-appropriateness",
+        "app-zero-order-batch",
+        "app-ops-workbench"
+      ]
+    }
+  ],
+  "changeRequests": [
+    {
+      "id": "cr-001",
+      "title": "Outbound portfolio transfer",
+      "date": "2026-11",
+      "status": "assessed",
+      "changeClass": "incremental",
+      "description": "Allow clients to transfer whole positions to another broker.",
+      "raisedById": "sh-cpo",
+      "elementIds": [
+        "cap-portfolio-transfer",
+        "app-transfer-desk",
+        "wp-transfer-automation"
+      ],
+      "outcome": "Included in transfer automation; fractions remain non-transferable."
+    },
+    {
+      "id": "cr-002",
+      "title": "One balance view for investing and savings",
+      "date": "2026-12",
+      "status": "submitted",
+      "changeClass": "incremental",
+      "description": "Show savings balances next to portfolio and cash in the app.",
+      "raisedById": "sh-cpo",
+      "elementIds": [
+        "app-portfolio-service",
+        "app-savings-gateway",
+        "wp-savings-scale"
+      ]
+    },
+    {
+      "id": "cr-003",
+      "title": "Keep Okta for contractors",
+      "date": "2026-10",
+      "status": "rejected",
+      "changeClass": "incremental",
+      "description": "Retain Okta for contractor accounts after the move to group Entra ID.",
+      "raisedById": "sh-cto",
+      "elementIds": [
+        "app-workforce-iam",
+        "app-group-workforce-iam"
+      ],
+      "outcome": "Rejected: two workforce identity providers break joiner-mover-leaver controls."
+    },
+    {
+      "id": "cr-004",
+      "title": "Replace stand-alone sanctions screening with group screening",
+      "date": "2026-09",
+      "status": "approved",
+      "changeClass": "simplification",
+      "description": "Group policy requires the group screening service for all subsidiaries from 2028.",
+      "raisedById": "sh-cro",
+      "elementIds": [
+        "app-screening",
+        "cap-kyc"
+      ]
+    },
+    {
+      "id": "cr-005",
+      "title": "Move to the market-data vendor's new streaming API",
+      "date": "2026-11",
+      "status": "submitted",
+      "changeClass": "incremental",
+      "description": "The vendor will retire the current feed protocol in 2028.",
+      "raisedById": "sh-vendors",
+      "elementIds": [
+        "app-market-data",
+        "app-instrument-master"
+      ]
+    }
+  ]
+}

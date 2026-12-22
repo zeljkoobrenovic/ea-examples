@@ -1,0 +1,252 @@
+{
+  "risks": [
+    {
+      "id": "risk-recon-keyperson",
+      "name": "Reconciliation key-person dependency",
+      "description": "Daily reconciliation depends on a few people who understand the scripts and sheets.",
+      "category": "People",
+      "likelihood": 4,
+      "impact": 5,
+      "status": "mitigating",
+      "ownerId": "sh-coo",
+      "elementIds": [
+        "app-recon-legacy",
+        "org-investment-ops"
+      ],
+      "mitigation": "Documented runbooks, cross-training, reconciliation platform.",
+      "mitigatedByIds": [
+        "wp-recon-platform"
+      ]
+    },
+    {
+      "id": "risk-execution-outage",
+      "name": "Execution outage at market open",
+      "description": "The single FIX gateway fails at a busy open and orders cannot be routed.",
+      "category": "Technology",
+      "likelihood": 3,
+      "impact": 5,
+      "status": "mitigating",
+      "ownerId": "sh-cto",
+      "elementIds": [
+        "app-execution-gateway",
+        "tech-quickfixj"
+      ],
+      "mitigation": "Warm standby host, replatform with active-passive sessions.",
+      "mitigatedByIds": [
+        "wp-execution-replatform"
+      ]
+    },
+    {
+      "id": "risk-ledger-integrity",
+      "name": "Client money ledger corruption",
+      "description": "Direct table writes from several systems create unexplained balance differences.",
+      "category": "Technology",
+      "likelihood": 3,
+      "impact": 5,
+      "status": "open",
+      "ownerId": "sh-cfo",
+      "elementIds": [
+        "app-client-money-ledger",
+        "de-cash-ledger"
+      ],
+      "mitigation": "Daily reconciliation, API-only writes.",
+      "mitigatedByIds": [
+        "wp-ledger-modernize",
+        "wp-recon-platform"
+      ]
+    },
+    {
+      "id": "risk-unsupported-tech",
+      "name": "Vulnerabilities in unsupported technology",
+      "description": "Java 8, MySQL 5.7, RabbitMQ and ELK no longer receive community fixes.",
+      "category": "Security",
+      "likelihood": 3,
+      "impact": 4,
+      "status": "mitigating",
+      "ownerId": "sh-ciso",
+      "elementIds": [
+        "tech-java8",
+        "tech-mysql57",
+        "tech-rabbitmq",
+        "tech-elk"
+      ],
+      "mitigation": "Extended support, isolation, replatforming.",
+      "mitigatedByIds": [
+        "wp-execution-replatform",
+        "wp-ledger-modernize",
+        "wp-legacy-hosting-exit"
+      ]
+    },
+    {
+      "id": "risk-group-dependency",
+      "name": "Group platform delivery dependency",
+      "description": "Group CIAM, finance or savings ledger onboarding slips and blocks BUX releases.",
+      "category": "Delivery",
+      "likelihood": 4,
+      "impact": 4,
+      "status": "open",
+      "ownerId": "sh-cto",
+      "elementIds": [
+        "app-group-ciam",
+        "app-group-finance",
+        "app-abn-savings-ledger"
+      ],
+      "mitigation": "Integration board tracking, fallback plans per capability.",
+      "mitigatedByIds": [
+        "wp-group-ciam",
+        "wp-group-finance",
+        "wp-savings-launch"
+      ]
+    },
+    {
+      "id": "risk-savings-launch",
+      "name": "Savings launch delay or confusion",
+      "description": "Conflicting public launch dates and a delayed integration damage trust.",
+      "category": "Customer",
+      "likelihood": 3,
+      "impact": 3,
+      "status": "open",
+      "ownerId": "sh-cpo",
+      "elementIds": [
+        "cap-savings",
+        "app-savings-gateway"
+      ],
+      "mitigation": "Single launch plan, clear communications.",
+      "mitigatedByIds": [
+        "wp-savings-launch"
+      ]
+    },
+    {
+      "id": "risk-evidence-gap",
+      "name": "Unable to evidence a client decision",
+      "description": "A complaint or supervisory request cannot be answered because evidence was not kept.",
+      "category": "Compliance",
+      "likelihood": 3,
+      "impact": 4,
+      "status": "mitigating",
+      "ownerId": "sh-cro",
+      "elementIds": [
+        "de-regulatory-record",
+        "app-records-archive",
+        "app-appropriateness"
+      ],
+      "mitigation": "Evidence archive programme.",
+      "mitigatedByIds": [
+        "wp-evidence-archive"
+      ]
+    },
+    {
+      "id": "risk-third-party",
+      "name": "Concentration on ICT third parties",
+      "description": "Outage or exit of a critical SaaS (identity verification, PSP, market data) stops onboarding, payments or trading.",
+      "category": "Supplier",
+      "likelihood": 3,
+      "impact": 4,
+      "status": "mitigating",
+      "ownerId": "sh-cro",
+      "elementIds": [
+        "app-idv",
+        "app-psp",
+        "app-market-data",
+        "de-ict-third-party"
+      ],
+      "mitigation": "DORA register, exit plans, secondary providers where feasible.",
+      "mitigatedByIds": [
+        "wp-dora"
+      ]
+    },
+    {
+      "id": "risk-ato-fraud",
+      "name": "Account takeover and payment fraud",
+      "description": "Attackers take over accounts and attempt withdrawals or linked-account changes.",
+      "category": "Security",
+      "likelihood": 3,
+      "impact": 4,
+      "status": "mitigating",
+      "ownerId": "sh-ciso",
+      "elementIds": [
+        "app-client-identity",
+        "app-transaction-monitoring",
+        "cap-client-auth"
+      ],
+      "mitigation": "Device binding, step-up, behavioural monitoring, group CIAM fraud signals.",
+      "mitigatedByIds": [
+        "wp-group-ciam"
+      ]
+    },
+    {
+      "id": "risk-tax-errors",
+      "name": "Incorrect tax withholding or statements",
+      "description": "Wrong withholding or statements in a country lead to complaints and corrections.",
+      "category": "Compliance",
+      "likelihood": 3,
+      "impact": 3,
+      "status": "open",
+      "ownerId": "org-asset-team",
+      "elementIds": [
+        "app-tax-engine",
+        "de-tax-record"
+      ],
+      "mitigation": "Country tax packs and four-eyes review of rules.",
+      "mitigatedByIds": [
+        "wp-tax-countries"
+      ]
+    },
+    {
+      "id": "risk-capacity",
+      "name": "Delivery capacity during integration",
+      "description": "A small engineering organization runs savings, group migrations and replatforming at the same time in 2028.",
+      "category": "Delivery",
+      "likelihood": 4,
+      "impact": 4,
+      "status": "open",
+      "ownerId": "sh-ceo",
+      "elementIds": [
+        "org-product-eng",
+        "org-platform"
+      ],
+      "mitigation": "Sequencing by the change portfolio board; group engineering support.",
+      "mitigatedByIds": [
+        "wp-group-security",
+        "wp-legacy-hosting-exit"
+      ]
+    },
+    {
+      "id": "risk-data-sharing",
+      "name": "Unlawful data sharing with the parent bank",
+      "description": "Client data flows to group platforms without a documented lawful basis.",
+      "category": "Data",
+      "likelihood": 2,
+      "impact": 4,
+      "status": "mitigating",
+      "ownerId": "sh-data-lead",
+      "elementIds": [
+        "app-data-platform",
+        "app-group-ciam"
+      ],
+      "mitigation": "DPIAs before each group integration.",
+      "mitigatedByIds": [
+        "wp-group-ciam",
+        "wp-reporting-hub"
+      ]
+    },
+    {
+      "id": "risk-transfer-complaints",
+      "name": "Transfer complaints",
+      "description": "Slow or failed inbound transfers and the lack of outbound transfer drive complaints.",
+      "category": "Customer",
+      "likelihood": 3,
+      "impact": 3,
+      "status": "open",
+      "ownerId": "sh-coo",
+      "elementIds": [
+        "cap-portfolio-transfer",
+        "app-transfer-desk"
+      ],
+      "mitigation": "Automation and status tracking.",
+      "mitigatedByIds": [
+        "wp-transfer-automation"
+      ]
+    }
+  ]
+}

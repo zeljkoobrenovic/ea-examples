@@ -1,0 +1,2157 @@
+{
+  "domains": [
+    {
+      "id": "dom-channels",
+      "name": "Client Channels",
+      "description": "The BUX app, web and the client-facing API layer.",
+      "applications": [
+        {
+          "id": "app-bux-app",
+          "name": "BUX App (iOS & Android)",
+          "description": "The native BUX app for onboarding, investing, plans, cash and support.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-investing-team",
+          "capabilityIds": [
+            "cap-onboarding",
+            "cap-discovery",
+            "cap-portfolio-reporting",
+            "cap-order-mgmt"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-client",
+              "access": "R"
+            },
+            {
+              "entityId": "de-order",
+              "access": "C"
+            },
+            {
+              "entityId": "de-investment-plan",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-position",
+              "access": "R"
+            },
+            {
+              "entityId": "de-cost-disclosure",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-mobile-native",
+            "tech-api-gateway",
+            "tech-sentry",
+            "tech-contentful"
+          ],
+          "users": "Hundreds of thousands of clients in eight countries",
+          "costBand": "L"
+        },
+        {
+          "id": "app-client-bff",
+          "name": "Client API Gateway & BFF",
+          "description": "Backend-for-frontend that composes client views and exposes app APIs.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-platform",
+          "capabilityIds": [
+            "cap-portfolio-reporting",
+            "cap-discovery"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-position",
+              "access": "R"
+            },
+            {
+              "entityId": "de-order",
+              "access": "R"
+            },
+            {
+              "entityId": "de-investment-account",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-nodejs",
+            "tech-eks",
+            "tech-api-gateway",
+            "tech-redis",
+            "tech-datadog"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-website",
+          "name": "bux.com Website & Knowledge Pages",
+          "description": "Marketing site, fee pages and knowledge articles.",
+          "kind": "cots",
+          "vendor": "WordPress (modelled)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-operational",
+          "businessFit": 2,
+          "technicalFit": 3,
+          "ownerId": "org-commercial",
+          "capabilityIds": [
+            "cap-marketing",
+            "cap-discovery"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-tariff",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-wordpress",
+            "tech-contentful"
+          ],
+          "costBand": "S",
+          "notes": "Fee and rate pages have shown conflicting values (see the productscape model); content is not generated from the tariff master."
+        }
+      ]
+    },
+    {
+      "id": "dom-onboarding",
+      "name": "Onboarding, Identity & Client Master",
+      "description": "Account opening, KYC, appropriateness and client identity.",
+      "applications": [
+        {
+          "id": "app-onboarding",
+          "name": "Onboarding Service",
+          "description": "Applicant flow, KYC orchestration (verification, screening, periodic review), account decision and evidence.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-investing-team",
+          "capabilityIds": [
+            "cap-onboarding",
+            "cap-kyc"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-client",
+              "access": "C"
+            },
+            {
+              "entityId": "de-investment-account",
+              "access": "C"
+            },
+            {
+              "entityId": "de-kyc-record",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-linked-bank-account",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-argocd",
+            "tech-datadog",
+            "tech-sqs"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-client-master",
+          "name": "Client Master",
+          "description": "System of record for clients, accounts and consents.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-investing-team",
+          "capabilityIds": [
+            "cap-onboarding",
+            "cap-tiers"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-client",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-investment-account",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-consent",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-datadog"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-idv",
+          "name": "Identity Verification (Onfido, modelled)",
+          "description": "Document and selfie verification service.",
+          "kind": "saas",
+          "vendor": "Onfido (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-fincrime",
+          "capabilityIds": [
+            "cap-kyc"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-kyc-record",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-api-gateway"
+          ],
+          "costBand": "M",
+          "notes": "ICT third party in the DORA register."
+        },
+        {
+          "id": "app-screening",
+          "name": "Sanctions & PEP Screening (ComplyAdvantage, modelled)",
+          "description": "Name screening at onboarding and daily rescreening.",
+          "kind": "saas",
+          "vendor": "ComplyAdvantage (modelled)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 4,
+          "ownerId": "org-fincrime",
+          "capabilityIds": [
+            "cap-kyc",
+            "cap-transaction-monitoring"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-kyc-record",
+              "access": "CU"
+            },
+            {
+              "entityId": "de-risk-alert",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-api-gateway"
+          ],
+          "costBand": "S",
+          "notes": "Group sanctions screening is mandatory from 2028; BUX contract runs to 2028-06."
+        },
+        {
+          "id": "app-appropriateness",
+          "name": "Appropriateness Test Engine",
+          "description": "Knowledge tests and product access rules for complex products.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 3,
+          "ownerId": "org-risk-compliance",
+          "capabilityIds": [
+            "cap-appropriateness"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-appropriateness-result",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-instrument",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-mysql57"
+          ],
+          "costBand": "S",
+          "notes": "Question sets are hard-coded per release; legal wants dated, versioned tests."
+        },
+        {
+          "id": "app-client-identity",
+          "name": "Client Identity Service (Keycloak)",
+          "description": "Login, device binding and step-up authentication for clients.",
+          "kind": "open-source",
+          "vendor": "BUX on Keycloak",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 2,
+          "ownerId": "org-platform",
+          "capabilityIds": [
+            "cap-client-auth"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-credential",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-client",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-keycloak",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kms"
+          ],
+          "costBand": "M",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-group-ciam",
+          "name": "ABN AMRO Group CIAM (modelled)",
+          "description": "Group customer identity platform onboarding BUX as a tenant.",
+          "kind": "platform",
+          "vendor": "ABN AMRO (modelled)",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-abn-group",
+          "capabilityIds": [
+            "cap-client-auth"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-credential",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-group-ciam"
+          ],
+          "costBand": "M",
+          "introducedIn": "pl-t2",
+          "replacesIds": [
+            "app-client-identity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dom-investing",
+      "name": "Investing & Trading",
+      "description": "Instruments, discovery, plans, orders and execution.",
+      "applications": [
+        {
+          "id": "app-instrument-master",
+          "name": "Instrument Master",
+          "description": "Investable universe, documents, restrictions and classifications.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-trading-team",
+          "capabilityIds": [
+            "cap-instrument-data",
+            "cap-discovery"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-instrument",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-argocd",
+            "tech-datadog",
+            "tech-opensearch"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-market-data",
+          "name": "Market Data Feed (LSEG, modelled)",
+          "description": "Licensed reference and real-time price data.",
+          "kind": "saas",
+          "vendor": "LSEG (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-trading-team",
+          "capabilityIds": [
+            "cap-instrument-data"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-instrument",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-redis",
+            "tech-kafka"
+          ],
+          "costBand": "L",
+          "notes": "Largest external data cost line (modelled)."
+        },
+        {
+          "id": "app-plan-engine",
+          "name": "Investment Plan Engine",
+          "description": "Plan builder backend, scheduler and cycle coordination.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-investing-team",
+          "capabilityIds": [
+            "cap-investment-plans"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-investment-plan",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-order",
+              "access": "C"
+            },
+            {
+              "entityId": "de-payment",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-argocd",
+            "tech-datadog"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-model-portfolio",
+          "name": "Model Portfolio Service",
+          "description": "Versions, reviews and publishes partner model portfolios.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-investing-team",
+          "capabilityIds": [
+            "cap-model-portfolios"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-model-portfolio",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-instrument",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-sftp"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-oms",
+          "name": "Order Management System",
+          "description": "Order API, validation and order state machine.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-trading-team",
+          "capabilityIds": [
+            "cap-order-mgmt"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-order",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-trade",
+              "access": "R"
+            },
+            {
+              "entityId": "de-cost-disclosure",
+              "access": "R"
+            },
+            {
+              "entityId": "de-appropriateness-result",
+              "access": "R"
+            },
+            {
+              "entityId": "de-tier-subscription",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-argocd",
+            "tech-datadog",
+            "tech-redis"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-execution-gateway",
+          "name": "Execution Gateway (FIX)",
+          "description": "Routes orders to ABN AMRO Clearing and venues and captures fills.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 2,
+          "ownerId": "org-trading-team",
+          "capabilityIds": [
+            "cap-execution"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-order",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-trade",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-quickfixj",
+            "tech-fix",
+            "tech-ec2-legacy",
+            "tech-rabbitmq",
+            "tech-elk"
+          ],
+          "costBand": "M",
+          "notes": "Single-instance FIX session manager on self-managed EC2; replatforming is in wp-execution-replatform."
+        },
+        {
+          "id": "app-zero-order-batch",
+          "name": "Zero Order Batch Scheduler",
+          "description": "Collects Zero Orders and plan orders into daily execution batches.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 3,
+          "ownerId": "org-trading-team",
+          "capabilityIds": [
+            "cap-execution",
+            "cap-order-mgmt"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-order",
+              "access": "RU"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-lambda",
+            "tech-mysql57",
+            "tech-jenkins"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-fractional-engine",
+          "name": "Fractional Allocation Engine",
+          "description": "Allocates trades and events to fractional holdings and keeps the fraction ledger.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-trading-team",
+          "capabilityIds": [
+            "cap-fractional"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-fractional-allocation",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-trade",
+              "access": "R"
+            },
+            {
+              "entityId": "de-position",
+              "access": "U"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-argocd",
+            "tech-datadog"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-cost-engine",
+          "name": "Cost & Charges Engine",
+          "description": "Itemized ex-ante quotes and ex-post cost reports including FX and FTT.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-trading-team",
+          "capabilityIds": [
+            "cap-cost-disclosure"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-cost-disclosure",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-tariff",
+              "access": "R"
+            },
+            {
+              "entityId": "de-tax-record",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-redis"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-portfolio-service",
+          "name": "Portfolio & Performance Service",
+          "description": "Valued positions, returns and income for the app and statements.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-investing-team",
+          "capabilityIds": [
+            "cap-portfolio-reporting"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-position",
+              "access": "R"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "R"
+            },
+            {
+              "entityId": "de-fee-charge",
+              "access": "R"
+            },
+            {
+              "entityId": "de-trade",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-argocd",
+            "tech-datadog"
+          ],
+          "costBand": "M"
+        }
+      ]
+    },
+    {
+      "id": "dom-money",
+      "name": "Money, Pricing & Savings",
+      "description": "Payments, client cash, interest, fees, tiers and savings.",
+      "applications": [
+        {
+          "id": "app-payments-hub",
+          "name": "Payments Hub",
+          "description": "Deposits, direct debits, withdrawals and linked-account checks.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-money-team",
+          "capabilityIds": [
+            "cap-payments"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-payment",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-linked-bank-account",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-argocd",
+            "tech-datadog",
+            "tech-iso20022"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-psp",
+          "name": "Payment Service Provider (Adyen, modelled)",
+          "description": "iDEAL, card-less bank payments and payout rails.",
+          "kind": "saas",
+          "vendor": "Adyen (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-payments-ops",
+          "capabilityIds": [
+            "cap-payments"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-payment",
+              "access": "CU"
+            }
+          ],
+          "technologyIds": [
+            "tech-api-gateway"
+          ],
+          "costBand": "M",
+          "notes": "Transaction-priced; ICT third party in the DORA register."
+        },
+        {
+          "id": "app-client-money-ledger",
+          "name": "Client Money Ledger",
+          "description": "Available, reserved and pending cash per client and currency.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 2,
+          "ownerId": "org-money-team",
+          "capabilityIds": [
+            "cap-payments",
+            "cap-safeguarding"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-cash-ledger",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-payment",
+              "access": "R"
+            },
+            {
+              "entityId": "de-fee-charge",
+              "access": "R"
+            },
+            {
+              "entityId": "de-interest-accrual",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-ec2-legacy",
+            "tech-mysql57",
+            "tech-rabbitmq"
+          ],
+          "costBand": "M",
+          "notes": "Oldest core service (BUX Zero era); MySQL 5.7 on RDS extended support."
+        },
+        {
+          "id": "app-interest-engine",
+          "name": "Interest Accrual Engine",
+          "description": "Daily accrual and monthly crediting of interest on cash by tier.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-money-team",
+          "capabilityIds": [
+            "cap-cash-interest"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-interest-accrual",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "R"
+            },
+            {
+              "entityId": "de-tariff",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-lambda",
+            "tech-postgres"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-billing",
+          "name": "Subscription & Fee Billing",
+          "description": "Tier subscriptions, tariff master and fee charging.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-money-team",
+          "capabilityIds": [
+            "cap-tiers",
+            "cap-pricing"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-tier-subscription",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-tariff",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-fee-charge",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-argocd",
+            "tech-datadog"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-subscription-legacy",
+          "name": "Legacy Subscription Manager",
+          "description": "Pre-2023 subscription logic still billing a closed cohort.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "business-operational",
+          "businessFit": 2,
+          "technicalFit": 1,
+          "ownerId": "org-money-team",
+          "capabilityIds": [
+            "cap-tiers"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-tier-subscription",
+              "access": "RU"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-ec2-legacy",
+            "tech-mysql57",
+            "tech-jenkins"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t1",
+          "notes": "No owner in a product team; incidents handled by on-call."
+        },
+        {
+          "id": "app-savings-gateway",
+          "name": "BUX Savings Gateway",
+          "description": "BUX-side journeys and APIs for savings accounts and term deposits.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-money-team",
+          "capabilityIds": [
+            "cap-savings"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-savings-account",
+              "access": "R"
+            },
+            {
+              "entityId": "de-client",
+              "access": "R"
+            },
+            {
+              "entityId": "de-linked-bank-account",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka"
+          ],
+          "costBand": "M",
+          "introducedIn": "pl-t1"
+        },
+        {
+          "id": "app-abn-savings-ledger",
+          "name": "ABN AMRO Savings Ledger (modelled)",
+          "description": "Group savings and deposit system holding BUX Savings accounts.",
+          "kind": "platform",
+          "vendor": "ABN AMRO (modelled)",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-abn-group",
+          "capabilityIds": [
+            "cap-savings"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-savings-account",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-abn-landing-zone"
+          ],
+          "costBand": "M",
+          "introducedIn": "pl-t1"
+        }
+      ]
+    },
+    {
+      "id": "dom-asset-servicing",
+      "name": "Custody & Asset Servicing",
+      "description": "Clearing and custody links, reconciliation, events, lending, transfers and tax.",
+      "applications": [
+        {
+          "id": "app-clearing-platform",
+          "name": "ABN AMRO Clearing Custody & Settlement (modelled)",
+          "description": "External clearing, settlement and custody service of ABN AMRO Clearing.",
+          "kind": "platform",
+          "vendor": "ABN AMRO Clearing",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-abn-group",
+          "capabilityIds": [
+            "cap-custody",
+            "cap-execution"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-trade",
+              "access": "R"
+            },
+            {
+              "entityId": "de-position",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-fix",
+            "tech-sftp"
+          ],
+          "costBand": "L",
+          "notes": "Clearing relationship is public; system details are modelled."
+        },
+        {
+          "id": "app-position-keeping",
+          "name": "Position Keeping Service",
+          "description": "Client holdings ledger with restrictions and confirmed balances.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-asset-team",
+          "capabilityIds": [
+            "cap-custody"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-position",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-trade",
+              "access": "R"
+            },
+            {
+              "entityId": "de-fractional-allocation",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-argocd",
+            "tech-datadog"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-recon-legacy",
+          "name": "Reconciliation Scripts & Break Sheets",
+          "description": "Python jobs and spreadsheets that compare BUX and clearing files.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "eliminate",
+          "criticality": "mission-critical",
+          "businessFit": 2,
+          "technicalFit": 1,
+          "ownerId": "org-investment-ops",
+          "capabilityIds": [
+            "cap-custody",
+            "cap-safeguarding"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-recon-break",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-position",
+              "access": "R"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-python",
+            "tech-excel-euc",
+            "tech-ec2-legacy",
+            "tech-sftp"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2",
+          "notes": "Critical control on end-user computing; key-person dependency in Investment Operations."
+        },
+        {
+          "id": "app-recon-platform",
+          "name": "Reconciliation Platform (Duco, modelled)",
+          "description": "Rule-based position and cash reconciliation with break workflow.",
+          "kind": "saas",
+          "vendor": "Duco (modelled)",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-investment-ops",
+          "capabilityIds": [
+            "cap-custody",
+            "cap-safeguarding"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-recon-break",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-position",
+              "access": "R"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-sftp",
+            "tech-api-gateway"
+          ],
+          "costBand": "M",
+          "introducedIn": "pl-t1",
+          "replacesIds": [
+            "app-recon-legacy"
+          ]
+        },
+        {
+          "id": "app-corporate-actions",
+          "name": "Corporate Actions Processor",
+          "description": "Event intake, entitlement calculation and booking of dividends and splits.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-asset-team",
+          "capabilityIds": [
+            "cap-corporate-actions"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-corporate-action",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-position",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "C"
+            },
+            {
+              "entityId": "de-tax-record",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-ec2-legacy",
+            "tech-mysql57",
+            "tech-sftp"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-sec-lending",
+          "name": "Securities Lending Service",
+          "description": "Opt-in consent, loan and income allocation from the lending agent.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 4,
+          "ownerId": "org-asset-team",
+          "capabilityIds": [
+            "cap-securities-lending"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-lending-agreement",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-position",
+              "access": "R"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "C"
+            },
+            {
+              "entityId": "de-consent",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-sftp"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-transfer-desk",
+          "name": "Portfolio Transfer Desk",
+          "description": "Transfer requests, eligibility checks and manual broker exchanges.",
+          "kind": "platform",
+          "vendor": "Retool (modelled)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-operational",
+          "businessFit": 2,
+          "technicalFit": 3,
+          "ownerId": "org-investment-ops",
+          "capabilityIds": [
+            "cap-portfolio-transfer"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-transfer-case",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-instrument",
+              "access": "R"
+            },
+            {
+              "entityId": "de-position",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-retool",
+            "tech-postgres"
+          ],
+          "costBand": "S",
+          "notes": "Inbound only; most steps are manual e-mail with sending brokers."
+        },
+        {
+          "id": "app-tax-engine",
+          "name": "Tax Withholding & Statements Engine",
+          "description": "Country tax rules, FTT, withholding and annual statements.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 2,
+          "ownerId": "org-asset-team",
+          "capabilityIds": [
+            "cap-client-tax",
+            "cap-cost-disclosure"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-tax-record",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-corporate-action",
+              "access": "R"
+            },
+            {
+              "entityId": "de-trade",
+              "access": "R"
+            },
+            {
+              "entityId": "de-position",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-ec2-legacy",
+            "tech-postgres",
+            "tech-python"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-crypto-ledger",
+          "name": "Crypto Wallet Ledger (run-off)",
+          "description": "Read-only ledger of the direct-crypto product stopped in March 2024, kept for statements and record keeping.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "administrative",
+          "businessFit": 1,
+          "technicalFit": 1,
+          "ownerId": "org-asset-team",
+          "capabilityIds": [
+            "cap-execution-quality",
+            "cap-client-tax"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-tax-record",
+              "access": "R"
+            },
+            {
+              "entityId": "de-regulatory-record",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-ec2-legacy",
+            "tech-mysql57",
+            "tech-elk"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t1"
+        }
+      ]
+    },
+    {
+      "id": "dom-service",
+      "name": "Client Service & Communications",
+      "description": "Support, cases, operations tooling and messaging.",
+      "applications": [
+        {
+          "id": "app-support-desk",
+          "name": "Support Desk & Help Centre (Freshdesk, modelled)",
+          "description": "Help-centre articles, chat and e-mail tickets.",
+          "kind": "saas",
+          "vendor": "Freshworks (modelled)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 3,
+          "ownerId": "org-client-service",
+          "capabilityIds": [
+            "cap-support"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-support-case",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-client",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-freshdesk"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2",
+          "notes": "No link to order or money evidence; agents look up data in the ops workbench."
+        },
+        {
+          "id": "app-service-cloud",
+          "name": "Client Service Cloud (Salesforce, modelled)",
+          "description": "Case management with evidence panels and AI-assisted answers.",
+          "kind": "saas",
+          "vendor": "Salesforce (modelled)",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-client-service",
+          "capabilityIds": [
+            "cap-support"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-support-case",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-client",
+              "access": "R"
+            },
+            {
+              "entityId": "de-order",
+              "access": "R"
+            },
+            {
+              "entityId": "de-payment",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-salesforce",
+            "tech-llm-gateway",
+            "tech-api-gateway"
+          ],
+          "costBand": "M",
+          "introducedIn": "pl-t1",
+          "replacesIds": [
+            "app-support-desk"
+          ]
+        },
+        {
+          "id": "app-ops-workbench",
+          "name": "Client Operations Workbench",
+          "description": "Internal tools for support and operations: client lookup, corrections and approvals.",
+          "kind": "platform",
+          "vendor": "Retool (modelled)",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 2,
+          "ownerId": "org-operations",
+          "capabilityIds": [
+            "cap-support",
+            "cap-custody"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-client",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-order",
+              "access": "R"
+            },
+            {
+              "entityId": "de-payment",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-position",
+              "access": "R"
+            },
+            {
+              "entityId": "de-recon-break",
+              "access": "RU"
+            }
+          ],
+          "technologyIds": [
+            "tech-retool",
+            "tech-react",
+            "tech-postgres",
+            "tech-mysql57"
+          ],
+          "costBand": "S",
+          "notes": "Direct database queries from low-code tools; access reviews are manual."
+        },
+        {
+          "id": "app-engagement",
+          "name": "Customer Engagement (Braze, modelled)",
+          "description": "Lifecycle campaigns, in-app messages and push.",
+          "kind": "saas",
+          "vendor": "Braze (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-commercial",
+          "capabilityIds": [
+            "cap-marketing",
+            "cap-notifications"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-consent",
+              "access": "R"
+            },
+            {
+              "entityId": "de-client",
+              "access": "R"
+            },
+            {
+              "entityId": "de-notification",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-braze"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-notification-service",
+          "name": "Notification Service",
+          "description": "Classified service notices with delivery evidence.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-commercial",
+          "capabilityIds": [
+            "cap-notifications"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-notification",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-consent",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka",
+            "tech-braze"
+          ],
+          "costBand": "S"
+        }
+      ]
+    },
+    {
+      "id": "dom-risk",
+      "name": "Risk, Compliance & Financial Crime",
+      "description": "Monitoring, reporting and records.",
+      "applications": [
+        {
+          "id": "app-transaction-monitoring",
+          "name": "Transaction Monitoring (Hawk AI, modelled)",
+          "description": "AML and fraud scenarios on payments, logins and trades.",
+          "kind": "saas",
+          "vendor": "Hawk AI (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-fincrime",
+          "capabilityIds": [
+            "cap-transaction-monitoring"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-risk-alert",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-payment",
+              "access": "R"
+            },
+            {
+              "entityId": "de-client",
+              "access": "R"
+            },
+            {
+              "entityId": "de-credential",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-api-gateway",
+            "tech-kafka"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-mifir-reporting",
+          "name": "MiFIR Transaction Reporting (ARM, modelled)",
+          "description": "Approved reporting mechanism service for transaction reports.",
+          "kind": "saas",
+          "vendor": "ARM provider (modelled)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 3,
+          "ownerId": "org-risk-compliance",
+          "capabilityIds": [
+            "cap-regulatory-reporting"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-transaction-report",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-trade",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-sftp"
+          ],
+          "costBand": "S",
+          "notes": "Rejections are corrected by hand; candidate for the group reporting hub."
+        },
+        {
+          "id": "app-records-archive",
+          "name": "Regulatory Records Archive",
+          "description": "Immutable store for orders, quotes, decisions and communications.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-risk-compliance",
+          "capabilityIds": [
+            "cap-execution-quality",
+            "cap-regulatory-reporting"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-regulatory-record",
+              "access": "CR"
+            },
+            {
+              "entityId": "de-cost-disclosure",
+              "access": "R"
+            },
+            {
+              "entityId": "de-appropriateness-result",
+              "access": "R"
+            },
+            {
+              "entityId": "de-notification",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kotlin",
+            "tech-s3-worm",
+            "tech-kafka"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-grc",
+          "name": "GRC & Third-Party Register (modelled)",
+          "description": "Policies, controls testing, incidents and the DORA register of information.",
+          "kind": "saas",
+          "vendor": "GRC vendor (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 4,
+          "ownerId": "org-risk-compliance",
+          "capabilityIds": [
+            "cap-compliance-risk",
+            "cap-procurement"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-ict-third-party",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-api-gateway"
+          ],
+          "costBand": "S"
+        }
+      ]
+    },
+    {
+      "id": "dom-finance",
+      "name": "Finance, Treasury & Enterprise",
+      "description": "Accounting, treasury, prudential reporting, HR and workplace.",
+      "applications": [
+        {
+          "id": "app-finance-erp",
+          "name": "Finance Package (Exact Online, modelled)",
+          "description": "General ledger, payables and month-end close as a stand-alone SME package.",
+          "kind": "saas",
+          "vendor": "Exact (modelled)",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-finance",
+          "capabilityIds": [
+            "cap-accounting",
+            "cap-procurement"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-gl-journal",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-fee-charge",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-exact"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-group-finance",
+          "name": "ABN AMRO Group Finance (SAP S/4HANA, modelled)",
+          "description": "Group ledger and consolidation platform onboarding BUX as a company code.",
+          "kind": "platform",
+          "vendor": "ABN AMRO (modelled)",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-abn-group",
+          "capabilityIds": [
+            "cap-accounting",
+            "cap-prudential-reporting",
+            "cap-treasury"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-gl-journal",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-sap-group"
+          ],
+          "costBand": "M",
+          "introducedIn": "pl-t2",
+          "replacesIds": [
+            "app-finance-erp",
+            "app-treasury-sheets"
+          ]
+        },
+        {
+          "id": "app-treasury-sheets",
+          "name": "Treasury & Liquidity Workbooks",
+          "description": "Spreadsheets for own funds, liquidity and client-cash placement.",
+          "kind": "custom",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "eliminate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 1,
+          "ownerId": "org-finance",
+          "capabilityIds": [
+            "cap-treasury"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-cash-ledger",
+              "access": "R"
+            },
+            {
+              "entityId": "de-gl-journal",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-excel-euc"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-prudential-reporting",
+          "name": "Prudential Reporting (modelled)",
+          "description": "IFR/IFD returns prepared from ledger extracts.",
+          "kind": "cots",
+          "vendor": "Regulatory reporting vendor (modelled)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 3,
+          "ownerId": "org-finance",
+          "capabilityIds": [
+            "cap-prudential-reporting",
+            "cap-regulatory-reporting"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-gl-journal",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-excel-euc",
+            "tech-redshift"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-hr-suite",
+          "name": "HR Suite (Personio, modelled)",
+          "description": "HR records, recruitment, absence and payroll interface.",
+          "kind": "saas",
+          "vendor": "Personio (modelled)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "administrative",
+          "businessFit": 2,
+          "technicalFit": 4,
+          "ownerId": "org-people",
+          "capabilityIds": [
+            "cap-hr"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-okta"
+          ],
+          "costBand": "S",
+          "notes": "Group HR platform onboarding is not yet scheduled."
+        },
+        {
+          "id": "app-workplace",
+          "name": "Workplace Suite (Google Workspace & Slack, modelled)",
+          "description": "E-mail, documents and chat.",
+          "kind": "saas",
+          "vendor": "Google / Salesforce (modelled)",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "administrative",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-people",
+          "capabilityIds": [
+            "cap-workplace"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-google-workspace",
+            "tech-okta"
+          ],
+          "costBand": "S",
+          "notes": "Group policy requires the M365 group tenant for regulated communications."
+        }
+      ]
+    },
+    {
+      "id": "dom-platform",
+      "name": "Data, Security & Engineering",
+      "description": "Analytics, security and engineering platforms and governance tools.",
+      "applications": [
+        {
+          "id": "app-data-platform",
+          "name": "Data Platform (Snowflake, modelled)",
+          "description": "Ingestion, models, dashboards and governed datasets for analytics, reporting and best-execution monitoring.",
+          "kind": "platform",
+          "vendor": "Snowflake (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-data",
+          "capabilityIds": [
+            "cap-data-analytics",
+            "cap-execution-quality"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-order",
+              "access": "R"
+            },
+            {
+              "entityId": "de-trade",
+              "access": "R"
+            },
+            {
+              "entityId": "de-position",
+              "access": "R"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "R"
+            },
+            {
+              "entityId": "de-client",
+              "access": "R"
+            },
+            {
+              "entityId": "de-fee-charge",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-snowflake",
+            "tech-dbt",
+            "tech-python"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-legacy-dwh",
+          "name": "Legacy Reporting Warehouse (Redshift)",
+          "description": "First-generation warehouse still feeding finance and regulatory extracts.",
+          "kind": "platform",
+          "vendor": "BUX on Redshift",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "business-operational",
+          "businessFit": 2,
+          "technicalFit": 2,
+          "ownerId": "org-data",
+          "capabilityIds": [
+            "cap-data-analytics",
+            "cap-prudential-reporting"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-trade",
+              "access": "R"
+            },
+            {
+              "entityId": "de-cash-ledger",
+              "access": "R"
+            },
+            {
+              "entityId": "de-gl-journal",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-redshift",
+            "tech-python"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t1"
+        },
+        {
+          "id": "app-security-monitoring",
+          "name": "Security Monitoring (Datadog Cloud SIEM, modelled)",
+          "description": "Security signal detection on cloud and application logs.",
+          "kind": "saas",
+          "vendor": "Datadog (modelled)",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-security",
+          "capabilityIds": [
+            "cap-security-ops"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-datadog",
+            "tech-elk"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-group-soc",
+          "name": "ABN AMRO Group SOC Service (modelled)",
+          "description": "Group 24x7 detection and response covering BUX.",
+          "kind": "platform",
+          "vendor": "ABN AMRO (modelled)",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-abn-group",
+          "capabilityIds": [
+            "cap-security-ops"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-group-soc"
+          ],
+          "costBand": "M",
+          "introducedIn": "pl-t2",
+          "replacesIds": [
+            "app-security-monitoring"
+          ]
+        },
+        {
+          "id": "app-workforce-iam",
+          "name": "Workforce Identity (Okta, modelled)",
+          "description": "Employee SSO, MFA and joiner-mover-leaver.",
+          "kind": "saas",
+          "vendor": "Okta (modelled)",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-security",
+          "capabilityIds": [
+            "cap-workforce-iam"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-okta"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-group-workforce-iam",
+          "name": "ABN AMRO Workforce Identity (Entra ID, modelled)",
+          "description": "Group workforce identity and privileged access.",
+          "kind": "platform",
+          "vendor": "ABN AMRO (modelled)",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-abn-group",
+          "capabilityIds": [
+            "cap-workforce-iam",
+            "cap-workplace"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-entra",
+            "tech-m365"
+          ],
+          "costBand": "S",
+          "introducedIn": "pl-t2",
+          "replacesIds": [
+            "app-workforce-iam"
+          ]
+        },
+        {
+          "id": "app-dev-platform",
+          "name": "Developer Platform",
+          "description": "Golden paths, CI/CD, infrastructure modules and service catalogue.",
+          "kind": "platform",
+          "vendor": "BUX",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-platform",
+          "capabilityIds": [
+            "cap-engineering-platform"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-github",
+            "tech-terraform",
+            "tech-argocd",
+            "tech-eks",
+            "tech-datadog",
+            "tech-kms"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-ea-repository",
+          "name": "Architecture Repository (ea-factory)",
+          "description": "This architecture model, published as a static site.",
+          "kind": "open-source",
+          "vendor": "ea-factory",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "administrative",
+          "businessFit": 3,
+          "technicalFit": 4,
+          "ownerId": "org-ea",
+          "capabilityIds": [
+            "cap-architecture"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-github"
+          ],
+          "costBand": "S"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "units": [
+    {
+      "id": "org-bux",
+      "name": "BUX",
+      "kind": "business-unit",
+      "description": "The modelled operating company behind the BUX app, a subsidiary of ABN AMRO since 2024.",
+      "location": "Amsterdam",
+      "headcount": "~250 (assumed)",
+      "children": [
+        {
+          "id": "org-product-eng",
+          "name": "Product & Engineering",
+          "kind": "business-unit",
+          "description": "Cross-functional product teams and the platform team.",
+          "location": "Amsterdam",
+          "headcount": "~120",
+          "children": [
+            {
+              "id": "org-investing-team",
+              "name": "Investing Experience Teams",
+              "kind": "function",
+              "description": "App, onboarding, discovery, plans and portfolio experience.",
+              "location": "Amsterdam",
+              "headcount": "~35"
+            },
+            {
+              "id": "org-trading-team",
+              "name": "Trading & Orders Team",
+              "kind": "function",
+              "description": "Order management, execution connectivity, instruments and market data.",
+              "location": "Amsterdam",
+              "headcount": "~18"
+            },
+            {
+              "id": "org-money-team",
+              "name": "Money & Savings Team",
+              "kind": "function",
+              "description": "Payments, cash ledger, interest, fees and savings access.",
+              "location": "Amsterdam",
+              "headcount": "~18"
+            },
+            {
+              "id": "org-asset-team",
+              "name": "Asset Servicing Engineering",
+              "kind": "function",
+              "description": "Custody integration, corporate actions, lending, transfers and tax.",
+              "location": "Amsterdam",
+              "headcount": "~14"
+            },
+            {
+              "id": "org-platform",
+              "name": "Platform & Cloud Engineering",
+              "kind": "shared-service",
+              "description": "Cloud landing zone, developer platform, identity services and SRE.",
+              "location": "Amsterdam",
+              "headcount": "~20"
+            },
+            {
+              "id": "org-data",
+              "name": "Data & Analytics",
+              "kind": "shared-service",
+              "description": "Data platform, BI, analytics engineering and data governance.",
+              "location": "Amsterdam",
+              "headcount": "~15"
+            }
+          ]
+        },
+        {
+          "id": "org-operations",
+          "name": "Client & Investment Operations",
+          "kind": "business-unit",
+          "description": "Client service and the operational desks behind investing and money.",
+          "location": "Amsterdam",
+          "headcount": "~60",
+          "children": [
+            {
+              "id": "org-client-service",
+              "name": "Client Service",
+              "kind": "function",
+              "description": "Multilingual support, complaints and help-centre content.",
+              "location": "Amsterdam / outsourced partner",
+              "headcount": "~30"
+            },
+            {
+              "id": "org-investment-ops",
+              "name": "Investment Operations",
+              "kind": "function",
+              "description": "Reconciliation, corporate actions, transfers and custody liaison.",
+              "location": "Amsterdam",
+              "headcount": "~15"
+            },
+            {
+              "id": "org-payments-ops",
+              "name": "Payments & Cash Operations",
+              "kind": "function",
+              "description": "Deposits, withdrawals, client money safeguarding and interest runs.",
+              "location": "Amsterdam",
+              "headcount": "~8"
+            }
+          ]
+        },
+        {
+          "id": "org-commercial",
+          "name": "Commercial & Growth",
+          "kind": "function",
+          "description": "Brand, marketing, CRM, pricing and country management.",
+          "location": "Amsterdam",
+          "headcount": "~25"
+        },
+        {
+          "id": "org-finance",
+          "name": "Finance & Treasury",
+          "kind": "function",
+          "description": "Accounting, control, treasury, procurement and prudential reporting.",
+          "location": "Amsterdam",
+          "headcount": "~12"
+        },
+        {
+          "id": "org-risk-compliance",
+          "name": "Risk, Compliance & Legal",
+          "kind": "function",
+          "description": "Compliance, operational and ICT risk, legal and regulatory affairs.",
+          "location": "Amsterdam",
+          "headcount": "~15",
+          "children": [
+            {
+              "id": "org-fincrime",
+              "name": "Financial Crime & KYC",
+              "kind": "function",
+              "description": "KYC review, sanctions screening, transaction monitoring and fraud.",
+              "location": "Amsterdam",
+              "headcount": "~8"
+            }
+          ]
+        },
+        {
+          "id": "org-security",
+          "name": "Information Security",
+          "kind": "shared-service",
+          "description": "Security engineering, IT risk and the interface to the group SOC.",
+          "location": "Amsterdam",
+          "headcount": "~6"
+        },
+        {
+          "id": "org-people",
+          "name": "People & Workplace",
+          "kind": "function",
+          "description": "HR, recruitment, payroll coordination and workplace IT.",
+          "location": "Amsterdam",
+          "headcount": "~6"
+        },
+        {
+          "id": "org-ea",
+          "name": "Architecture & Portfolio Office",
+          "kind": "shared-service",
+          "description": "Architecture repository, design board and application portfolio management.",
+          "location": "Amsterdam",
+          "headcount": "~3"
+        }
+      ]
+    },
+    {
+      "id": "org-abn-group",
+      "name": "ABN AMRO Group Platforms",
+      "kind": "shared-service",
+      "description": "Aggregated view of the ABN AMRO group functions and platforms that BUX consumes, including ABN AMRO Clearing (modelled boundary, not part of BUX).",
+      "location": "Amsterdam"
+    }
+  ]
+}

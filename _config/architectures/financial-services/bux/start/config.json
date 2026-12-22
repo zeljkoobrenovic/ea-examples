@@ -1,0 +1,17 @@
+{
+  "id": "bux",
+  "name": "BUX",
+  "description": "An illustrative TOGAF-style enterprise architecture for BUX, the Amsterdam-based neobroker owned by ABN AMRO: architecture vision, capability map, data and application portfolio, technology standards, a 2027-2029 'One Group, One BUX' integration roadmap and governance. Systems, vendors, programmes and decisions are invented for illustration.",
+  "organization": {
+    "name": "BUX B.V. (modelled)",
+    "industry": "Financial services (retail investing)",
+    "headquarters": "Amsterdam, Netherlands",
+    "website": "https://bux.com/",
+    "size": "~500,000 clients in eight countries (secondary source, July 2024); ~250 employees (assumed)"
+  },
+  "version": "1.0",
+  "status": "review",
+  "baselineDate": "2026-12",
+  "targetDate": "2029-12",
+  "disclaimer": "Illustrative, independent enterprise architecture model. Public facts (BUX as a mobile neobroker, its acquisition by ABN AMRO completed in 2024, the end of direct crypto in March 2024, the Basic/Plus/Prime tiers, Investment Plans, Prime plans built by J.P. Morgan Asset Management, interest on cash, stock lending, inbound portfolio transfer, custody through BUX Custody and ABN AMRO Clearing and the announced BUX Savings) frame the story; every system inventory, vendor choice, organization unit, programme, decision, metric and date is invented for illustration and does not describe BUX's actual architecture, organization or plans."
+}

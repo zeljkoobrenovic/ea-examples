@@ -9,6 +9,7 @@ the templates, the generators and the authoring skills live in the separate
 | Architecture | Group | Description |
 | --- | --- | --- |
 | [Odido](_config/architectures/telecom/odido/_architecture/ARCHITECTURE.md) | telecom | Illustrative TOGAF-style EA for a Dutch converged telecom operator consolidating three BSS stacks, 2026-2029 |
+| [BUX](_config/architectures/financial-services/bux/_architecture/ARCHITECTURE.md) | financial-services | Illustrative TOGAF-style EA for a Dutch neobroker integrating into the ABN AMRO group, 2026-2029 |
 
 The examples are illustrative. They use public facts as framing and invent the
 internal architecture. Each brief says which is which.

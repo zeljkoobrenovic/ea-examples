@@ -1,0 +1,903 @@
+{
+  "plateaus": [
+    {
+      "id": "pl-baseline",
+      "name": "Baseline 2026: a fintech stack inside a bank",
+      "kind": "baseline",
+      "date": "2026-12",
+      "description": "BUX runs a cloud-native client platform on AWS with strong order, plan and payment services, but reconciliation and treasury depend on spreadsheets, run-off systems from crypto and older subscriptions remain, and identity, finance, workforce IT and security monitoring are stand-alone fintech choices. ABN AMRO Clearing already provides clearing and custody.",
+      "highlights": [
+        "52 applications in production, 51 operated by BUX",
+        "61% of position and cash records reconciled automatically",
+        "1 capability on a group platform (clearing & custody)"
+      ]
+    },
+    {
+      "id": "pl-t1",
+      "name": "Transition 1 (end 2027): control & clean-up",
+      "kind": "transition",
+      "date": "2027-12",
+      "description": "The reconciliation platform and the evidence archive are live, DORA controls are evidenced, BUX Savings launches on the ABN AMRO savings ledger, client service moves to a case platform with evidence panels, and the crypto ledger, legacy subscriptions and the Redshift warehouse are switched off.",
+      "highlights": [
+        "BUX Savings live",
+        "Crypto ledger, legacy subscriptions and Redshift retired",
+        "DORA control coverage 100%"
+      ]
+    },
+    {
+      "id": "pl-t2",
+      "name": "Transition 2 (end 2028): group rails",
+      "kind": "transition",
+      "date": "2028-12",
+      "description": "Client login runs on group CIAM, BUX is a company code on group finance and treasury, security monitoring and workforce identity move to group services, spreadsheet reconciliation and treasury are retired, and the execution gateway and client money ledger are replatformed off Java 8 and MySQL 5.7.",
+      "highlights": [
+        "7 commodity capabilities on group platforms",
+        "No spreadsheets as systems of record",
+        "Freshdesk, Exact, Okta and Keycloak exited"
+      ]
+    },
+    {
+      "id": "pl-target",
+      "name": "Target 2029: BUX on shared rails",
+      "kind": "target",
+      "date": "2029-12",
+      "description": "BUX is ABN AMRO's digital investing and savings brand: a lean BUX product platform on the standard AWS landing zone, group platforms for commodity capabilities, automated transfers and country tax statements, and no unsupported technology.",
+      "highlights": [
+        "43 BUX-operated applications",
+        "IT run cost per client index 70",
+        "25% of active clients hold savings"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap-recon-euc",
+      "name": "Reconciliation on spreadsheets",
+      "kind": "replace",
+      "domain": "application",
+      "description": "Position and cash reconciliation against ABN AMRO Clearing and banks runs on scripts and spreadsheets owned by a few people.",
+      "baseline": "Python jobs, CSV files and break sheets",
+      "target": "Rule-based reconciliation platform with break workflow and ageing",
+      "elementIds": [
+        "app-recon-legacy",
+        "app-recon-platform",
+        "cap-custody",
+        "cap-safeguarding",
+        "de-recon-break"
+      ]
+    },
+    {
+      "id": "gap-evidence",
+      "name": "Incomplete decision evidence",
+      "kind": "enhance",
+      "domain": "data",
+      "description": "Quotes, appropriateness outcomes and account decisions are not all stored with rule versions in the archive.",
+      "baseline": "40% of decision types archived",
+      "target": "All client-facing decision types archived with versions",
+      "elementIds": [
+        "app-records-archive",
+        "de-regulatory-record",
+        "cap-execution-quality",
+        "app-cost-engine"
+      ]
+    },
+    {
+      "id": "gap-appropriateness-versioning",
+      "name": "Unversioned appropriateness tests",
+      "kind": "enhance",
+      "domain": "application",
+      "description": "Question sets are hard-coded, so the firm cannot show which test a client passed.",
+      "baseline": "Tests change with app releases",
+      "target": "Dated, versioned tests and outcomes",
+      "elementIds": [
+        "app-appropriateness",
+        "de-appropriateness-result",
+        "cap-appropriateness"
+      ]
+    },
+    {
+      "id": "gap-runoff",
+      "name": "Run-off systems from earlier pivots",
+      "kind": "retire",
+      "domain": "application",
+      "description": "The direct-crypto ledger, the legacy subscription manager and the first data warehouse still run.",
+      "baseline": "Three run-off systems with on-call support",
+      "target": "Records archived; systems switched off",
+      "elementIds": [
+        "app-crypto-ledger",
+        "app-subscription-legacy",
+        "app-legacy-dwh"
+      ]
+    },
+    {
+      "id": "gap-client-identity",
+      "name": "Stand-alone client identity",
+      "kind": "replace",
+      "domain": "application",
+      "description": "Client login runs on a self-hosted Keycloak with an ageing version and custom step-up flows.",
+      "baseline": "Keycloak 21 on EKS",
+      "target": "Group CIAM tenant with BUX-branded journeys and FIDO2",
+      "elementIds": [
+        "app-client-identity",
+        "app-group-ciam",
+        "tech-keycloak",
+        "cap-client-auth",
+        "de-credential"
+      ]
+    },
+    {
+      "id": "gap-finance-standalone",
+      "name": "Stand-alone finance and treasury",
+      "kind": "replace",
+      "domain": "application",
+      "description": "An SME accounting package and treasury workbooks do not meet group close and liquidity reporting needs.",
+      "baseline": "Exact Online and spreadsheets",
+      "target": "Group S/4HANA company code and group treasury",
+      "elementIds": [
+        "app-finance-erp",
+        "app-group-finance",
+        "app-treasury-sheets",
+        "cap-accounting",
+        "cap-treasury"
+      ]
+    },
+    {
+      "id": "gap-security-ops",
+      "name": "Separate security operations and workforce identity",
+      "kind": "consolidate",
+      "domain": "technology",
+      "description": "BUX monitors its own security signals and runs its own workforce identity, outside group coverage.",
+      "baseline": "Datadog SIEM and Okta",
+      "target": "Group SOC and Entra ID",
+      "elementIds": [
+        "app-security-monitoring",
+        "app-group-soc",
+        "app-workforce-iam",
+        "app-group-workforce-iam",
+        "tech-okta",
+        "tech-entra"
+      ]
+    },
+    {
+      "id": "gap-workplace",
+      "name": "Workplace outside the group tenant",
+      "kind": "consolidate",
+      "domain": "technology",
+      "description": "Regulated communications and documents sit in a separate collaboration suite.",
+      "baseline": "Google Workspace and Slack",
+      "target": "Group Microsoft 365 tenant",
+      "elementIds": [
+        "app-workplace",
+        "tech-google-workspace",
+        "tech-m365"
+      ]
+    },
+    {
+      "id": "gap-unsupported-tech",
+      "name": "Unsupported technology",
+      "kind": "retire",
+      "domain": "technology",
+      "description": "Java 8, MySQL 5.7, RabbitMQ, self-hosted ELK and Jenkins remain under core services.",
+      "baseline": "13 applications on Retired or past-support technology",
+      "target": "No unsupported technology",
+      "elementIds": [
+        "tech-java8",
+        "tech-mysql57",
+        "tech-rabbitmq",
+        "tech-elk",
+        "tech-jenkins",
+        "tech-ec2-legacy"
+      ]
+    },
+    {
+      "id": "gap-execution-spof",
+      "name": "Single point of failure in execution",
+      "kind": "enhance",
+      "domain": "application",
+      "description": "The FIX gateway runs as a single instance on a hand-built host.",
+      "baseline": "Single FIX session manager on EC2",
+      "target": "Active-passive FIX sessions on EKS with replay",
+      "elementIds": [
+        "app-execution-gateway",
+        "app-zero-order-batch",
+        "tech-quickfixj",
+        "cap-execution"
+      ]
+    },
+    {
+      "id": "gap-client-money-ledger",
+      "name": "Ageing client money ledger",
+      "kind": "enhance",
+      "domain": "application",
+      "description": "The client money ledger is the oldest core service and is written to directly by other systems.",
+      "baseline": "Java 8 and MySQL 5.7; direct table writes",
+      "target": "Event-sourced ledger with API-only writes",
+      "elementIds": [
+        "app-client-money-ledger",
+        "de-cash-ledger",
+        "cap-safeguarding"
+      ]
+    },
+    {
+      "id": "gap-savings",
+      "name": "No savings proposition",
+      "kind": "new",
+      "domain": "business",
+      "description": "BUX announced savings with ABN AMRO but has no savings capability.",
+      "baseline": "Planned only",
+      "target": "Flexible savings and term deposits in the BUX app",
+      "elementIds": [
+        "cap-savings",
+        "app-savings-gateway",
+        "app-abn-savings-ledger",
+        "de-savings-account"
+      ]
+    },
+    {
+      "id": "gap-service-evidence",
+      "name": "Support without evidence",
+      "kind": "replace",
+      "domain": "application",
+      "description": "Agents copy data from internal tools into tickets; cases have no link to order or money evidence.",
+      "baseline": "Freshdesk plus ops workbench",
+      "target": "Case platform with evidence panels and AI-assisted answers",
+      "elementIds": [
+        "app-support-desk",
+        "app-service-cloud",
+        "app-ops-workbench",
+        "de-support-case",
+        "cap-support"
+      ]
+    },
+    {
+      "id": "gap-tariff-master",
+      "name": "Prices published outside the tariff master",
+      "kind": "enhance",
+      "domain": "business",
+      "description": "Fee and rate pages are edited by hand and have shown conflicting values.",
+      "baseline": "Manual web content",
+      "target": "Prices and rates rendered from the dated tariff master",
+      "elementIds": [
+        "cap-pricing",
+        "de-tariff",
+        "app-billing",
+        "app-website"
+      ]
+    },
+    {
+      "id": "gap-transfer-manual",
+      "name": "Manual portfolio transfers",
+      "kind": "enhance",
+      "domain": "business",
+      "description": "Inbound transfers depend on e-mail with sending brokers; outbound transfer is not offered.",
+      "baseline": "Manual desk, inbound only",
+      "target": "Automated inbound and outbound transfers with status tracking",
+      "elementIds": [
+        "cap-portfolio-transfer",
+        "app-transfer-desk",
+        "de-transfer-case"
+      ]
+    },
+    {
+      "id": "gap-tax-countries",
+      "name": "Uneven country tax support",
+      "kind": "enhance",
+      "domain": "business",
+      "description": "Withholding and statements differ in completeness between countries.",
+      "baseline": "Full support in a few countries",
+      "target": "Country tax packs for all eight countries",
+      "elementIds": [
+        "cap-client-tax",
+        "app-tax-engine",
+        "app-corporate-actions",
+        "de-tax-record"
+      ]
+    },
+    {
+      "id": "gap-reporting-manual",
+      "name": "Manual regulatory and prudential reporting",
+      "kind": "enhance",
+      "domain": "application",
+      "description": "Transaction-report rejections and prudential returns are corrected and assembled by hand.",
+      "baseline": "ARM rejections fixed manually; IFR returns from spreadsheets",
+      "target": "Reporting from governed data on group reporting services",
+      "elementIds": [
+        "app-mifir-reporting",
+        "app-prudential-reporting",
+        "cap-regulatory-reporting",
+        "cap-prudential-reporting"
+      ]
+    }
+  ],
+  "workPackages": [
+    {
+      "id": "wp-recon-platform",
+      "name": "Reconciliation platform",
+      "description": "Implement rule-based position and cash reconciliation with break workflow, fed by clearing and bank statements.",
+      "programme": "Control & Evidence",
+      "status": "approved",
+      "start": "2027-01",
+      "end": "2027-10",
+      "budgetBand": "M",
+      "sponsorId": "sh-coo",
+      "objectiveIds": [
+        "obj-auto-recon",
+        "obj-break-age"
+      ],
+      "gapIds": [
+        "gap-recon-euc"
+      ],
+      "changesIds": [
+        "app-recon-platform",
+        "app-position-keeping",
+        "de-recon-break",
+        "cap-custody"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Position and cash rule sets",
+        "Break ageing dashboard",
+        "Parallel run report"
+      ]
+    },
+    {
+      "id": "wp-recon-decommission",
+      "name": "Retire spreadsheet reconciliation",
+      "description": "Switch off reconciliation scripts and break sheets after two clean quarter-ends.",
+      "programme": "Control & Evidence",
+      "status": "proposed",
+      "start": "2027-11",
+      "end": "2028-06",
+      "budgetBand": "S",
+      "sponsorId": "sh-coo",
+      "objectiveIds": [
+        "obj-auto-recon"
+      ],
+      "gapIds": [
+        "gap-recon-euc"
+      ],
+      "changesIds": [
+        "app-recon-legacy",
+        "tech-excel-euc"
+      ],
+      "dependsOnIds": [
+        "wp-recon-platform"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Decommissioning certificate"
+      ]
+    },
+    {
+      "id": "wp-evidence-archive",
+      "name": "Decision evidence everywhere",
+      "description": "Write versioned evidence for account decisions, appropriateness, quotes, orders and interest to the records archive; version the appropriateness tests.",
+      "programme": "Control & Evidence",
+      "status": "in-progress",
+      "start": "2027-01",
+      "end": "2027-09",
+      "budgetBand": "M",
+      "sponsorId": "sh-cro",
+      "objectiveIds": [
+        "obj-evidence"
+      ],
+      "gapIds": [
+        "gap-evidence",
+        "gap-appropriateness-versioning"
+      ],
+      "changesIds": [
+        "app-records-archive",
+        "app-appropriateness",
+        "app-cost-engine",
+        "de-regulatory-record",
+        "de-appropriateness-result"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Evidence schema",
+        "Versioned test catalogue",
+        "Support evidence lookup"
+      ]
+    },
+    {
+      "id": "wp-dora",
+      "name": "DORA control programme",
+      "description": "Complete the ICT risk framework, register of information, incident reporting and resilience testing.",
+      "programme": "Control & Evidence",
+      "status": "in-progress",
+      "start": "2026-10",
+      "end": "2027-12",
+      "budgetBand": "M",
+      "sponsorId": "sh-ciso",
+      "objectiveIds": [
+        "obj-dora"
+      ],
+      "gapIds": [],
+      "changesIds": [
+        "app-grc",
+        "de-ict-third-party",
+        "cap-compliance-risk"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Register of information",
+        "Threat-led test plan",
+        "Exit plans for critical ICT providers"
+      ]
+    },
+    {
+      "id": "wp-runoff",
+      "name": "Run-off clean-up",
+      "description": "Archive crypto and legacy subscription records, migrate the closed subscription cohort and switch off Redshift.",
+      "programme": "Simplify & Modernize",
+      "status": "approved",
+      "start": "2027-02",
+      "end": "2027-11",
+      "budgetBand": "S",
+      "sponsorId": "sh-cto",
+      "objectiveIds": [
+        "obj-fewer-apps",
+        "obj-run-cost"
+      ],
+      "gapIds": [
+        "gap-runoff"
+      ],
+      "changesIds": [
+        "app-crypto-ledger",
+        "app-subscription-legacy",
+        "app-legacy-dwh",
+        "app-records-archive",
+        "tech-redshift"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Archived crypto records",
+        "Cohort migrated to current tiers",
+        "Redshift decommissioned"
+      ]
+    },
+    {
+      "id": "wp-savings-launch",
+      "name": "BUX Savings launch",
+      "description": "Build the BUX savings journeys and gateway on the ABN AMRO savings ledger and launch in the Netherlands first.",
+      "programme": "Savings",
+      "status": "in-progress",
+      "start": "2027-01",
+      "end": "2027-12",
+      "budgetBand": "L",
+      "sponsorId": "sh-cpo",
+      "objectiveIds": [
+        "obj-savings-clients"
+      ],
+      "gapIds": [
+        "gap-savings"
+      ],
+      "changesIds": [
+        "app-savings-gateway",
+        "app-abn-savings-ledger",
+        "de-savings-account",
+        "cap-savings",
+        "app-bux-app"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Savings journeys",
+        "Group ledger integration",
+        "NL launch"
+      ]
+    },
+    {
+      "id": "wp-savings-scale",
+      "name": "Savings in more countries",
+      "description": "Extend savings and term deposits to further countries and show one balance view.",
+      "programme": "Savings",
+      "status": "proposed",
+      "start": "2028-03",
+      "end": "2029-06",
+      "budgetBand": "M",
+      "sponsorId": "sh-cpo",
+      "objectiveIds": [
+        "obj-savings-clients",
+        "obj-withdrawal"
+      ],
+      "gapIds": [
+        "gap-savings"
+      ],
+      "changesIds": [
+        "app-savings-gateway",
+        "app-portfolio-service",
+        "cap-savings"
+      ],
+      "dependsOnIds": [
+        "wp-savings-launch"
+      ],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "Country roll-out",
+        "Combined balance view"
+      ]
+    },
+    {
+      "id": "wp-service-cloud",
+      "name": "Client service case platform",
+      "description": "Introduce the case platform with evidence panels and AI-assisted answers; move help-centre content.",
+      "programme": "Clear Investing",
+      "status": "approved",
+      "start": "2027-03",
+      "end": "2027-12",
+      "budgetBand": "M",
+      "sponsorId": "sh-coo",
+      "objectiveIds": [
+        "obj-contact-rate"
+      ],
+      "gapIds": [
+        "gap-service-evidence"
+      ],
+      "changesIds": [
+        "app-service-cloud",
+        "app-ops-workbench",
+        "de-support-case",
+        "cap-support"
+      ],
+      "dependsOnIds": [
+        "wp-evidence-archive"
+      ],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Case model",
+        "Evidence panels",
+        "Help-centre migration"
+      ]
+    },
+    {
+      "id": "wp-support-desk-exit",
+      "name": "Retire the support desk",
+      "description": "Migrate open tickets and history and end the support-desk contract.",
+      "programme": "Clear Investing",
+      "status": "proposed",
+      "start": "2028-01",
+      "end": "2028-06",
+      "budgetBand": "S",
+      "sponsorId": "sh-coo",
+      "objectiveIds": [
+        "obj-fewer-apps"
+      ],
+      "gapIds": [
+        "gap-service-evidence"
+      ],
+      "changesIds": [
+        "app-support-desk"
+      ],
+      "dependsOnIds": [
+        "wp-service-cloud"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Ticket history archive",
+        "Contract exit"
+      ]
+    },
+    {
+      "id": "wp-group-ciam",
+      "name": "Client login on group CIAM",
+      "description": "Move client authentication and device binding to the group CIAM tenant with BUX-branded journeys.",
+      "programme": "Group Rails",
+      "status": "approved",
+      "start": "2027-09",
+      "end": "2028-10",
+      "budgetBand": "L",
+      "sponsorId": "sh-cto",
+      "objectiveIds": [
+        "obj-group-platforms",
+        "obj-standard-tech"
+      ],
+      "gapIds": [
+        "gap-client-identity"
+      ],
+      "changesIds": [
+        "app-client-identity",
+        "app-group-ciam",
+        "tech-keycloak",
+        "de-credential",
+        "app-bux-app"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Tenant set-up",
+        "Credential migration waves",
+        "Keycloak decommissioned"
+      ]
+    },
+    {
+      "id": "wp-group-finance",
+      "name": "BUX on group finance and treasury",
+      "description": "Onboard BUX as a company code on group S/4HANA and move liquidity management to group treasury.",
+      "programme": "Group Rails",
+      "status": "approved",
+      "start": "2027-06",
+      "end": "2028-09",
+      "budgetBand": "L",
+      "sponsorId": "sh-cfo",
+      "objectiveIds": [
+        "obj-group-platforms",
+        "obj-run-cost"
+      ],
+      "gapIds": [
+        "gap-finance-standalone"
+      ],
+      "changesIds": [
+        "app-finance-erp",
+        "app-group-finance",
+        "app-treasury-sheets",
+        "de-gl-journal",
+        "cap-treasury"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Chart-of-accounts mapping",
+        "Client-money control postings",
+        "First group close"
+      ]
+    },
+    {
+      "id": "wp-group-security",
+      "name": "Security and workplace on group services",
+      "description": "Connect BUX to the group SOC, move workforce identity to Entra ID and collaboration to the group M365 tenant.",
+      "programme": "Group Rails",
+      "status": "approved",
+      "start": "2027-10",
+      "end": "2028-12",
+      "budgetBand": "M",
+      "sponsorId": "sh-ciso",
+      "objectiveIds": [
+        "obj-group-platforms",
+        "obj-dora"
+      ],
+      "gapIds": [
+        "gap-security-ops",
+        "gap-workplace"
+      ],
+      "changesIds": [
+        "app-security-monitoring",
+        "app-group-soc",
+        "app-workforce-iam",
+        "app-group-workforce-iam",
+        "app-workplace"
+      ],
+      "dependsOnIds": [
+        "wp-dora"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Log forwarding to group SOC",
+        "Entra ID cut-over",
+        "M365 migration"
+      ]
+    },
+    {
+      "id": "wp-execution-replatform",
+      "name": "Execution gateway replatform",
+      "description": "Rebuild the FIX gateway on Kotlin and EKS with active-passive sessions and replay; fold the Zero Order batch into it.",
+      "programme": "Simplify & Modernize",
+      "status": "approved",
+      "start": "2027-04",
+      "end": "2028-06",
+      "budgetBand": "M",
+      "sponsorId": "sh-cto",
+      "objectiveIds": [
+        "obj-standard-tech"
+      ],
+      "gapIds": [
+        "gap-execution-spof",
+        "gap-unsupported-tech"
+      ],
+      "changesIds": [
+        "app-execution-gateway",
+        "app-zero-order-batch",
+        "tech-quickfixj",
+        "tech-java8",
+        "tech-rabbitmq"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Active-passive FIX sessions",
+        "Market-open load test",
+        "Batch scheduler retired"
+      ]
+    },
+    {
+      "id": "wp-ledger-modernize",
+      "name": "Client money ledger modernization",
+      "description": "Replatform the client money ledger with API-only writes and events, and move it off MySQL 5.7.",
+      "programme": "Simplify & Modernize",
+      "status": "proposed",
+      "start": "2027-09",
+      "end": "2028-12",
+      "budgetBand": "L",
+      "sponsorId": "sh-cto",
+      "objectiveIds": [
+        "obj-standard-tech",
+        "obj-withdrawal",
+        "obj-auto-recon"
+      ],
+      "gapIds": [
+        "gap-client-money-ledger",
+        "gap-unsupported-tech"
+      ],
+      "changesIds": [
+        "app-client-money-ledger",
+        "de-cash-ledger",
+        "tech-mysql57"
+      ],
+      "dependsOnIds": [
+        "wp-recon-platform"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Event-sourced ledger",
+        "Direct writes removed",
+        "Parallel balance proof"
+      ]
+    },
+    {
+      "id": "wp-legacy-hosting-exit",
+      "name": "Legacy hosting exit",
+      "description": "Move corporate actions and tax services off self-managed EC2 and Java 8, and retire ELK and Jenkins.",
+      "programme": "Simplify & Modernize",
+      "status": "proposed",
+      "start": "2028-01",
+      "end": "2029-06",
+      "budgetBand": "M",
+      "sponsorId": "sh-cto",
+      "objectiveIds": [
+        "obj-standard-tech",
+        "obj-run-cost"
+      ],
+      "gapIds": [
+        "gap-unsupported-tech"
+      ],
+      "changesIds": [
+        "tech-ec2-legacy",
+        "tech-elk",
+        "tech-jenkins",
+        "app-corporate-actions",
+        "app-tax-engine"
+      ],
+      "dependsOnIds": [
+        "wp-execution-replatform",
+        "wp-ledger-modernize"
+      ],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "Services on EKS",
+        "Legacy hosts terminated"
+      ]
+    },
+    {
+      "id": "wp-tariff-master",
+      "name": "One tariff master for every price",
+      "description": "Render fee, rate and tier pages and app texts from the dated tariff master.",
+      "programme": "Clear Investing",
+      "status": "approved",
+      "start": "2027-01",
+      "end": "2027-08",
+      "budgetBand": "S",
+      "sponsorId": "sh-cpo",
+      "objectiveIds": [
+        "obj-contact-rate"
+      ],
+      "gapIds": [
+        "gap-tariff-master"
+      ],
+      "changesIds": [
+        "app-billing",
+        "app-website",
+        "de-tariff",
+        "cap-pricing"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Tariff API",
+        "Generated fee pages"
+      ]
+    },
+    {
+      "id": "wp-transfer-automation",
+      "name": "Portfolio transfer automation",
+      "description": "Automate eligibility checks and broker messaging and add outbound transfers.",
+      "programme": "Clear Investing",
+      "status": "proposed",
+      "start": "2028-01",
+      "end": "2028-10",
+      "budgetBand": "M",
+      "sponsorId": "sh-coo",
+      "objectiveIds": [
+        "obj-transfer-time"
+      ],
+      "gapIds": [
+        "gap-transfer-manual"
+      ],
+      "changesIds": [
+        "app-transfer-desk",
+        "de-transfer-case",
+        "cap-portfolio-transfer"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Automated eligibility",
+        "Outbound transfer"
+      ]
+    },
+    {
+      "id": "wp-tax-countries",
+      "name": "Country tax packs",
+      "description": "Complete withholding rules and annual statements for all eight countries.",
+      "programme": "Clear Investing",
+      "status": "proposed",
+      "start": "2028-01",
+      "end": "2029-03",
+      "budgetBand": "M",
+      "sponsorId": "sh-cpo",
+      "objectiveIds": [
+        "obj-contact-rate"
+      ],
+      "gapIds": [
+        "gap-tax-countries"
+      ],
+      "changesIds": [
+        "app-tax-engine",
+        "app-corporate-actions",
+        "cap-client-tax",
+        "de-tax-record"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "Country rule packs",
+        "Statement redesign"
+      ]
+    },
+    {
+      "id": "wp-reporting-hub",
+      "name": "Regulatory reporting on governed data",
+      "description": "Generate transaction and prudential reports from the data platform and connect to group reporting services.",
+      "programme": "Group Rails",
+      "status": "proposed",
+      "start": "2028-06",
+      "end": "2029-09",
+      "budgetBand": "M",
+      "sponsorId": "sh-cro",
+      "objectiveIds": [
+        "obj-group-platforms",
+        "obj-run-cost"
+      ],
+      "gapIds": [
+        "gap-reporting-manual"
+      ],
+      "changesIds": [
+        "app-mifir-reporting",
+        "app-prudential-reporting",
+        "app-data-platform",
+        "cap-regulatory-reporting"
+      ],
+      "dependsOnIds": [
+        "wp-group-finance"
+      ],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "Reporting data products",
+        "Group reporting interface"
+      ]
+    }
+  ]
+}

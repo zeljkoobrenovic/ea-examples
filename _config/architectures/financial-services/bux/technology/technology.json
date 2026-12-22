@@ -1,0 +1,619 @@
+{
+  "categories": [
+    {
+      "id": "cat-hosting",
+      "name": "Cloud & Hosting",
+      "description": "Where workloads run.",
+      "components": [
+        {
+          "id": "tech-aws",
+          "name": "AWS (EU regions)",
+          "description": "Standard public cloud landing zone in Ireland and Frankfurt (modelled).",
+          "vendor": "Amazon Web Services",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-eks",
+          "name": "Amazon EKS",
+          "description": "Managed Kubernetes for BUX services.",
+          "vendor": "Amazon Web Services",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws",
+            "tech-terraform"
+          ]
+        },
+        {
+          "id": "tech-lambda",
+          "name": "AWS Lambda & Step Functions",
+          "description": "Serverless functions for batch and event glue.",
+          "vendor": "Amazon Web Services",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-ec2-legacy",
+          "name": "Self-managed EC2 hosts",
+          "description": "Hand-built EC2 instances under older services and batch jobs.",
+          "vendor": "Amazon Web Services",
+          "kind": "infrastructure",
+          "standardStatus": "containment",
+          "hosting": "public-cloud",
+          "endOfSupport": "2028-06",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-abn-landing-zone",
+          "name": "ABN AMRO Group Cloud (Azure, modelled)",
+          "description": "Group landing zone that hosts group platforms consumed by BUX.",
+          "vendor": "Microsoft (via ABN AMRO)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "public-cloud"
+        }
+      ]
+    },
+    {
+      "id": "cat-runtime",
+      "name": "Application Runtime & Frameworks",
+      "description": "Languages and frameworks for building services and clients.",
+      "components": [
+        {
+          "id": "tech-kotlin",
+          "name": "Kotlin & Spring Boot (JVM 21)",
+          "description": "Standard backend stack for BUX services.",
+          "vendor": "JetBrains / VMware Tanzu",
+          "kind": "framework",
+          "standardStatus": "standard",
+          "version": "21 LTS"
+        },
+        {
+          "id": "tech-java8",
+          "name": "Java 8 services",
+          "description": "Older backend services, the FIX engine and batch jobs still on Java 8.",
+          "vendor": "Oracle / OpenJDK",
+          "kind": "framework",
+          "standardStatus": "containment",
+          "version": "8",
+          "endOfSupport": "2026-12"
+        },
+        {
+          "id": "tech-nodejs",
+          "name": "Node.js & TypeScript",
+          "description": "BFF layer and tooling.",
+          "vendor": "OpenJS Foundation",
+          "kind": "framework",
+          "standardStatus": "standard",
+          "version": "22 LTS"
+        },
+        {
+          "id": "tech-python",
+          "name": "Python",
+          "description": "Data engineering, operations scripts and reporting jobs.",
+          "vendor": "Python Software Foundation",
+          "kind": "framework",
+          "standardStatus": "standard",
+          "version": "3.12"
+        },
+        {
+          "id": "tech-mobile-native",
+          "name": "Native iOS & Android",
+          "description": "Swift and Kotlin apps for the BUX app.",
+          "vendor": "Apple / Google",
+          "kind": "framework",
+          "standardStatus": "standard"
+        },
+        {
+          "id": "tech-react",
+          "name": "React & Next.js",
+          "description": "Web front ends and internal tools.",
+          "vendor": "Meta / Vercel",
+          "kind": "framework",
+          "standardStatus": "standard"
+        },
+        {
+          "id": "tech-wordpress",
+          "name": "WordPress",
+          "description": "Marketing website stack (modelled).",
+          "vendor": "Automattic / open source",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-retool",
+          "name": "Retool (modelled)",
+          "description": "Low-code internal tools for operations desks.",
+          "vendor": "Retool",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "saas"
+        }
+      ]
+    },
+    {
+      "id": "cat-integration",
+      "name": "Integration",
+      "description": "APIs, events, files and financial messaging.",
+      "components": [
+        {
+          "id": "tech-api-gateway",
+          "name": "API Gateway (Kong, modelled)",
+          "description": "Edge and internal API management.",
+          "vendor": "Kong (modelled)",
+          "kind": "middleware",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-eks"
+          ]
+        },
+        {
+          "id": "tech-kafka",
+          "name": "Event Backbone (Amazon MSK)",
+          "description": "Kafka-based business events between services.",
+          "vendor": "Amazon Web Services",
+          "kind": "middleware",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-sqs",
+          "name": "Amazon SQS/SNS",
+          "description": "Queues used by older services.",
+          "vendor": "Amazon Web Services",
+          "kind": "middleware",
+          "standardStatus": "containment",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-rabbitmq",
+          "name": "RabbitMQ (self-hosted)",
+          "description": "Legacy message broker from the BUX Zero era.",
+          "vendor": "Broadcom / open source",
+          "kind": "middleware",
+          "standardStatus": "retired",
+          "hosting": "public-cloud",
+          "version": "3.8",
+          "endOfSupport": "2025-12",
+          "dependsOnIds": [
+            "tech-ec2-legacy"
+          ]
+        },
+        {
+          "id": "tech-fix",
+          "name": "FIX protocol",
+          "description": "FIX 4.4 order and execution messaging with clearing and venues.",
+          "vendor": "FIX Trading Community",
+          "kind": "standard",
+          "standardStatus": "standard"
+        },
+        {
+          "id": "tech-quickfixj",
+          "name": "QuickFIX/J engine",
+          "description": "Open-source FIX engine embedded in the execution gateway.",
+          "vendor": "Open source",
+          "kind": "middleware",
+          "standardStatus": "containment",
+          "version": "2.1",
+          "dependsOnIds": [
+            "tech-java8"
+          ]
+        },
+        {
+          "id": "tech-sftp",
+          "name": "Managed SFTP (AWS Transfer Family)",
+          "description": "File exchange with clearing, banks and reporting providers.",
+          "vendor": "Amazon Web Services",
+          "kind": "middleware",
+          "standardStatus": "containment",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-iso20022",
+          "name": "SEPA & ISO 20022",
+          "description": "Payment and bank-statement message standards (pain, camt).",
+          "vendor": "ISO / EPC",
+          "kind": "standard",
+          "standardStatus": "standard"
+        }
+      ]
+    },
+    {
+      "id": "cat-data",
+      "name": "Data Platforms",
+      "description": "Databases, storage and analytics.",
+      "components": [
+        {
+          "id": "tech-postgres",
+          "name": "Amazon Aurora PostgreSQL",
+          "description": "Standard operational database.",
+          "vendor": "Amazon Web Services",
+          "kind": "database",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "version": "16",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-mysql57",
+          "name": "MySQL 5.7 (RDS extended support)",
+          "description": "Database under older services; past community end of life.",
+          "vendor": "Oracle / AWS",
+          "kind": "database",
+          "standardStatus": "retired",
+          "hosting": "public-cloud",
+          "version": "5.7",
+          "endOfSupport": "2027-02",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-redis",
+          "name": "Amazon ElastiCache (Redis)",
+          "description": "Caching for quotes and sessions.",
+          "vendor": "Amazon Web Services",
+          "kind": "database",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-opensearch",
+          "name": "Amazon OpenSearch",
+          "description": "Instrument search and log analytics.",
+          "vendor": "Amazon Web Services",
+          "kind": "database",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-s3-worm",
+          "name": "Amazon S3 with Object Lock",
+          "description": "Immutable storage for regulatory records.",
+          "vendor": "Amazon Web Services",
+          "kind": "database",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-snowflake",
+          "name": "Snowflake (modelled)",
+          "description": "Strategic analytics platform.",
+          "vendor": "Snowflake (modelled)",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-redshift",
+          "name": "Amazon Redshift (legacy cluster)",
+          "description": "First-generation warehouse used for reporting extracts.",
+          "vendor": "Amazon Web Services",
+          "kind": "database",
+          "standardStatus": "containment",
+          "hosting": "public-cloud",
+          "endOfSupport": "2027-12",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-dbt",
+          "name": "dbt",
+          "description": "Transformation framework for analytics models.",
+          "vendor": "dbt Labs",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "hosting": "saas",
+          "dependsOnIds": [
+            "tech-snowflake"
+          ]
+        },
+        {
+          "id": "tech-excel-euc",
+          "name": "Spreadsheets & macros (EUC)",
+          "description": "End-user computing used for reconciliation and treasury.",
+          "vendor": "Microsoft",
+          "kind": "tool",
+          "standardStatus": "retired"
+        }
+      ]
+    },
+    {
+      "id": "cat-saas",
+      "name": "Business SaaS Platforms",
+      "description": "Vendor platforms used as configurable products.",
+      "components": [
+        {
+          "id": "tech-freshdesk",
+          "name": "Freshdesk (modelled)",
+          "description": "Help centre and ticketing.",
+          "vendor": "Freshworks (modelled)",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-salesforce",
+          "name": "Salesforce Service Cloud (modelled)",
+          "description": "Target case and service platform aligned with the group.",
+          "vendor": "Salesforce (modelled)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-braze",
+          "name": "Braze (modelled)",
+          "description": "Customer engagement and messaging.",
+          "vendor": "Braze (modelled)",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-contentful",
+          "name": "Contentful (modelled)",
+          "description": "Headless content for app and web.",
+          "vendor": "Contentful (modelled)",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-google-workspace",
+          "name": "Google Workspace & Slack (modelled)",
+          "description": "Collaboration suite.",
+          "vendor": "Google / Salesforce (modelled)",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-m365",
+          "name": "Microsoft 365 (group tenant, modelled)",
+          "description": "Group collaboration suite that BUX will join.",
+          "vendor": "Microsoft (via ABN AMRO)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-exact",
+          "name": "Exact Online (modelled)",
+          "description": "Stand-alone SME accounting package.",
+          "vendor": "Exact (modelled)",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-sap-group",
+          "name": "SAP S/4HANA (group finance, modelled)",
+          "description": "Group finance platform.",
+          "vendor": "SAP (via ABN AMRO)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "hybrid",
+          "dependsOnIds": [
+            "tech-abn-landing-zone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat-security",
+      "name": "Security & Identity",
+      "description": "Identity, secrets and detection.",
+      "components": [
+        {
+          "id": "tech-keycloak",
+          "name": "Keycloak (self-hosted)",
+          "description": "Client identity provider behind BUX login.",
+          "vendor": "Red Hat / open source",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "public-cloud",
+          "version": "21",
+          "endOfSupport": "2027-12",
+          "dependsOnIds": [
+            "tech-eks"
+          ]
+        },
+        {
+          "id": "tech-group-ciam",
+          "name": "ABN AMRO Group CIAM (modelled)",
+          "description": "Group customer identity and strong authentication platform.",
+          "vendor": "ABN AMRO (modelled)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-abn-landing-zone"
+          ],
+          "replacesIds": [
+            "tech-keycloak"
+          ]
+        },
+        {
+          "id": "tech-okta",
+          "name": "Okta (modelled)",
+          "description": "Workforce identity used since BUX's start-up phase.",
+          "vendor": "Okta (modelled)",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-entra",
+          "name": "Microsoft Entra ID (group, modelled)",
+          "description": "Group workforce identity.",
+          "vendor": "Microsoft (via ABN AMRO)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "saas",
+          "replacesIds": [
+            "tech-okta"
+          ]
+        },
+        {
+          "id": "tech-kms",
+          "name": "AWS KMS & Secrets Manager",
+          "description": "Keys and secrets for services.",
+          "vendor": "Amazon Web Services",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-group-soc",
+          "name": "ABN AMRO Group SOC tooling (modelled)",
+          "description": "Group SIEM and SOAR that will monitor BUX.",
+          "vendor": "ABN AMRO (modelled)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "hybrid"
+        }
+      ]
+    },
+    {
+      "id": "cat-observability",
+      "name": "Observability",
+      "description": "Monitoring, logging and error tracking.",
+      "components": [
+        {
+          "id": "tech-datadog",
+          "name": "Datadog (modelled)",
+          "description": "Metrics, traces, logs and security signals.",
+          "vendor": "Datadog (modelled)",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-sentry",
+          "name": "Sentry (modelled)",
+          "description": "Crash and error reporting for apps and services.",
+          "vendor": "Sentry (modelled)",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-elk",
+          "name": "Self-hosted ELK stack",
+          "description": "Older log cluster kept for a few legacy services.",
+          "vendor": "Elastic / open source",
+          "kind": "platform",
+          "standardStatus": "retired",
+          "hosting": "public-cloud",
+          "version": "6.8",
+          "endOfSupport": "2022-02",
+          "dependsOnIds": [
+            "tech-ec2-legacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat-devops",
+      "name": "Engineering Platform",
+      "description": "Build, deploy and infrastructure as code.",
+      "components": [
+        {
+          "id": "tech-github",
+          "name": "GitHub & GitHub Actions",
+          "description": "Source control and CI.",
+          "vendor": "GitHub",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-terraform",
+          "name": "Terraform",
+          "description": "Infrastructure as code.",
+          "vendor": "HashiCorp",
+          "kind": "tool",
+          "standardStatus": "standard"
+        },
+        {
+          "id": "tech-argocd",
+          "name": "Argo CD",
+          "description": "GitOps deployment to EKS.",
+          "vendor": "CNCF",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "dependsOnIds": [
+            "tech-eks"
+          ]
+        },
+        {
+          "id": "tech-jenkins",
+          "name": "Jenkins (legacy)",
+          "description": "CI for a few older services.",
+          "vendor": "CloudBees / open source",
+          "kind": "tool",
+          "standardStatus": "retired",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-ec2-legacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat-ai",
+      "name": "AI & Machine Learning",
+      "description": "Governed use of models.",
+      "components": [
+        {
+          "id": "tech-llm-gateway",
+          "name": "LLM Gateway (Amazon Bedrock, modelled)",
+          "description": "Governed access to language models for support and operations.",
+          "vendor": "Amazon Web Services (modelled)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        }
+      ]
+    }
+  ]
+}

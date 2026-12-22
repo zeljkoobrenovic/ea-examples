@@ -1,0 +1,373 @@
+{
+  "requirements": [
+    {
+      "id": "req-001",
+      "name": "Daily reconciliation of positions",
+      "statement": "Every client position is reconciled daily against ABN AMRO Clearing records.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-regulators",
+        "pr-client-assets-safe"
+      ],
+      "realizedByIds": [
+        "app-recon-platform",
+        "wp-recon-platform"
+      ],
+      "acceptance": "98% auto-matched; breaks owned within one business day."
+    },
+    {
+      "id": "req-002",
+      "name": "Daily reconciliation of client money",
+      "statement": "Client cash balances are reconciled daily with client-money bank accounts.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-regulators",
+        "pr-client-assets-safe"
+      ],
+      "realizedByIds": [
+        "app-recon-platform",
+        "app-client-money-ledger",
+        "wp-ledger-modernize"
+      ]
+    },
+    {
+      "id": "req-003",
+      "name": "Itemized costs before every order",
+      "statement": "Clients see commission, FX markup and transaction taxes before confirming an order or plan.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "realized",
+      "sourceIds": [
+        "sh-investors",
+        "drv-regulation"
+      ],
+      "realizedByIds": [
+        "app-cost-engine",
+        "app-oms"
+      ]
+    },
+    {
+      "id": "req-004",
+      "name": "Reproducible client decisions",
+      "statement": "The firm can reproduce what a client was shown and which rule version applied for five years.",
+      "kind": "quality",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-cro",
+        "pr-evidence-by-design"
+      ],
+      "realizedByIds": [
+        "app-records-archive",
+        "wp-evidence-archive"
+      ]
+    },
+    {
+      "id": "req-005",
+      "name": "Versioned appropriateness tests",
+      "statement": "Appropriateness tests are dated and versioned, and outcomes reference the version.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-cro"
+      ],
+      "realizedByIds": [
+        "app-appropriateness",
+        "wp-evidence-archive"
+      ]
+    },
+    {
+      "id": "req-006",
+      "name": "Order availability at market open",
+      "statement": "Order entry and routing handle the market-open peak without degradation.",
+      "kind": "quality",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-investors",
+        "pr-operational-resilience"
+      ],
+      "realizedByIds": [
+        "app-execution-gateway",
+        "app-oms",
+        "wp-execution-replatform"
+      ],
+      "acceptance": "Load test at three times the busiest 2026 market open."
+    },
+    {
+      "id": "req-007",
+      "name": "Strong client authentication",
+      "statement": "Sensitive actions (withdrawal, linked-account change, new device) need strong authentication on a trusted device.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "realized",
+      "sourceIds": [
+        "sh-ciso",
+        "pr-zero-trust"
+      ],
+      "realizedByIds": [
+        "app-client-identity",
+        "app-group-ciam",
+        "wp-group-ciam"
+      ]
+    },
+    {
+      "id": "req-008",
+      "name": "Own-name linked account",
+      "statement": "Deposits and withdrawals only to a verified bank account in the client's own name.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "realized",
+      "sourceIds": [
+        "sh-regulators",
+        "sh-cro"
+      ],
+      "realizedByIds": [
+        "app-payments-hub"
+      ]
+    },
+    {
+      "id": "req-009",
+      "name": "Next-day withdrawals",
+      "statement": "Withdrawals requested before cut-off are paid out the next business day.",
+      "kind": "quality",
+      "priority": "should",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-savers"
+      ],
+      "realizedByIds": [
+        "app-payments-hub",
+        "app-client-money-ledger",
+        "wp-ledger-modernize"
+      ]
+    },
+    {
+      "id": "req-010",
+      "name": "Savings held with the group",
+      "statement": "Savings and term-deposit balances are held on the ABN AMRO savings ledger with deposit protection information shown in the app.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-abn-group",
+        "sh-savers"
+      ],
+      "realizedByIds": [
+        "app-abn-savings-ledger",
+        "app-savings-gateway",
+        "wp-savings-launch"
+      ]
+    },
+    {
+      "id": "req-011",
+      "name": "One price source",
+      "statement": "Every published price, fee and rate comes from the dated tariff master.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-cpo",
+        "pr-single-source"
+      ],
+      "realizedByIds": [
+        "app-billing",
+        "wp-tariff-master"
+      ]
+    },
+    {
+      "id": "req-012",
+      "name": "Country tax statements",
+      "statement": "Annual statements per country distinguish taxes withheld by BUX from taxes the client declares.",
+      "kind": "functional",
+      "priority": "should",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-investors",
+        "drv-cross-border"
+      ],
+      "realizedByIds": [
+        "app-tax-engine",
+        "wp-tax-countries"
+      ]
+    },
+    {
+      "id": "req-013",
+      "name": "Evidence for support agents",
+      "statement": "Agents see order, money and position evidence inside the case without database access.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-client-ops",
+        "pr-evidence-by-design"
+      ],
+      "realizedByIds": [
+        "app-service-cloud",
+        "wp-service-cloud"
+      ]
+    },
+    {
+      "id": "req-014",
+      "name": "DORA register of information",
+      "statement": "All ICT third parties are registered with criticality, data locations and exit plans.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-regulators",
+        "pr-operational-resilience"
+      ],
+      "realizedByIds": [
+        "app-grc",
+        "wp-dora"
+      ]
+    },
+    {
+      "id": "req-015",
+      "name": "Group SOC coverage",
+      "statement": "All BUX production and workforce logs are monitored by the group SOC 24x7.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-abn-group",
+        "sh-ciso"
+      ],
+      "realizedByIds": [
+        "app-group-soc",
+        "wp-group-security"
+      ]
+    },
+    {
+      "id": "req-016",
+      "name": "EU data residency",
+      "statement": "Client data is stored and processed in EU regions only.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "realized",
+      "sourceIds": [
+        "pr-privacy-by-design",
+        "sh-data-lead"
+      ],
+      "realizedByIds": [
+        "tech-aws",
+        "app-data-platform"
+      ]
+    },
+    {
+      "id": "req-017",
+      "name": "Lawful data sharing with the group",
+      "statement": "Client data shared with ABN AMRO has a documented purpose, lawful basis and DPIA.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-data-lead",
+        "pr-privacy-by-design"
+      ],
+      "realizedByIds": [
+        "app-data-platform",
+        "wp-group-ciam"
+      ]
+    },
+    {
+      "id": "req-018",
+      "name": "Model change control",
+      "statement": "Partner model portfolio changes are reviewed and versioned before they affect client plans.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "realized",
+      "sourceIds": [
+        "sh-asset-manager",
+        "sh-cro"
+      ],
+      "realizedByIds": [
+        "app-model-portfolio"
+      ]
+    },
+    {
+      "id": "req-019",
+      "name": "Transfer status for clients",
+      "statement": "Clients can see the status of a portfolio transfer and which holdings cannot move.",
+      "kind": "functional",
+      "priority": "should",
+      "status": "proposed",
+      "sourceIds": [
+        "sh-investors"
+      ],
+      "realizedByIds": [
+        "app-transfer-desk",
+        "wp-transfer-automation"
+      ]
+    },
+    {
+      "id": "req-020",
+      "name": "Group close deadline",
+      "statement": "BUX delivers month-end figures to group consolidation by working day 3.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-cfo",
+        "sh-abn-group"
+      ],
+      "realizedByIds": [
+        "app-group-finance",
+        "wp-group-finance"
+      ]
+    },
+    {
+      "id": "req-021",
+      "name": "Stable partner interfaces",
+      "statement": "Interfaces with clearing and market partners are versioned with six months' notice of change.",
+      "kind": "quality",
+      "priority": "should",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-clearing",
+        "sh-vendors"
+      ],
+      "realizedByIds": [
+        "app-execution-gateway",
+        "app-market-data"
+      ]
+    },
+    {
+      "id": "req-022",
+      "name": "Consultation on shared services",
+      "statement": "Changes that move work to group shared services are submitted to the works council before decision.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-works-council"
+      ],
+      "realizedByIds": [
+        "wp-group-finance",
+        "wp-group-security"
+      ]
+    },
+    {
+      "id": "req-023",
+      "name": "Client data retention enforced",
+      "statement": "Retention periods per data entity are enforced by automated deletion or archiving.",
+      "kind": "quality",
+      "priority": "should",
+      "status": "proposed",
+      "sourceIds": [
+        "sh-data-lead",
+        "pr-data-classified"
+      ],
+      "realizedByIds": [
+        "app-records-archive",
+        "app-data-platform"
+      ]
+    }
+  ]
+}
