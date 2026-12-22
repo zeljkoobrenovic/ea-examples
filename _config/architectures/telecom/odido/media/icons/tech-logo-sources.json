@@ -1,0 +1,217 @@
+{
+  "tech-aws": {
+    "url": "https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/amazonwebservices/amazonwebservices-plain.svg",
+    "license": "MIT (Devicon)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-eks": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/kubernetes.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-openshift": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/redhatopenshift.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-private-cloud": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/vmware.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-solaris": {
+    "url": "https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/oracle/oracle-original.svg",
+    "license": "MIT (Devicon)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-java": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/springboot.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-java8": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/openjdk.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-weblogic": {
+    "url": "https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/oracle/oracle-original.svg",
+    "license": "MIT (Devicon)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-nodejs": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/nodedotjs.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-dotnet": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/dotnet.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-react": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/react.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-mobile-native": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/swift.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-apigee": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/googlecloud.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-kafka": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/apachekafka.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-camunda": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/camunda.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-tmf-apis": {
+    "url": "https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/openapi/openapi-plain.svg",
+    "license": "MIT (Devicon)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-oracle-db": {
+    "url": "https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/oracle/oracle-original.svg",
+    "license": "MIT (Devicon)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-postgres": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/postgresql.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-redis": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/redis.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-snowflake": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/snowflake.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-teradata": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/teradata.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-databricks": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/databricks.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-hadoop": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/cloudera.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-ericsson-charging": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/ericsson.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-5g-core": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/ericsson.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-nso": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/cisco.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-salesforce": {
+    "url": "https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/salesforce/salesforce-plain.svg",
+    "license": "MIT (Devicon)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-sap-ecc": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/sap.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-sap-s4": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/sap.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-contentful": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/contentful.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-sitecore": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/sitecore.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-sagemaker": {
+    "url": "https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/amazonwebservices/amazonwebservices-plain.svg",
+    "license": "MIT (Devicon)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-entra": {
+    "url": "https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/azure/azure-plain.svg",
+    "license": "MIT (Devicon)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-sentinel": {
+    "url": "https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/azure/azure-plain.svg",
+    "license": "MIT (Devicon)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-dynatrace": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/dynatrace.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-splunk": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/splunk.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-grafana": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/grafana.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-otel": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/opentelemetry.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-gitlab": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/gitlab.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-jenkins": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/jenkins.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-terraform": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/terraform.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-argocd": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/argo.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  },
+  "tech-backstage": {
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/backstage.svg",
+    "license": "CC0-1.0 (Simple Icons)",
+    "note": "Brand marks remain trademarks of their owners."
+  }
+}

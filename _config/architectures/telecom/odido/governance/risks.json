@@ -1,0 +1,279 @@
+{
+  "risks": [
+    {
+      "id": "risk-migration-billing",
+      "name": "Billing errors during migration",
+      "description": "Migrated customers receive wrong first invoices, driving contacts and churn.",
+      "category": "Delivery",
+      "likelihood": 4,
+      "impact": 5,
+      "status": "mitigating",
+      "ownerId": "sh-cfo",
+      "elementIds": [
+        "app-dbss",
+        "app-billing",
+        "app-tmo-bss"
+      ],
+      "mitigation": "Parallel bill runs per wave, revenue assurance reconciliation, wave rollback criteria.",
+      "mitigatedByIds": [
+        "wp-tmo-migration",
+        "wp-billing-convergence"
+      ]
+    },
+    {
+      "id": "risk-key-vendor",
+      "name": "Dependency on the strategic BSS vendor",
+      "description": "Delivery capacity or commercial leverage of a single vendor constrains the roadmap.",
+      "category": "Supplier",
+      "likelihood": 3,
+      "impact": 4,
+      "status": "open",
+      "ownerId": "sh-cdio",
+      "elementIds": [
+        "app-dbss",
+        "tech-netcracker"
+      ],
+      "mitigation": "TM Forum APIs, joint capacity planning, in-house platform skills.",
+      "mitigatedByIds": [
+        "wp-bss-foundation"
+      ]
+    },
+    {
+      "id": "risk-cyber-breach",
+      "name": "Customer data breach",
+      "description": "Compromise of customer data through credential theft or a third party.",
+      "category": "Security",
+      "likelihood": 3,
+      "impact": 5,
+      "status": "mitigating",
+      "ownerId": "sh-ciso",
+      "elementIds": [
+        "app-ciam",
+        "app-dbss",
+        "app-servicenow-csm"
+      ],
+      "mitigation": "Zero trust, PAM, third-party access controls, detection and response.",
+      "mitigatedByIds": [
+        "wp-nis2",
+        "wp-ciam"
+      ]
+    },
+    {
+      "id": "risk-tele2-eos",
+      "name": "Tele2 stack failure before switch-off",
+      "description": "End-of-support hardware fails before migration completes.",
+      "category": "Technology",
+      "likelihood": 2,
+      "impact": 4,
+      "status": "mitigating",
+      "ownerId": "org-it",
+      "elementIds": [
+        "app-tele2-bss",
+        "tech-solaris"
+      ],
+      "mitigation": "Extended support, spare parts, accelerated waves.",
+      "mitigatedByIds": [
+        "wp-tele2-migration"
+      ]
+    },
+    {
+      "id": "risk-partner-apis",
+      "name": "Wholesale partners not ready",
+      "description": "Fibre partners deliver ordering APIs late or inconsistently.",
+      "category": "Partner",
+      "likelihood": 3,
+      "impact": 3,
+      "status": "open",
+      "ownerId": "org-wholesale",
+      "elementIds": [
+        "app-wholesale-gateway"
+      ],
+      "mitigation": "Adapters per partner, manual fallback, joint roadmap.",
+      "mitigatedByIds": [
+        "wp-wholesale-automation"
+      ]
+    },
+    {
+      "id": "risk-capacity",
+      "name": "Delivery capacity overload",
+      "description": "Parallel migrations compete for the same experts.",
+      "category": "Delivery",
+      "likelihood": 4,
+      "impact": 4,
+      "status": "open",
+      "ownerId": "sh-cdio",
+      "elementIds": [
+        "wp-tmo-migration",
+        "wp-fixed-migration",
+        "wp-erp"
+      ],
+      "mitigation": "Portfolio sequencing and capacity board.",
+      "mitigatedByIds": [
+        "wp-bss-foundation"
+      ]
+    },
+    {
+      "id": "risk-ai-misuse",
+      "name": "Harmful or wrong AI answers",
+      "description": "The virtual agent gives wrong contractual or privacy-sensitive answers.",
+      "category": "Compliance",
+      "likelihood": 3,
+      "impact": 3,
+      "status": "open",
+      "ownerId": "sh-data-officer",
+      "elementIds": [
+        "app-virtual-agent",
+        "tech-llm-gateway"
+      ],
+      "mitigation": "Grounding, evaluation harness, human handover, gateway policies.",
+      "mitigatedByIds": [
+        "wp-virtual-agent"
+      ]
+    },
+    {
+      "id": "risk-dc-power",
+      "name": "Data-centre resilience",
+      "description": "Remaining owned data centres lack investment while they shrink.",
+      "category": "Technology",
+      "likelihood": 2,
+      "impact": 5,
+      "status": "accepted",
+      "ownerId": "sh-ctio",
+      "elementIds": [
+        "tech-dc-onprem",
+        "app-ocs"
+      ],
+      "mitigation": "Geo-redundancy for vital workloads; risk accepted for non-critical systems.",
+      "mitigatedByIds": [
+        "wp-dc-exit"
+      ]
+    },
+    {
+      "id": "risk-cost-overrun",
+      "name": "Transformation cost overrun",
+      "description": "Migration and decommissioning cost more than planned.",
+      "category": "Financial",
+      "likelihood": 3,
+      "impact": 4,
+      "status": "open",
+      "ownerId": "sh-cfo",
+      "elementIds": [
+        "wp-tmo-migration",
+        "wp-erp"
+      ],
+      "mitigation": "Stage gates, benefit tracking, decommissioning credits.",
+      "mitigatedByIds": [
+        "wp-dc-exit"
+      ]
+    },
+    {
+      "id": "risk-data-quality",
+      "name": "Poor legacy data quality",
+      "description": "Duplicate and inconsistent customer records slow migration.",
+      "category": "Data",
+      "likelihood": 4,
+      "impact": 3,
+      "status": "mitigating",
+      "ownerId": "sh-data-officer",
+      "elementIds": [
+        "de-customer",
+        "app-mdm"
+      ],
+      "mitigation": "MDM matching, cleansing before each wave.",
+      "mitigatedByIds": [
+        "wp-bss-foundation",
+        "wp-data-platform"
+      ]
+    },
+    {
+      "id": "risk-cloud-concentration",
+      "name": "Cloud concentration",
+      "description": "A regional cloud outage affects many digital services.",
+      "category": "Technology",
+      "likelihood": 2,
+      "impact": 4,
+      "status": "open",
+      "ownerId": "sh-cdio",
+      "elementIds": [
+        "tech-aws",
+        "app-odido-web",
+        "app-dbss"
+      ],
+      "mitigation": "Multi-AZ design, exit plans, critical paths tested.",
+      "mitigatedByIds": [
+        "wp-cloud-landing"
+      ]
+    },
+    {
+      "id": "risk-regulatory-change",
+      "name": "Regulatory change during the programme",
+      "description": "New telecom or AI regulation changes requirements mid-flight.",
+      "category": "Compliance",
+      "likelihood": 3,
+      "impact": 2,
+      "status": "open",
+      "ownerId": "sh-legal",
+      "elementIds": [
+        "app-grc"
+      ],
+      "mitigation": "Regulatory horizon scanning, change requests.",
+      "mitigatedByIds": [
+        "wp-nis2"
+      ]
+    },
+    {
+      "id": "risk-esb-flows",
+      "name": "Unknown ESB dependencies",
+      "description": "Undocumented TIBCO and webMethods flows break when retired.",
+      "category": "Technology",
+      "likelihood": 3,
+      "impact": 3,
+      "status": "mitigating",
+      "ownerId": "org-it",
+      "elementIds": [
+        "tech-tibco",
+        "tech-webmethods"
+      ],
+      "mitigation": "Traffic-based discovery and interface catalogue.",
+      "mitigatedByIds": [
+        "wp-integration"
+      ]
+    },
+    {
+      "id": "risk-key-people",
+      "name": "Loss of legacy knowledge",
+      "description": "Experts on legacy stacks leave before migration ends.",
+      "category": "People",
+      "likelihood": 3,
+      "impact": 3,
+      "status": "open",
+      "ownerId": "org-people",
+      "elementIds": [
+        "app-tmo-bss",
+        "app-fixed-bss"
+      ],
+      "mitigation": "Retention arrangements and knowledge capture.",
+      "mitigatedByIds": [
+        "wp-tmo-migration"
+      ]
+    },
+    {
+      "id": "risk-2g-sunset",
+      "name": "2G sunset impacts IoT devices",
+      "description": "Older IoT devices lose connectivity when 2G is switched off.",
+      "category": "Customer",
+      "likelihood": 2,
+      "impact": 3,
+      "status": "open",
+      "ownerId": "org-iot",
+      "elementIds": [
+        "tech-2g",
+        "app-iot-platform"
+      ],
+      "mitigation": "Device census, customer migration offers.",
+      "mitigatedByIds": [
+        "wp-iot-scale"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "requirements": [
+    {
+      "id": "req-001",
+      "name": "Single customer view",
+      "statement": "Agents and digital channels see all products, cases and invoices of a customer in one view.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-frontline",
+        "pr-single-source"
+      ],
+      "realizedByIds": [
+        "app-servicenow-csm",
+        "app-dbss",
+        "wp-unified-case"
+      ],
+      "acceptance": "No agent switches between systems for the top 20 contact reasons."
+    },
+    {
+      "id": "req-002",
+      "name": "Convergent invoice",
+      "statement": "A household receives one invoice for mobile, home internet and TV.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-consumer-director"
+      ],
+      "realizedByIds": [
+        "app-billing",
+        "wp-billing-convergence"
+      ]
+    },
+    {
+      "id": "req-003",
+      "name": "Number porting within regulatory timelines",
+      "statement": "Port-ins complete on the wish date for at least 99.5% of requests.",
+      "kind": "quality",
+      "priority": "must",
+      "status": "realized",
+      "sourceIds": [
+        "sh-regulators"
+      ],
+      "realizedByIds": [
+        "app-porting"
+      ]
+    },
+    {
+      "id": "req-004",
+      "name": "Address answer in under 2 seconds",
+      "statement": "The serviceability API answers within 2 s for 95% of calls.",
+      "kind": "quality",
+      "priority": "should",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-consumers"
+      ],
+      "realizedByIds": [
+        "app-serviceability",
+        "wp-serviceability-hub"
+      ]
+    },
+    {
+      "id": "req-005",
+      "name": "Zero-touch FWA activation",
+      "statement": "A self-installed FWA router activates without agent involvement.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-consumer-director"
+      ],
+      "realizedByIds": [
+        "app-acs",
+        "app-orchestrator",
+        "wp-fwa-zero-touch"
+      ]
+    },
+    {
+      "id": "req-006",
+      "name": "Brand separation on shared platforms",
+      "statement": "Brand-specific offers, prices and journeys are configurable without code forks.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "pr-composable"
+      ],
+      "realizedByIds": [
+        "app-dbss",
+        "app-storefront"
+      ]
+    },
+    {
+      "id": "req-007",
+      "name": "No migration during retail peak",
+      "statement": "No customer migration waves between 1 November and 6 January.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-consumer-director"
+      ],
+      "realizedByIds": [
+        "wp-tmo-migration",
+        "wp-tele2-migration"
+      ]
+    },
+    {
+      "id": "req-008",
+      "name": "Mobile service continuity",
+      "statement": "Mobile voice, data and emergency calling remain available during any IT migration.",
+      "kind": "quality",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-regulators",
+        "pr-resilience"
+      ],
+      "realizedByIds": [
+        "app-ocs",
+        "wp-tmo-migration"
+      ]
+    },
+    {
+      "id": "req-009",
+      "name": "EU data residency",
+      "statement": "Customer and usage data are stored and processed in the EU only.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-legal",
+        "pr-privacy-by-design"
+      ],
+      "realizedByIds": [
+        "tech-aws",
+        "tech-snowflake"
+      ]
+    },
+    {
+      "id": "req-010",
+      "name": "24-hour incident early warning",
+      "statement": "Significant incidents are reported to the CSIRT within 24 hours.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-regulators",
+        "drv-regulation"
+      ],
+      "realizedByIds": [
+        "app-soc",
+        "wp-nis2"
+      ]
+    },
+    {
+      "id": "req-011",
+      "name": "Privileged access brokered and recorded",
+      "statement": "All privileged sessions go through PAM with recording.",
+      "kind": "quality",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-ciso",
+        "pr-zero-trust"
+      ],
+      "realizedByIds": [
+        "app-iga",
+        "wp-nis2"
+      ]
+    },
+    {
+      "id": "req-012",
+      "name": "Consent enforced at send time",
+      "statement": "Every marketing message checks consent at the moment of sending.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "realized",
+      "sourceIds": [
+        "sh-legal"
+      ],
+      "realizedByIds": [
+        "app-consent",
+        "app-notification-hub"
+      ]
+    },
+    {
+      "id": "req-013",
+      "name": "AI answers are grounded and logged",
+      "statement": "Virtual agent answers cite approved knowledge and every prompt and response is logged without PII.",
+      "kind": "quality",
+      "priority": "must",
+      "status": "proposed",
+      "sourceIds": [
+        "sh-data-officer",
+        "sh-works-council",
+        "pr-privacy-by-design"
+      ],
+      "realizedByIds": [
+        "app-virtual-agent",
+        "wp-virtual-agent"
+      ]
+    },
+    {
+      "id": "req-014",
+      "name": "Business fleet APIs",
+      "statement": "Business admins can manage lines and users through documented APIs.",
+      "kind": "functional",
+      "priority": "should",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-business-customers"
+      ],
+      "realizedByIds": [
+        "app-business-portal",
+        "wp-b2b-portal"
+      ]
+    },
+    {
+      "id": "req-015",
+      "name": "Enterprise SLA transparency",
+      "statement": "Enterprise customers see availability and ticket SLAs monthly per site.",
+      "kind": "functional",
+      "priority": "should",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-business-customers"
+      ],
+      "realizedByIds": [
+        "app-sla-reporting",
+        "wp-b2b-delivery"
+      ]
+    },
+    {
+      "id": "req-016",
+      "name": "Bulk IoT provisioning",
+      "statement": "Provision 100,000 IoT eSIM profiles in one batch within 4 hours.",
+      "kind": "quality",
+      "priority": "should",
+      "status": "proposed",
+      "sourceIds": [
+        "sh-business-customers"
+      ],
+      "realizedByIds": [
+        "app-iot-platform",
+        "wp-iot-scale"
+      ]
+    },
+    {
+      "id": "req-017",
+      "name": "Proactive outage message within 15 minutes",
+      "statement": "Impacted customers are notified within 15 minutes of a confirmed major incident.",
+      "kind": "quality",
+      "priority": "should",
+      "status": "proposed",
+      "sourceIds": [
+        "sh-consumers"
+      ],
+      "realizedByIds": [
+        "app-assurance",
+        "app-notification-hub",
+        "wp-proactive-care"
+      ]
+    },
+    {
+      "id": "req-018",
+      "name": "One login per person",
+      "statement": "A person uses one login across brands and roles.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-consumers",
+        "pr-single-source"
+      ],
+      "realizedByIds": [
+        "app-ciam",
+        "wp-ciam"
+      ]
+    },
+    {
+      "id": "req-019",
+      "name": "Legacy data archive",
+      "statement": "Retired BSS data needed for legal retention is archived and searchable.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-legal"
+      ],
+      "realizedByIds": [
+        "app-data-platform",
+        "wp-tmo-migration"
+      ]
+    },
+    {
+      "id": "req-020",
+      "name": "Recovery objectives for mission-critical apps",
+      "statement": "Mission-critical applications have RTO <= 4 h and RPO <= 15 min, tested yearly.",
+      "kind": "quality",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "pr-resilience"
+      ],
+      "realizedByIds": [
+        "app-dbss",
+        "app-ocs",
+        "app-billing"
+      ]
+    },
+    {
+      "id": "req-021",
+      "name": "Partner API contracts",
+      "statement": "Wholesale partner integrations use versioned APIs with contract tests.",
+      "kind": "constraint",
+      "priority": "should",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-partners",
+        "sh-vendors",
+        "pr-api-first"
+      ],
+      "realizedByIds": [
+        "app-wholesale-gateway",
+        "wp-wholesale-automation"
+      ]
+    },
+    {
+      "id": "req-022",
+      "name": "Synthetic test data",
+      "statement": "Non-production environments use synthetic or masked data.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "pr-privacy-by-design"
+      ],
+      "realizedByIds": [
+        "app-data-platform"
+      ]
+    },
+    {
+      "id": "req-023",
+      "name": "Cost allocation per brand",
+      "statement": "IT run cost can be allocated per brand and product line.",
+      "kind": "functional",
+      "priority": "could",
+      "status": "proposed",
+      "sourceIds": [
+        "sh-cfo",
+        "sh-shareholder"
+      ],
+      "realizedByIds": [
+        "app-sap-s4",
+        "wp-erp"
+      ]
+    },
+    {
+      "id": "req-024",
+      "name": "Lawful interception continuity",
+      "statement": "Interception obligations are met without interruption during migrations.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-regulators"
+      ],
+      "realizedByIds": [
+        "app-lawful-intercept"
+      ]
+    },
+    {
+      "id": "req-025",
+      "name": "Accessible digital channels",
+      "statement": "Web and app meet WCAG 2.2 AA.",
+      "kind": "quality",
+      "priority": "should",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-consumers"
+      ],
+      "realizedByIds": [
+        "app-odido-web",
+        "app-odido-app",
+        "app-storefront"
+      ]
+    },
+    {
+      "id": "req-026",
+      "name": "Retire before add",
+      "statement": "Each new application names what it retires.",
+      "kind": "constraint",
+      "priority": "should",
+      "status": "agreed",
+      "sourceIds": [
+        "pr-retire-before-add"
+      ],
+      "realizedByIds": [
+        "app-ea-repository"
+      ]
+    }
+  ]
+}

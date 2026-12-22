@@ -1,0 +1,780 @@
+{
+  "categories": [
+    {
+      "id": "cat-hosting",
+      "name": "Cloud & Hosting",
+      "description": "Where workloads run.",
+      "components": [
+        {
+          "id": "tech-aws",
+          "name": "AWS (EU regions)",
+          "description": "Strategic public cloud landing zone.",
+          "vendor": "Amazon Web Services",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-eks",
+          "name": "Amazon EKS",
+          "description": "Managed Kubernetes for cloud-native services.",
+          "vendor": "Amazon Web Services",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws",
+            "tech-terraform"
+          ]
+        },
+        {
+          "id": "tech-openshift",
+          "name": "Red Hat OpenShift",
+          "description": "Kubernetes platform for on-premises and near-network workloads.",
+          "vendor": "Red Hat",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "private-cloud",
+          "version": "4.x",
+          "dependsOnIds": [
+            "tech-private-cloud"
+          ]
+        },
+        {
+          "id": "tech-private-cloud",
+          "name": "VMware Private Cloud",
+          "description": "Virtualized data-centre platform.",
+          "vendor": "Broadcom VMware",
+          "kind": "infrastructure",
+          "standardStatus": "containment",
+          "hosting": "private-cloud",
+          "version": "7/8",
+          "endOfSupport": "2028-12",
+          "dependsOnIds": [
+            "tech-dc-onprem"
+          ]
+        },
+        {
+          "id": "tech-dc-onprem",
+          "name": "Owned Data Centres",
+          "description": "Two owned data centres hosting legacy and network-adjacent systems.",
+          "vendor": "Odido",
+          "kind": "infrastructure",
+          "standardStatus": "containment",
+          "hosting": "on-premises",
+          "endOfSupport": "2029-12"
+        },
+        {
+          "id": "tech-sovereign-cloud",
+          "name": "EU Sovereign Cloud",
+          "description": "Sovereign cloud option for lawful-intercept and sensitive traffic data.",
+          "vendor": "EU provider (to select)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-solaris",
+          "name": "Oracle Solaris on SPARC",
+          "description": "Unix servers under the Tele2 legacy BSS.",
+          "vendor": "Oracle",
+          "kind": "infrastructure",
+          "standardStatus": "retired",
+          "hosting": "on-premises",
+          "version": "11",
+          "endOfSupport": "2026-12"
+        }
+      ]
+    },
+    {
+      "id": "cat-runtime",
+      "name": "Application Runtime & Frameworks",
+      "description": "Languages and frameworks for building applications.",
+      "components": [
+        {
+          "id": "tech-java",
+          "name": "Java 21 & Spring Boot",
+          "description": "Default backend stack.",
+          "vendor": "Open source",
+          "kind": "framework",
+          "standardStatus": "standard",
+          "hosting": "hybrid",
+          "version": "21 LTS"
+        },
+        {
+          "id": "tech-java8",
+          "name": "Java 8 Application Stack",
+          "description": "Legacy Java 8 applications.",
+          "vendor": "Oracle / open source",
+          "kind": "framework",
+          "standardStatus": "containment",
+          "hosting": "hybrid",
+          "version": "8",
+          "endOfSupport": "2027-12"
+        },
+        {
+          "id": "tech-weblogic",
+          "name": "Oracle WebLogic",
+          "description": "Legacy application server.",
+          "vendor": "Oracle",
+          "kind": "middleware",
+          "standardStatus": "containment",
+          "hosting": "on-premises",
+          "version": "12c",
+          "endOfSupport": "2027-12"
+        },
+        {
+          "id": "tech-nodejs",
+          "name": "Node.js & TypeScript",
+          "description": "Backend-for-frontend and digital services.",
+          "vendor": "Open source",
+          "kind": "framework",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "version": "22 LTS"
+        },
+        {
+          "id": "tech-dotnet",
+          "name": ".NET",
+          "description": "Used by a few COTS products.",
+          "vendor": "Microsoft",
+          "kind": "framework",
+          "standardStatus": "containment",
+          "hosting": "hybrid",
+          "version": "6/8"
+        },
+        {
+          "id": "tech-react",
+          "name": "React & Next.js",
+          "description": "Web front-end framework.",
+          "vendor": "Open source",
+          "kind": "framework",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-mobile-native",
+          "name": "Swift & Kotlin",
+          "description": "Native mobile app development.",
+          "vendor": "Apple / Google",
+          "kind": "framework",
+          "standardStatus": "standard",
+          "hosting": "edge"
+        }
+      ]
+    },
+    {
+      "id": "cat-integration",
+      "name": "Integration",
+      "description": "APIs, events, files and workflow.",
+      "components": [
+        {
+          "id": "tech-apigee",
+          "name": "API Gateway",
+          "description": "Managed API gateway for internal, partner and public APIs.",
+          "vendor": "Google Apigee",
+          "kind": "middleware",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-kafka",
+          "name": "Event Streaming (Kafka)",
+          "description": "Enterprise event backbone.",
+          "vendor": "Confluent",
+          "kind": "middleware",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "replacesIds": [
+            "tech-tibco"
+          ]
+        },
+        {
+          "id": "tech-tibco",
+          "name": "TIBCO BusinessWorks ESB",
+          "description": "Legacy T-Mobile enterprise service bus.",
+          "vendor": "TIBCO",
+          "kind": "middleware",
+          "standardStatus": "containment",
+          "hosting": "on-premises",
+          "version": "5/6",
+          "endOfSupport": "2028-12"
+        },
+        {
+          "id": "tech-webmethods",
+          "name": "webMethods Integration Server",
+          "description": "Legacy Tele2 integration layer.",
+          "vendor": "Software AG / IBM",
+          "kind": "middleware",
+          "standardStatus": "retired",
+          "hosting": "on-premises",
+          "version": "9.x",
+          "endOfSupport": "2027-06"
+        },
+        {
+          "id": "tech-sftp",
+          "name": "Managed File Transfer",
+          "description": "Secure file transfer for partners and batch.",
+          "vendor": "MFT vendor",
+          "kind": "middleware",
+          "standardStatus": "standard",
+          "hosting": "private-cloud"
+        },
+        {
+          "id": "tech-camunda",
+          "name": "Workflow Engine",
+          "description": "BPMN workflow for long-running fulfilment processes.",
+          "vendor": "Camunda",
+          "kind": "middleware",
+          "standardStatus": "emerging",
+          "hosting": "public-cloud",
+          "version": "8"
+        },
+        {
+          "id": "tech-tmf-apis",
+          "name": "TM Forum Open APIs",
+          "description": "Canonical API specifications for BSS/OSS integration.",
+          "vendor": "TM Forum",
+          "kind": "standard",
+          "standardStatus": "standard",
+          "hosting": "hybrid"
+        }
+      ]
+    },
+    {
+      "id": "cat-data",
+      "name": "Data Platforms",
+      "description": "Databases, warehouses and data management.",
+      "components": [
+        {
+          "id": "tech-oracle-db",
+          "name": "Oracle Database",
+          "description": "Legacy relational database.",
+          "vendor": "Oracle",
+          "kind": "database",
+          "standardStatus": "containment",
+          "hosting": "on-premises",
+          "version": "19c",
+          "endOfSupport": "2029-06"
+        },
+        {
+          "id": "tech-postgres",
+          "name": "PostgreSQL (Aurora / Crunchy)",
+          "description": "Default relational database.",
+          "vendor": "Open source / AWS",
+          "kind": "database",
+          "standardStatus": "standard",
+          "hosting": "hybrid",
+          "version": "16"
+        },
+        {
+          "id": "tech-redis",
+          "name": "Redis",
+          "description": "Caching and session store.",
+          "vendor": "Redis",
+          "kind": "database",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-snowflake",
+          "name": "Snowflake",
+          "description": "Cloud data platform.",
+          "vendor": "Snowflake",
+          "kind": "database",
+          "standardStatus": "standard",
+          "hosting": "saas",
+          "dependsOnIds": [
+            "tech-aws"
+          ],
+          "replacesIds": [
+            "tech-teradata",
+            "tech-hadoop"
+          ]
+        },
+        {
+          "id": "tech-teradata",
+          "name": "Teradata",
+          "description": "Legacy enterprise data warehouse.",
+          "vendor": "Teradata",
+          "kind": "database",
+          "standardStatus": "retired",
+          "hosting": "on-premises",
+          "version": "16",
+          "endOfSupport": "2027-12"
+        },
+        {
+          "id": "tech-databricks",
+          "name": "Databricks",
+          "description": "Under evaluation for large-scale network analytics.",
+          "vendor": "Databricks",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        },
+        {
+          "id": "tech-informatica",
+          "name": "Informatica IDMC & MDM",
+          "description": "Data integration, quality and MDM.",
+          "vendor": "Informatica",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-hadoop",
+          "name": "Cloudera Hadoop",
+          "description": "Former big-data cluster.",
+          "vendor": "Cloudera",
+          "kind": "platform",
+          "standardStatus": "retired",
+          "hosting": "on-premises",
+          "version": "CDH 6",
+          "endOfSupport": "2026-06"
+        }
+      ]
+    },
+    {
+      "id": "cat-telecom",
+      "name": "Telecom Platforms",
+      "description": "BSS/OSS and network platforms.",
+      "components": [
+        {
+          "id": "tech-netcracker",
+          "name": "Netcracker Digital BSS/OSS Platform",
+          "description": "Strategic BSS and OSS suite.",
+          "vendor": "Netcracker",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka"
+          ]
+        },
+        {
+          "id": "tech-amdocs",
+          "name": "Amdocs Ensemble (modelled)",
+          "description": "Legacy CRM/billing platform under the T-Mobile BSS.",
+          "vendor": "Amdocs",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "on-premises",
+          "endOfSupport": "2029-06"
+        },
+        {
+          "id": "tech-ericsson-charging",
+          "name": "Ericsson Charging",
+          "description": "Online charging system.",
+          "vendor": "Ericsson",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "on-premises"
+        },
+        {
+          "id": "tech-5g-core",
+          "name": "5G Standalone Core",
+          "description": "Cloud-native packet core.",
+          "vendor": "Ericsson (modelled)",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "private-cloud"
+        },
+        {
+          "id": "tech-ran",
+          "name": "Radio Access Network (2G/4G/5G)",
+          "description": "Multi-band RAN incl. 3.5 GHz.",
+          "vendor": "Multi-vendor",
+          "kind": "infrastructure",
+          "standardStatus": "standard",
+          "hosting": "edge"
+        },
+        {
+          "id": "tech-2g",
+          "name": "2G GSM Layer",
+          "description": "Legacy 2G for voice fallback and old IoT devices.",
+          "vendor": "Multi-vendor",
+          "kind": "infrastructure",
+          "standardStatus": "containment",
+          "hosting": "edge",
+          "endOfSupport": "2028-12"
+        },
+        {
+          "id": "tech-sm-dp",
+          "name": "eSIM SM-DP+",
+          "description": "Remote SIM provisioning platform.",
+          "vendor": "Thales (modelled)",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-nso",
+          "name": "Cisco NSO",
+          "description": "Network service orchestration.",
+          "vendor": "Cisco",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "private-cloud"
+        },
+        {
+          "id": "tech-acs",
+          "name": "TR-069 / USP ACS",
+          "description": "CPE auto-configuration server.",
+          "vendor": "Axiros (modelled)",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "private-cloud"
+        },
+        {
+          "id": "tech-fwa-cpe",
+          "name": "5G FWA Router Fleet",
+          "description": "Indoor and outdoor 5G routers for Klik&Klaar.",
+          "vendor": "CPE vendors",
+          "kind": "device",
+          "standardStatus": "standard",
+          "hosting": "edge"
+        },
+        {
+          "id": "tech-open-ran",
+          "name": "Open RAN",
+          "description": "Trial for small-cell densification.",
+          "vendor": "Various",
+          "kind": "infrastructure",
+          "standardStatus": "emerging",
+          "hosting": "edge",
+          "dependsOnIds": [
+            "tech-ran"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat-saas",
+      "name": "Enterprise SaaS Platforms",
+      "description": "Business platforms consumed as a service.",
+      "components": [
+        {
+          "id": "tech-servicenow",
+          "name": "ServiceNow",
+          "description": "Service, field, ITOM and GRC workflows.",
+          "vendor": "ServiceNow",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-salesforce",
+          "name": "Salesforce",
+          "description": "B2B CRM and CPQ.",
+          "vendor": "Salesforce",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-genesys",
+          "name": "Genesys Cloud CX",
+          "description": "Cloud contact centre.",
+          "vendor": "Genesys",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas",
+          "replacesIds": [
+            "tech-avaya"
+          ]
+        },
+        {
+          "id": "tech-avaya",
+          "name": "Avaya Aura",
+          "description": "Legacy on-premises contact centre.",
+          "vendor": "Avaya",
+          "kind": "platform",
+          "standardStatus": "retired",
+          "hosting": "on-premises",
+          "endOfSupport": "2027-06"
+        },
+        {
+          "id": "tech-sap-ecc",
+          "name": "SAP ECC 6",
+          "description": "Legacy ERP.",
+          "vendor": "SAP",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "on-premises",
+          "version": "EhP8",
+          "endOfSupport": "2027-12"
+        },
+        {
+          "id": "tech-sap-s4",
+          "name": "SAP S/4HANA (RISE)",
+          "description": "Target ERP.",
+          "vendor": "SAP",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "private-cloud",
+          "replacesIds": [
+            "tech-sap-ecc"
+          ]
+        },
+        {
+          "id": "tech-m365",
+          "name": "Microsoft 365 & Teams",
+          "description": "Workplace and collaboration.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-contentful",
+          "name": "Contentful",
+          "description": "Headless CMS.",
+          "vendor": "Contentful",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas",
+          "replacesIds": [
+            "tech-sitecore"
+          ]
+        },
+        {
+          "id": "tech-sitecore",
+          "name": "Sitecore",
+          "description": "Legacy web CMS.",
+          "vendor": "Sitecore",
+          "kind": "platform",
+          "standardStatus": "retired",
+          "hosting": "private-cloud",
+          "version": "9.x",
+          "endOfSupport": "2027-06"
+        },
+        {
+          "id": "tech-aep",
+          "name": "Adobe Experience Platform",
+          "description": "CDP and journey orchestration.",
+          "vendor": "Adobe",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-powerbi",
+          "name": "Power BI",
+          "description": "Self-service BI.",
+          "vendor": "Microsoft",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        }
+      ]
+    },
+    {
+      "id": "cat-ai",
+      "name": "AI & Machine Learning",
+      "description": "ML platforms and generative AI.",
+      "components": [
+        {
+          "id": "tech-llm-gateway",
+          "name": "Governed LLM Gateway",
+          "description": "Single entry point to approved foundation models with logging, PII redaction and cost control.",
+          "vendor": "Odido (on Azure OpenAI / Bedrock)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-sagemaker",
+          "name": "Amazon SageMaker",
+          "description": "Model training and serving.",
+          "vendor": "Amazon Web Services",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-aws"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat-security",
+      "name": "Security & Identity",
+      "description": "Identity, access, detection and cryptography.",
+      "components": [
+        {
+          "id": "tech-entra",
+          "name": "Microsoft Entra ID",
+          "description": "Workforce identity provider.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-ciam",
+          "name": "Ping Identity CIAM (modelled)",
+          "description": "Customer identity platform.",
+          "vendor": "Ping Identity",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "hybrid"
+        },
+        {
+          "id": "tech-cyberark",
+          "name": "CyberArk PAM",
+          "description": "Privileged access management.",
+          "vendor": "CyberArk",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-zscaler",
+          "name": "Zero Trust Network Access",
+          "description": "ZTNA and secure web gateway.",
+          "vendor": "Zscaler (modelled)",
+          "kind": "platform",
+          "standardStatus": "emerging",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-hsm",
+          "name": "Hardware Security Modules",
+          "description": "Key protection for SIM keys and payments.",
+          "vendor": "Thales",
+          "kind": "infrastructure",
+          "standardStatus": "standard",
+          "hosting": "on-premises"
+        },
+        {
+          "id": "tech-sentinel",
+          "name": "Microsoft Sentinel",
+          "description": "Cloud SIEM and SOAR.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas",
+          "replacesIds": [
+            "tech-qradar"
+          ]
+        },
+        {
+          "id": "tech-qradar",
+          "name": "IBM QRadar",
+          "description": "Legacy SIEM.",
+          "vendor": "IBM",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "on-premises",
+          "endOfSupport": "2027-12"
+        }
+      ]
+    },
+    {
+      "id": "cat-observability",
+      "name": "Observability",
+      "description": "Monitoring, logging and tracing.",
+      "components": [
+        {
+          "id": "tech-dynatrace",
+          "name": "Dynatrace",
+          "description": "APM and digital experience monitoring.",
+          "vendor": "Dynatrace",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-splunk",
+          "name": "Splunk",
+          "description": "Log analytics on legacy estate.",
+          "vendor": "Splunk",
+          "kind": "tool",
+          "standardStatus": "containment",
+          "hosting": "on-premises"
+        },
+        {
+          "id": "tech-grafana",
+          "name": "Prometheus & Grafana",
+          "description": "Metrics for Kubernetes platforms.",
+          "vendor": "Open source",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "hosting": "hybrid"
+        },
+        {
+          "id": "tech-otel",
+          "name": "OpenTelemetry",
+          "description": "Vendor-neutral telemetry standard.",
+          "vendor": "CNCF",
+          "kind": "standard",
+          "standardStatus": "emerging",
+          "hosting": "hybrid"
+        }
+      ]
+    },
+    {
+      "id": "cat-devops",
+      "name": "Engineering Platform",
+      "description": "Delivery pipelines and developer experience.",
+      "components": [
+        {
+          "id": "tech-gitlab",
+          "name": "GitLab",
+          "description": "Source control and CI.",
+          "vendor": "GitLab",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "hosting": "saas",
+          "replacesIds": [
+            "tech-jenkins"
+          ]
+        },
+        {
+          "id": "tech-jenkins",
+          "name": "Jenkins",
+          "description": "Legacy CI servers.",
+          "vendor": "Open source",
+          "kind": "tool",
+          "standardStatus": "containment",
+          "hosting": "on-premises"
+        },
+        {
+          "id": "tech-terraform",
+          "name": "Terraform",
+          "description": "Infrastructure as code.",
+          "vendor": "HashiCorp",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "hosting": "hybrid"
+        },
+        {
+          "id": "tech-argocd",
+          "name": "Argo CD",
+          "description": "GitOps deployment to Kubernetes.",
+          "vendor": "Open source",
+          "kind": "tool",
+          "standardStatus": "standard",
+          "hosting": "hybrid"
+        },
+        {
+          "id": "tech-backstage",
+          "name": "Developer Portal",
+          "description": "Service catalogue and golden paths.",
+          "vendor": "Backstage (open source)",
+          "kind": "tool",
+          "standardStatus": "emerging",
+          "hosting": "public-cloud",
+          "dependsOnIds": [
+            "tech-gitlab"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+Draw one picture in a series of 4 that tell the transformation story of the enterprise
+"Odido". This is picture 1 of 4: the baseline state.
+All pictures in the series share the same frame: a wide gabled roof with one plain circular emblem in
+its gable (a simple ring, no letters, no wordmark, no logo), customers as small generic people on the
+left, and the platform of systems under the roof. Only the platform changes from picture to picture.
+
+Background (for understanding only; do not write it in the image):
+What this state is: One Odido brand on the market, but T-Mobile, Tele2 and value-brand BSS stacks, two integration layers and two contact-centre platforms still run side by side. Netcracker Digital BSS is live for new consumer mobile sales.
+Applications live in this state: 62.
+Systems introduced by this state: 1.
+
+Mood of this state:
+  The starting state: busy and duplicated. Several separate, overlapping stacks of systems
+  stand side by side under the one roof, joined by a tangle of crossing cables; some tiles are worn
+  and grey; people work around the clutter.
+
+Text in the image: exactly these labels, spelled exactly as given:
+- Title (top left): Three stacks, one brand
+- Date badge (top right): 2026-12
+- Three small badges along the bottom edge, one per highlight:
+  - 18% of subscriptions on Digital BSS
+  - 214 applications
+  - 22% of workloads on strategic cloud
+Write no other text anywhere: no system names or labels on boxes, crates or screens, no captions,
+arrow labels, numbers outside the badges, legends, letters in the emblem or invented names. Never write the words baseline, transition, target, plateau, diagram,
+illustration or picture unless they appear in the title above.
+
+Style:
+- Background: pure white (#FFFFFF) across the whole canvas, with no cream, beige, paper tint,
+  texture, or vignette. Only boundaries, bands and tiles may have a light fill.
+- Clean flat editorial illustration with isometric hints: crisp navy outlines, restrained teal, blue,
+  and warm amber accents, soft shadows, no photorealism and no 3D rendering.
+- Labels in a clear sans-serif, large enough to read at half size on a laptop screen.
+- Generic, inclusive people and generic devices. No brand logos, trademarks, or watermarks anywhere,
+  even for named vendors, partners, or products: draw generic icons instead of company marks.
+- Aspect ratio 16:9, generous margins, everything inside the frame.

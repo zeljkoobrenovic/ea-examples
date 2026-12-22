@@ -1,0 +1,778 @@
+{
+  "subjectAreas": [
+    {
+      "id": "sa-party",
+      "name": "Party",
+      "description": "Who our customers and contacts are and how they relate.",
+      "ownerId": "org-customer-ops",
+      "entities": [
+        {
+          "id": "de-customer",
+          "name": "Customer",
+          "description": "A person or organization with a contractual relationship with an Odido brand.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-customer-ops",
+          "systemOfRecordId": "app-dbss",
+          "retention": "Contract end + 7 years for financial records",
+          "keyAttributes": [
+            "customer number",
+            "brand",
+            "segment",
+            "status"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-account",
+              "label": "holds",
+              "cardinality": "1..n"
+            },
+            {
+              "targetId": "de-consent",
+              "label": "gives",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-account",
+          "name": "Billing Account",
+          "description": "The account that receives invoices and pays.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-billing-ops",
+          "systemOfRecordId": "app-dbss",
+          "keyAttributes": [
+            "account number",
+            "payment method",
+            "bill cycle"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-subscription",
+              "label": "pays for",
+              "cardinality": "1..n"
+            },
+            {
+              "targetId": "de-invoice",
+              "label": "receives",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-household",
+          "name": "Household Group",
+          "description": "A group of subscriptions combined for convergence benefits.",
+          "classification": "internal",
+          "personalData": true,
+          "ownerId": "org-consumer",
+          "systemOfRecordId": "app-dbss",
+          "keyAttributes": [
+            "group id",
+            "benefit type"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-customer",
+              "label": "groups",
+              "cardinality": "1..n"
+            }
+          ]
+        },
+        {
+          "id": "de-business-org",
+          "name": "Business Organization",
+          "description": "A business customer with its hierarchy of entities and cost centres.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-business",
+          "systemOfRecordId": "app-dbss",
+          "keyAttributes": [
+            "KvK number",
+            "hierarchy",
+            "cost centres"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-contact",
+              "label": "has",
+              "cardinality": "1..n"
+            }
+          ]
+        },
+        {
+          "id": "de-contact",
+          "name": "Contact Person & Role",
+          "description": "A person acting for a customer: user, payer, administrator.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-customer-ops",
+          "systemOfRecordId": "app-dbss",
+          "keyAttributes": [
+            "role",
+            "permissions"
+          ]
+        },
+        {
+          "id": "de-consent",
+          "name": "Consent Record",
+          "description": "Recorded consent and preferences with purpose and timestamp.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-legal",
+          "systemOfRecordId": "app-consent",
+          "retention": "Lifetime of consent + 5 years evidence",
+          "keyAttributes": [
+            "purpose",
+            "channel",
+            "granted at"
+          ]
+        },
+        {
+          "id": "de-digital-identity",
+          "name": "Digital Identity",
+          "description": "Login credentials, factors and delegations of a customer user.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-security",
+          "systemOfRecordId": "app-ciam",
+          "keyAttributes": [
+            "username",
+            "factors",
+            "brand"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-contact",
+              "label": "belongs to",
+              "cardinality": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-product",
+      "name": "Product",
+      "description": "What we sell and at what price.",
+      "ownerId": "org-consumer",
+      "entities": [
+        {
+          "id": "de-product-offering",
+          "name": "Product Offering",
+          "description": "A sellable offer per brand and channel.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-consumer",
+          "systemOfRecordId": "app-dbss",
+          "keyAttributes": [
+            "offer code",
+            "brand",
+            "valid from/to"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-product-spec",
+              "label": "packages",
+              "cardinality": "1..n"
+            },
+            {
+              "targetId": "de-price-plan",
+              "label": "priced by",
+              "cardinality": "1..n"
+            }
+          ]
+        },
+        {
+          "id": "de-product-spec",
+          "name": "Product Specification",
+          "description": "Technical and commercial definition of a product.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-consumer",
+          "systemOfRecordId": "app-dbss",
+          "keyAttributes": [
+            "spec code",
+            "characteristics"
+          ]
+        },
+        {
+          "id": "de-price-plan",
+          "name": "Price Plan & Promotion",
+          "description": "Recurring and usage prices, discounts and promotions.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-consumer",
+          "systemOfRecordId": "app-dbss",
+          "keyAttributes": [
+            "price",
+            "discount rules"
+          ]
+        },
+        {
+          "id": "de-device",
+          "name": "Device Model",
+          "description": "Handsets, routers and set-top boxes in the portfolio.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-consumer-mobile",
+          "systemOfRecordId": "app-device-catalog",
+          "keyAttributes": [
+            "model",
+            "EAN",
+            "stock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-order",
+      "name": "Order",
+      "description": "Requests to change what a customer has.",
+      "ownerId": "org-fulfilment",
+      "entities": [
+        {
+          "id": "de-quote",
+          "name": "Quote",
+          "description": "A priced proposal for consumer bundles or business solutions.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-business",
+          "systemOfRecordId": "app-salesforce",
+          "keyAttributes": [
+            "quote id",
+            "validity"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-customer-order",
+              "label": "becomes",
+              "cardinality": "0..1"
+            }
+          ]
+        },
+        {
+          "id": "de-customer-order",
+          "name": "Customer Order",
+          "description": "A confirmed order with order lines and status.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-fulfilment",
+          "systemOfRecordId": "app-dbss",
+          "keyAttributes": [
+            "order id",
+            "status",
+            "channel"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-subscription",
+              "label": "creates or changes",
+              "cardinality": "1..n"
+            },
+            {
+              "targetId": "de-wholesale-order",
+              "label": "triggers",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-port-request",
+          "name": "Number Port Request",
+          "description": "Port-in or port-out request exchanged with the porting association.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-fulfilment",
+          "systemOfRecordId": "app-porting",
+          "retention": "Regulatory retention period",
+          "keyAttributes": [
+            "port id",
+            "wish date"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-msisdn",
+              "label": "moves",
+              "cardinality": "1"
+            }
+          ]
+        },
+        {
+          "id": "de-appointment",
+          "name": "Installation Appointment",
+          "description": "Agreed time slot for installation or field visit.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-fulfilment",
+          "systemOfRecordId": "app-field-service",
+          "keyAttributes": [
+            "slot",
+            "address"
+          ]
+        },
+        {
+          "id": "de-wholesale-order",
+          "name": "Wholesale Access Order",
+          "description": "Order placed with a fibre or copper access partner.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-wholesale",
+          "systemOfRecordId": "app-wholesale-gateway",
+          "keyAttributes": [
+            "partner",
+            "line id",
+            "status"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-address",
+              "label": "for",
+              "cardinality": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-service",
+      "name": "Service & Resource",
+      "description": "What customers have and which resources deliver it.",
+      "ownerId": "org-network",
+      "entities": [
+        {
+          "id": "de-subscription",
+          "name": "Subscription (Product Instance)",
+          "description": "An active product a customer has, with its configuration.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-customer-ops",
+          "systemOfRecordId": "app-dbss",
+          "keyAttributes": [
+            "subscription id",
+            "status",
+            "contract end"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-service-instance",
+              "label": "realized by",
+              "cardinality": "1..n"
+            }
+          ]
+        },
+        {
+          "id": "de-sim",
+          "name": "SIM / eSIM Profile",
+          "description": "Physical SIM or eSIM profile with ICCID and IMSI.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-consumer-mobile",
+          "systemOfRecordId": "app-sim-mgmt",
+          "keyAttributes": [
+            "ICCID",
+            "IMSI",
+            "state"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-msisdn",
+              "label": "carries",
+              "cardinality": "0..1"
+            }
+          ]
+        },
+        {
+          "id": "de-msisdn",
+          "name": "Phone Number",
+          "description": "MSISDN or fixed number and its number-range ownership.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-fulfilment",
+          "systemOfRecordId": "app-dbss",
+          "keyAttributes": [
+            "number",
+            "range holder"
+          ]
+        },
+        {
+          "id": "de-service-instance",
+          "name": "Customer-Facing Service",
+          "description": "The service as delivered on the network (e.g. VoLTE, internet access).",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-network",
+          "systemOfRecordId": "app-oss-inventory",
+          "keyAttributes": [
+            "service id",
+            "state"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-network-resource",
+              "label": "uses",
+              "cardinality": "1..n"
+            }
+          ]
+        },
+        {
+          "id": "de-network-resource",
+          "name": "Network Resource",
+          "description": "Physical and logical resources: ports, cells, VLANs, slices.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-network",
+          "systemOfRecordId": "app-oss-inventory",
+          "keyAttributes": [
+            "resource id",
+            "type",
+            "location"
+          ]
+        },
+        {
+          "id": "de-address",
+          "name": "Address & Serviceability",
+          "description": "A Dutch address with available networks and speeds.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-consumer-home",
+          "systemOfRecordId": "app-serviceability",
+          "keyAttributes": [
+            "postcode",
+            "house number",
+            "technologies"
+          ]
+        },
+        {
+          "id": "de-cpe",
+          "name": "Customer Premises Equipment",
+          "description": "Routers, FWA modems and set-top boxes at customer premises.",
+          "classification": "internal",
+          "personalData": true,
+          "ownerId": "org-consumer-home",
+          "systemOfRecordId": "app-acs",
+          "keyAttributes": [
+            "serial",
+            "firmware"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-subscription",
+              "label": "serves",
+              "cardinality": "1"
+            }
+          ]
+        },
+        {
+          "id": "de-iot-device",
+          "name": "IoT Connected Device",
+          "description": "A device connected through an IoT SIM with its policy.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-iot",
+          "systemOfRecordId": "app-iot-platform",
+          "keyAttributes": [
+            "device id",
+            "policy"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-sim",
+              "label": "uses",
+              "cardinality": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-usage-billing",
+      "name": "Usage & Billing",
+      "description": "What was used, charged, invoiced and paid.",
+      "ownerId": "org-billing-ops",
+      "entities": [
+        {
+          "id": "de-usage-record",
+          "name": "Usage Record (CDR/EDR)",
+          "description": "Rated and unrated usage events.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-billing-ops",
+          "systemOfRecordId": "app-ocs",
+          "retention": "Legal retention for traffic data, then aggregated",
+          "keyAttributes": [
+            "event time",
+            "volume",
+            "location area"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-subscription",
+              "label": "for",
+              "cardinality": "1"
+            }
+          ]
+        },
+        {
+          "id": "de-balance",
+          "name": "Balance & Allowance",
+          "description": "Real-time balances, bundles and spend limits.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-billing-ops",
+          "systemOfRecordId": "app-ocs",
+          "keyAttributes": [
+            "bucket",
+            "remaining"
+          ]
+        },
+        {
+          "id": "de-invoice",
+          "name": "Invoice",
+          "description": "A bill with lines per subscription.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-billing-ops",
+          "systemOfRecordId": "app-billing",
+          "retention": "7 years (fiscal)",
+          "keyAttributes": [
+            "invoice number",
+            "amount",
+            "due date"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-payment",
+              "label": "settled by",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-payment",
+          "name": "Payment & Arrears",
+          "description": "Payments, mandates, arrears and collection steps.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-billing-ops",
+          "systemOfRecordId": "app-payments",
+          "keyAttributes": [
+            "amount",
+            "method",
+            "status"
+          ]
+        },
+        {
+          "id": "de-settlement",
+          "name": "Partner Settlement",
+          "description": "Roaming, interconnect, wholesale and content settlements.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-finance",
+          "systemOfRecordId": "app-settlement",
+          "keyAttributes": [
+            "partner",
+            "period",
+            "amount"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-interaction",
+      "name": "Interaction",
+      "description": "Contacts, cases and messages with customers.",
+      "ownerId": "org-care",
+      "entities": [
+        {
+          "id": "de-interaction",
+          "name": "Customer Interaction",
+          "description": "A contact in any channel: call, chat, store visit, app session.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-care",
+          "systemOfRecordId": "app-genesys",
+          "retention": "2 years",
+          "keyAttributes": [
+            "channel",
+            "reason",
+            "outcome"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-case",
+              "label": "may open",
+              "cardinality": "0..1"
+            }
+          ]
+        },
+        {
+          "id": "de-case",
+          "name": "Case",
+          "description": "A customer request, complaint or fault ticket and its resolution.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-care",
+          "systemOfRecordId": "app-servicenow-csm",
+          "keyAttributes": [
+            "case id",
+            "category",
+            "status"
+          ]
+        },
+        {
+          "id": "de-notification",
+          "name": "Notification",
+          "description": "A proactive or transactional message sent to a customer.",
+          "classification": "internal",
+          "personalData": true,
+          "ownerId": "org-care",
+          "systemOfRecordId": "app-notification-hub",
+          "keyAttributes": [
+            "template",
+            "channel",
+            "sent at"
+          ]
+        },
+        {
+          "id": "de-knowledge-article",
+          "name": "Knowledge Article",
+          "description": "Approved answer or troubleshooting flow.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-care",
+          "systemOfRecordId": "app-servicenow-csm",
+          "keyAttributes": [
+            "article id",
+            "audience"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-network-ops",
+      "name": "Network Operations",
+      "description": "Signals and work from operating the network.",
+      "ownerId": "org-network",
+      "entities": [
+        {
+          "id": "de-alarm",
+          "name": "Alarm & Incident",
+          "description": "Network alarms and correlated service incidents.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-network",
+          "systemOfRecordId": "app-assurance",
+          "keyAttributes": [
+            "severity",
+            "start",
+            "impact"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-network-resource",
+              "label": "raised on",
+              "cardinality": "1"
+            }
+          ]
+        },
+        {
+          "id": "de-network-kpi",
+          "name": "Network KPI Measurement",
+          "description": "Performance counters and quality indicators.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-network",
+          "systemOfRecordId": "app-netmgmt",
+          "keyAttributes": [
+            "cell",
+            "KPI",
+            "period"
+          ]
+        },
+        {
+          "id": "de-work-order",
+          "name": "Field Work Order",
+          "description": "Task for an engineer or installer.",
+          "classification": "internal",
+          "personalData": true,
+          "ownerId": "org-fulfilment",
+          "systemOfRecordId": "app-field-service",
+          "keyAttributes": [
+            "task",
+            "skill",
+            "status"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-appointment",
+              "label": "scheduled in",
+              "cardinality": "0..1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sa-enterprise",
+      "name": "Enterprise",
+      "description": "Data for running the company.",
+      "ownerId": "org-finance",
+      "entities": [
+        {
+          "id": "de-ledger",
+          "name": "General Ledger Posting",
+          "description": "Financial postings and cost allocations.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-finance",
+          "systemOfRecordId": "app-sap-ecc",
+          "keyAttributes": [
+            "account",
+            "period"
+          ]
+        },
+        {
+          "id": "de-supplier",
+          "name": "Supplier & Contract",
+          "description": "Suppliers, contracts and performance.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-finance",
+          "systemOfRecordId": "app-coupa",
+          "keyAttributes": [
+            "supplier",
+            "contract end"
+          ]
+        },
+        {
+          "id": "de-employee",
+          "name": "Employee",
+          "description": "Employees and contractors with roles.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-people",
+          "systemOfRecordId": "app-workday",
+          "keyAttributes": [
+            "employee id",
+            "role"
+          ]
+        },
+        {
+          "id": "de-intercept-warrant",
+          "name": "Lawful Intercept Warrant",
+          "description": "Legally ordered interception targets and periods.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-legal",
+          "systemOfRecordId": "app-lawful-intercept",
+          "keyAttributes": [
+            "warrant id",
+            "period"
+          ]
+        }
+      ]
+    }
+  ]
+}

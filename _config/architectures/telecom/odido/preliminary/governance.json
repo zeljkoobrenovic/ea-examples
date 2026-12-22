@@ -1,0 +1,241 @@
+{
+  "bodies": [
+    {
+      "id": "gb-arb",
+      "name": "Architecture Review Board",
+      "purpose": "Approve architecture vision, target state and significant solution designs; own the principles and the architecture repository.",
+      "chairId": "sh-chief-architect",
+      "memberIds": [
+        "sh-cdio",
+        "sh-ctio",
+        "sh-ciso",
+        "sh-delivery-leads",
+        "sh-data-officer"
+      ],
+      "cadence": "Bi-weekly",
+      "decisionRights": [
+        "Approve or reject architecture decisions with cross-domain impact",
+        "Grant dispensations up to 12 months",
+        "Accept architecture compliance assessments"
+      ]
+    },
+    {
+      "id": "gb-tda",
+      "name": "Technology Design Authority",
+      "purpose": "Maintain the technology reference model and standards lifecycle; review platform and infrastructure designs.",
+      "chairId": "sh-ctio",
+      "memberIds": [
+        "sh-chief-architect",
+        "sh-ciso",
+        "sh-delivery-leads"
+      ],
+      "cadence": "Monthly",
+      "decisionRights": [
+        "Change technology standard status",
+        "Approve trials of Emerging technology",
+        "Approve infrastructure designs"
+      ]
+    },
+    {
+      "id": "gb-portfolio",
+      "name": "Transformation Portfolio Board",
+      "purpose": "Prioritize, fund and sequence work packages; track benefits against objectives.",
+      "chairId": "sh-cfo",
+      "memberIds": [
+        "sh-ceo",
+        "sh-cdio",
+        "sh-consumer-director",
+        "sh-business-director",
+        "sh-chief-architect"
+      ],
+      "cadence": "Monthly",
+      "decisionRights": [
+        "Approve work package funding and stage gates",
+        "Approve roadmap changes and change requests",
+        "Accept transition architectures"
+      ]
+    },
+    {
+      "id": "gb-data-council",
+      "name": "Data & Privacy Council",
+      "purpose": "Govern data ownership, classification, retention and the lawful use of customer data and AI.",
+      "chairId": "sh-data-officer",
+      "memberIds": [
+        "sh-ciso",
+        "sh-chief-architect",
+        "sh-legal"
+      ],
+      "cadence": "Monthly",
+      "decisionRights": [
+        "Approve new uses of restricted data",
+        "Approve data owner assignments",
+        "Approve AI use cases that process customer data"
+      ]
+    }
+  ],
+  "admTailoring": [
+    {
+      "phaseId": "preliminary",
+      "approach": "Run once per year; refresh principles, governance bodies and the metamodel used by the repository.",
+      "depth": "Light",
+      "artifacts": [
+        "Principles catalogue",
+        "Governance charter",
+        "Repository metamodel"
+      ]
+    },
+    {
+      "phaseId": "a",
+      "approach": "One enterprise-level vision for the 2027-2029 cycle; programmes write a short statement of architecture work referencing it.",
+      "depth": "Full",
+      "artifacts": [
+        "Architecture vision",
+        "Stakeholder map",
+        "Driver/goal/objective model"
+      ]
+    },
+    {
+      "phaseId": "b",
+      "approach": "Capability-based planning: a three-level capability map with a yearly heatmap of maturity, importance and investment stance.",
+      "depth": "Full",
+      "artifacts": [
+        "Capability map",
+        "Capability heatmap",
+        "Value stream map",
+        "Organization map"
+      ]
+    },
+    {
+      "phaseId": "c-data",
+      "approach": "Conceptual data model per subject area with owners and systems of record; logical models stay with delivery teams.",
+      "depth": "Medium",
+      "artifacts": [
+        "Data entity catalogue",
+        "Application/data matrix",
+        "Data ownership register"
+      ]
+    },
+    {
+      "phaseId": "c-app",
+      "approach": "Portfolio-driven: TIME assessment of every application twice a year, plus the interface catalogue.",
+      "depth": "Full",
+      "artifacts": [
+        "Application portfolio catalogue",
+        "TIME assessment",
+        "Interface catalogue"
+      ]
+    },
+    {
+      "phaseId": "d",
+      "approach": "Technology reference model with standards lifecycle; detailed infrastructure design is delegated to platform teams.",
+      "depth": "Medium",
+      "artifacts": [
+        "Technology reference model",
+        "Standards lifecycle",
+        "Application/technology matrix"
+      ]
+    },
+    {
+      "phaseId": "e",
+      "approach": "Consolidated gap analysis across domains; gaps grouped into work packages per programme.",
+      "depth": "Full",
+      "artifacts": [
+        "Gap analysis",
+        "Work package catalogue"
+      ]
+    },
+    {
+      "phaseId": "f",
+      "approach": "Four plateaus: baseline 2026, two transitions aligned with brand migration waves, and the 2029 target.",
+      "depth": "Full",
+      "artifacts": [
+        "Transition architectures",
+        "Architecture roadmap"
+      ]
+    },
+    {
+      "phaseId": "g",
+      "approach": "Compliance reviews at solution design and before go-live; ADRs recorded in the repository.",
+      "depth": "Medium",
+      "artifacts": [
+        "Architecture decisions",
+        "Compliance assessments",
+        "Dispensations"
+      ]
+    },
+    {
+      "phaseId": "h",
+      "approach": "Quarterly review of change requests and risks; re-architecting changes trigger a new ADM cycle for the affected domain.",
+      "depth": "Light",
+      "artifacts": [
+        "Change request log",
+        "Risk register"
+      ]
+    },
+    {
+      "phaseId": "requirements",
+      "approach": "Architecture requirements are managed centrally and traced to realizing elements and work packages.",
+      "depth": "Medium",
+      "artifacts": [
+        "Requirements catalogue",
+        "Traceability matrix"
+      ]
+    }
+  ],
+  "compliance": {
+    "levels": [
+      {
+        "name": "Compliant",
+        "description": "Conforms to principles, standards and the target architecture."
+      },
+      {
+        "name": "Conformant with conditions",
+        "description": "Deviations are minor and have an agreed remediation date."
+      },
+      {
+        "name": "Dispensation required",
+        "description": "Deviates materially; needs a time-boxed dispensation from the Architecture Review Board."
+      },
+      {
+        "name": "Non-compliant",
+        "description": "Cannot proceed until redesigned."
+      }
+    ],
+    "reviewPoints": [
+      {
+        "name": "Solution concept review",
+        "when": "Before funding of a work package stage",
+        "bodyId": "gb-portfolio"
+      },
+      {
+        "name": "Solution design review",
+        "when": "Before build starts",
+        "bodyId": "gb-arb"
+      },
+      {
+        "name": "Technology design review",
+        "when": "For new platforms, hosting or infrastructure",
+        "bodyId": "gb-tda"
+      },
+      {
+        "name": "Data protection review",
+        "when": "Before new processing of personal or restricted data",
+        "bodyId": "gb-data-council"
+      },
+      {
+        "name": "Go-live compliance check",
+        "when": "Before production release of a transition step",
+        "bodyId": "gb-arb"
+      }
+    ]
+  },
+  "repository": {
+    "description": "The architecture repository is this JSON model, versioned in Git and published as a static site; delivery teams link ADRs and designs to repository element IDs.",
+    "tools": [
+      "ea-factory (this site)",
+      "Git",
+      "Architecture decision records",
+      "Draw.io for solution diagrams"
+    ]
+  }
+}

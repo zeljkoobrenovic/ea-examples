@@ -1,0 +1,343 @@
+{
+  "statement": "By the end of 2029 Odido runs every brand, product and customer on one composable, cloud-smart platform, so that households and businesses get connectivity that is simple to buy, works first time and is fixed before they notice, at a structurally lower cost to serve.",
+  "summary": "Odido was created in 2023 from T-Mobile Netherlands and Tele2 and still runs several overlapping BSS stacks, contact-centre platforms and integration layers inherited from the merger and from the separation from Deutsche Telekom. This architecture vision frames a three-year cycle ('One Stack') that consolidates customers onto a single digital BSS, opens convergent mobile and home offers on all fibre networks, makes service digital-first and AI-assisted, scales business and IoT connectivity, and lowers run cost while meeting NIS2 obligations.",
+  "scope": {
+    "timeHorizon": "Baseline December 2026; target December 2029, with transitions at end-2027 and end-2028.",
+    "inScope": [
+      "Consumer mobile, home internet (fibre and Klik&Klaar 5G FWA) and TV for Odido, Ben and Simpel",
+      "Business mobile, internet, networks, unified communications and managed IoT",
+      "Customer-facing and back-office IT, OSS and enterprise platforms",
+      "Integration, data, cloud and security architecture"
+    ],
+    "outOfScope": [
+      "Radio access and core network design (only service and OSS boundaries are modelled)",
+      "Spectrum strategy and site rollout economics",
+      "Wholesale fibre partners' own systems",
+      "Legal entity and tax structure"
+    ],
+    "constraints": [
+      "Mobile service and emergency calling must stay available during every migration wave",
+      "No customer migrations during the November-December retail peak",
+      "EU data residency for customer and usage data",
+      "Netcracker Digital BSS is the contracted strategic BSS (public announcement, 2024)"
+    ],
+    "assumptions": [
+      "Transformation funding stays at the level approved in the 2027 budget",
+      "Wholesale partners support TM Forum-aligned ordering APIs by 2028",
+      "Value brands can share the core BSS as separate tenants"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "drv-legacy",
+      "name": "Merger and legacy complexity",
+      "kind": "internal",
+      "description": "Three generations of BSS (T-Mobile, Tele2, value brands) and duplicated integration layers raise cost and slow every proposition launch."
+    },
+    {
+      "id": "drv-separation",
+      "name": "Separation from Deutsche Telekom",
+      "kind": "internal",
+      "description": "Shared group services and platforms used before the 2022/2023 change of ownership must be replaced by Odido-owned solutions."
+    },
+    {
+      "id": "drv-convergence",
+      "name": "Fixed-mobile convergence competition",
+      "kind": "external",
+      "description": "KPN and VodafoneZiggo compete on converged households; Odido relies on open-access fibre partners and FWA to win the home."
+    },
+    {
+      "id": "drv-5g",
+      "name": "5G spectrum and standalone core",
+      "kind": "external",
+      "description": "The 3.5 GHz award (2024) and 5G standalone enable FWA, slicing and new business services that must be orderable and billable."
+    },
+    {
+      "id": "drv-cost",
+      "name": "Price pressure and value creation",
+      "kind": "external",
+      "description": "A competitive market and the owner's value-creation plan demand a lower cost to serve and to run IT."
+    },
+    {
+      "id": "drv-regulation",
+      "name": "Regulation and resilience obligations",
+      "kind": "external",
+      "description": "NIS2, the Telecommunications Act, GDPR and consumer rules on switching and contracts raise compliance and resilience requirements."
+    },
+    {
+      "id": "drv-cyber",
+      "name": "Cyber threat and data protection scrutiny",
+      "kind": "external",
+      "description": "Telecom operators are targeted for customer data; any breach affects millions of customers and trust."
+    },
+    {
+      "id": "drv-digital",
+      "name": "Digital and AI service expectations",
+      "kind": "external",
+      "description": "Customers expect app-first service and instant answers; generative AI changes how care and sales work."
+    },
+    {
+      "id": "drv-b2b",
+      "name": "Business and IoT growth ambition",
+      "kind": "internal",
+      "description": "Business connectivity, managed networks and IoT are growth areas that need faster onboarding and API-based self-service."
+    }
+  ],
+  "goals": [
+    {
+      "id": "goal-one-stack",
+      "name": "Run on one simple stack",
+      "description": "Consolidate brands, products and customers onto one strategic BSS and fewer applications.",
+      "driverIds": [
+        "drv-legacy",
+        "drv-separation",
+        "drv-cost"
+      ]
+    },
+    {
+      "id": "goal-convergence",
+      "name": "Win the converged household",
+      "description": "Make mobile, home internet and TV easy to combine, order and install on every fibre network and FWA.",
+      "driverIds": [
+        "drv-convergence",
+        "drv-5g"
+      ]
+    },
+    {
+      "id": "goal-effortless-service",
+      "name": "Effortless, digital-first service",
+      "description": "Resolve needs in the app or first contact, and fix issues proactively.",
+      "driverIds": [
+        "drv-digital",
+        "drv-convergence"
+      ]
+    },
+    {
+      "id": "goal-business-growth",
+      "name": "Grow business and IoT",
+      "description": "Shorten business onboarding and scale IoT and 5G-based business services.",
+      "driverIds": [
+        "drv-b2b",
+        "drv-5g"
+      ]
+    },
+    {
+      "id": "goal-trust",
+      "name": "Secure, resilient and compliant by design",
+      "description": "Meet NIS2 and privacy obligations and keep vital services resilient.",
+      "driverIds": [
+        "drv-regulation",
+        "drv-cyber"
+      ]
+    },
+    {
+      "id": "goal-lower-cost",
+      "name": "Structurally lower cost to run",
+      "description": "Lower IT run cost through cloud, automation and decommissioning.",
+      "driverIds": [
+        "drv-cost",
+        "drv-legacy"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj-single-bss",
+      "name": "All subscriptions on Digital BSS",
+      "description": "",
+      "goalIds": [
+        "goal-one-stack"
+      ],
+      "ownerIds": [
+        "sh-cdio"
+      ],
+      "measure": "Share of active subscriptions managed in the strategic BSS",
+      "baseline": "18% (Dec 2026)",
+      "target": "100%",
+      "dueDate": "2029-06"
+    },
+    {
+      "id": "obj-fewer-apps",
+      "name": "Shrink the application portfolio",
+      "description": "",
+      "goalIds": [
+        "goal-one-stack",
+        "goal-lower-cost"
+      ],
+      "ownerIds": [
+        "sh-chief-architect"
+      ],
+      "measure": "Number of applications in production",
+      "baseline": "214",
+      "target": "130",
+      "dueDate": "2029-12"
+    },
+    {
+      "id": "obj-run-cost",
+      "name": "Lower IT run cost per subscription",
+      "description": "",
+      "goalIds": [
+        "goal-lower-cost"
+      ],
+      "ownerIds": [
+        "sh-cfo",
+        "sh-cdio"
+      ],
+      "measure": "IT run cost per active subscription per year",
+      "baseline": "Index 100 (2026)",
+      "target": "Index 75",
+      "dueDate": "2029-12"
+    },
+    {
+      "id": "obj-cloud-share",
+      "name": "Workloads on strategic cloud",
+      "description": "",
+      "goalIds": [
+        "goal-lower-cost"
+      ],
+      "ownerIds": [
+        "sh-cdio"
+      ],
+      "measure": "Share of application workloads on the strategic cloud platforms",
+      "baseline": "22%",
+      "target": "70%",
+      "dueDate": "2029-06"
+    },
+    {
+      "id": "obj-converged",
+      "name": "More converged households",
+      "description": "",
+      "goalIds": [
+        "goal-convergence"
+      ],
+      "ownerIds": [
+        "sh-consumer-director"
+      ],
+      "measure": "Share of home-internet customers who also have Odido mobile",
+      "baseline": "31%",
+      "target": "45%",
+      "dueDate": "2029-12"
+    },
+    {
+      "id": "obj-fixed-activation",
+      "name": "Faster home activation",
+      "description": "",
+      "goalIds": [
+        "goal-convergence"
+      ],
+      "ownerIds": [
+        "sh-consumer-director"
+      ],
+      "measure": "Median days from fixed order to working service",
+      "baseline": "9 days",
+      "target": "4 days",
+      "dueDate": "2028-12"
+    },
+    {
+      "id": "obj-digital-share",
+      "name": "Digital-first service",
+      "description": "",
+      "goalIds": [
+        "goal-effortless-service"
+      ],
+      "ownerIds": [
+        "sh-consumer-director"
+      ],
+      "measure": "Share of service interactions completed in app, web or virtual agent",
+      "baseline": "58%",
+      "target": "80%",
+      "dueDate": "2028-12"
+    },
+    {
+      "id": "obj-fcr",
+      "name": "Resolve at first contact",
+      "description": "",
+      "goalIds": [
+        "goal-effortless-service"
+      ],
+      "ownerIds": [
+        "org-care"
+      ],
+      "measure": "First-contact resolution rate for assisted contacts",
+      "baseline": "71%",
+      "target": "82%",
+      "dueDate": "2028-06"
+    },
+    {
+      "id": "obj-tnps",
+      "name": "Higher service tNPS",
+      "description": "",
+      "goalIds": [
+        "goal-effortless-service"
+      ],
+      "ownerIds": [
+        "org-care"
+      ],
+      "measure": "Transactional NPS after a service interaction",
+      "baseline": "+12",
+      "target": "+30",
+      "dueDate": "2029-06"
+    },
+    {
+      "id": "obj-b2b-onboarding",
+      "name": "Faster enterprise onboarding",
+      "description": "",
+      "goalIds": [
+        "goal-business-growth"
+      ],
+      "ownerIds": [
+        "sh-business-director"
+      ],
+      "measure": "Median days from signed order to all enterprise sites live",
+      "baseline": "45 days",
+      "target": "20 days",
+      "dueDate": "2028-12"
+    },
+    {
+      "id": "obj-iot-connections",
+      "name": "Scale managed IoT",
+      "description": "",
+      "goalIds": [
+        "goal-business-growth"
+      ],
+      "ownerIds": [
+        "sh-business-director"
+      ],
+      "measure": "Active managed IoT connections",
+      "baseline": "1.1 million (assumed)",
+      "target": "2.5 million",
+      "dueDate": "2029-12"
+    },
+    {
+      "id": "obj-nis2",
+      "name": "NIS2 control coverage",
+      "description": "",
+      "goalIds": [
+        "goal-trust"
+      ],
+      "ownerIds": [
+        "sh-ciso"
+      ],
+      "measure": "Share of NIS2 control objectives implemented and evidenced",
+      "baseline": "62%",
+      "target": "100%",
+      "dueDate": "2027-12"
+    },
+    {
+      "id": "obj-mttr",
+      "name": "Faster recovery from major incidents",
+      "description": "",
+      "goalIds": [
+        "goal-trust",
+        "goal-effortless-service"
+      ],
+      "ownerIds": [
+        "sh-ctio"
+      ],
+      "measure": "Mean time to restore for P1 service incidents",
+      "baseline": "4.5 hours",
+      "target": "2 hours",
+      "dueDate": "2028-06"
+    }
+  ]
+}

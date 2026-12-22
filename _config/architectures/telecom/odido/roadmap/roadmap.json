@@ -1,0 +1,1094 @@
+{
+  "plateaus": [
+    {
+      "id": "pl-baseline",
+      "name": "Baseline 2026: three stacks, one brand",
+      "kind": "baseline",
+      "date": "2026-12",
+      "description": "One Odido brand on the market, but T-Mobile, Tele2 and value-brand BSS stacks, two integration layers and two contact-centre platforms still run side by side. Netcracker Digital BSS is live for new consumer mobile sales.",
+      "highlights": [
+        "18% of subscriptions on Digital BSS",
+        "214 applications",
+        "22% of workloads on strategic cloud"
+      ]
+    },
+    {
+      "id": "pl-t1",
+      "name": "Transition 1 (end 2027): single front door",
+      "kind": "transition",
+      "date": "2027-12",
+      "description": "Tele2 BSS and Avaya switched off, one serviceability hub for every fibre partner, Snowflake replaces Teradata, NIS2 controls in place, first AI virtual agent live.",
+      "highlights": [
+        "Tele2 base migrated",
+        "Avaya and Teradata exited",
+        "NIS2 control coverage 100%"
+      ]
+    },
+    {
+      "id": "pl-t2",
+      "name": "Transition 2 (end 2028): legacy BSS off",
+      "kind": "transition",
+      "date": "2028-12",
+      "description": "T-Mobile and Thuis fixed bases on Digital BSS with convergent billing, S/4HANA live, TIBCO and webMethods retired, wholesale ordering automated and FWA zero-touch.",
+      "highlights": [
+        "One convergent bill",
+        "ESB layers retired",
+        "Fixed activation in 4 days"
+      ]
+    },
+    {
+      "id": "pl-target",
+      "name": "Target 2029: composable, cloud-smart Odido",
+      "kind": "target",
+      "date": "2029-12",
+      "description": "All brands as tenants of one composable platform, data-centre footprint reduced to network-adjacent workloads, scaled business and IoT services with 5G slicing.",
+      "highlights": [
+        "130 applications",
+        "70% workloads on strategic cloud",
+        "2.5 million IoT connections"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap-three-bss",
+      "name": "Three BSS stacks",
+      "kind": "consolidate",
+      "domain": "application",
+      "description": "Customers are spread across T-Mobile, Tele2, Thuis and value-brand BSS stacks.",
+      "baseline": "Four BSS stacks with duplicated masters",
+      "target": "One Digital BSS with brand tenants",
+      "elementIds": [
+        "app-tmo-bss",
+        "app-tele2-bss",
+        "app-fixed-bss",
+        "app-value-bss",
+        "app-dbss"
+      ]
+    },
+    {
+      "id": "gap-catalog",
+      "name": "Fragmented product catalogue",
+      "kind": "consolidate",
+      "domain": "business",
+      "description": "Offers are defined per stack, slowing launches and breaking convergence rules.",
+      "baseline": "Four catalogues, manual synchronization",
+      "target": "One catalogue for all brands",
+      "elementIds": [
+        "cap-product-catalog",
+        "de-product-offering",
+        "app-dbss"
+      ]
+    },
+    {
+      "id": "gap-convergent-bill",
+      "name": "No convergent invoice",
+      "kind": "new",
+      "domain": "application",
+      "description": "Mobile and home customers receive separate bills from different systems.",
+      "baseline": "Separate bills per stack",
+      "target": "One invoice per household",
+      "elementIds": [
+        "cap-invoicing",
+        "de-invoice",
+        "app-billing"
+      ]
+    },
+    {
+      "id": "gap-serviceability",
+      "name": "Partial address qualification",
+      "kind": "enhance",
+      "domain": "business",
+      "description": "Address checks cover partners differently and do not include FWA in one answer.",
+      "baseline": "Per-partner checks",
+      "target": "One serviceability answer per address",
+      "elementIds": [
+        "cap-serviceability",
+        "de-address",
+        "app-serviceability"
+      ]
+    },
+    {
+      "id": "gap-wholesale-auto",
+      "name": "Manual wholesale ordering",
+      "kind": "enhance",
+      "domain": "application",
+      "description": "Part of wholesale orders and appointments are handled by e-mail and portals.",
+      "baseline": "~30% manual fallout (assumed)",
+      "target": "Straight-through API ordering",
+      "elementIds": [
+        "cap-wholesale-access",
+        "app-wholesale-gateway",
+        "de-wholesale-order"
+      ]
+    },
+    {
+      "id": "gap-fwa-touch",
+      "name": "Manual FWA activation",
+      "kind": "new",
+      "domain": "technology",
+      "description": "Klik&Klaar activation requires agent steps.",
+      "baseline": "Agent-assisted",
+      "target": "Zero-touch activation",
+      "elementIds": [
+        "cap-fwa-activation",
+        "app-acs",
+        "app-orchestrator"
+      ]
+    },
+    {
+      "id": "gap-contact-centre",
+      "name": "Two contact-centre platforms",
+      "kind": "replace",
+      "domain": "application",
+      "description": "Avaya remains for outsourced partners.",
+      "baseline": "Avaya + Genesys",
+      "target": "Genesys only",
+      "elementIds": [
+        "app-avaya",
+        "app-genesys"
+      ]
+    },
+    {
+      "id": "gap-ai-service",
+      "name": "No AI-assisted service",
+      "kind": "new",
+      "domain": "application",
+      "description": "Agents search knowledge manually; no conversational self-service.",
+      "baseline": "Static FAQ and search",
+      "target": "AI virtual agent and agent assist",
+      "elementIds": [
+        "cap-knowledge",
+        "app-virtual-agent"
+      ]
+    },
+    {
+      "id": "gap-proactive",
+      "name": "Reactive incident communication",
+      "kind": "new",
+      "domain": "business",
+      "description": "Customers learn about outages before care does.",
+      "baseline": "Reactive",
+      "target": "Proactive notifications for impacted customers",
+      "elementIds": [
+        "cap-network-assurance",
+        "cap-notifications",
+        "app-assurance"
+      ]
+    },
+    {
+      "id": "gap-b2b-self-service",
+      "name": "Limited business self-service",
+      "kind": "enhance",
+      "domain": "business",
+      "description": "Admins call for fleet changes and cost-centre reports.",
+      "baseline": "Partial portal",
+      "target": "Full fleet self-service and APIs",
+      "elementIds": [
+        "cap-business-admin",
+        "app-business-portal"
+      ]
+    },
+    {
+      "id": "gap-b2b-delivery",
+      "name": "Opaque enterprise delivery",
+      "kind": "enhance",
+      "domain": "business",
+      "description": "Site delivery status is tracked in spreadsheets.",
+      "baseline": "Manual tracking",
+      "target": "Orchestrated site delivery with SLA reporting",
+      "elementIds": [
+        "cap-managed-network",
+        "cap-sla-management",
+        "app-sdwan"
+      ]
+    },
+    {
+      "id": "gap-iot-scale",
+      "name": "IoT platform limits",
+      "kind": "enhance",
+      "domain": "technology",
+      "description": "Bulk eSIM provisioning and slicing are not productized.",
+      "baseline": "Pilot scale",
+      "target": "Millions of devices, slice-based offers",
+      "elementIds": [
+        "cap-iot-connectivity",
+        "cap-network-slicing",
+        "app-iot-platform"
+      ]
+    },
+    {
+      "id": "gap-dc-exit",
+      "name": "Ageing data-centre estate",
+      "kind": "retire",
+      "domain": "technology",
+      "description": "VMware, WebLogic and Oracle footprints drive run cost and licence risk.",
+      "baseline": "Two owned data centres",
+      "target": "Network-adjacent workloads only",
+      "elementIds": [
+        "tech-private-cloud",
+        "tech-dc-onprem",
+        "tech-weblogic",
+        "tech-oracle-db"
+      ]
+    },
+    {
+      "id": "gap-edw",
+      "name": "Legacy data warehouse",
+      "kind": "replace",
+      "domain": "data",
+      "description": "Teradata EDW feeds legacy reports and campaigns.",
+      "baseline": "Teradata + Snowflake",
+      "target": "Snowflake only",
+      "elementIds": [
+        "app-edw",
+        "app-data-platform",
+        "app-campaign-legacy"
+      ]
+    },
+    {
+      "id": "gap-erp",
+      "name": "End-of-support ERP",
+      "kind": "replace",
+      "domain": "application",
+      "description": "SAP ECC reaches end of mainstream support.",
+      "baseline": "SAP ECC",
+      "target": "S/4HANA",
+      "elementIds": [
+        "app-sap-ecc",
+        "app-sap-s4"
+      ]
+    },
+    {
+      "id": "gap-nis2",
+      "name": "NIS2 control gaps",
+      "kind": "enhance",
+      "domain": "technology",
+      "description": "Incident reporting, supplier security and privileged access are incomplete.",
+      "baseline": "62% coverage",
+      "target": "100% coverage",
+      "elementIds": [
+        "cap-security-mgmt",
+        "app-soc",
+        "app-iga"
+      ]
+    },
+    {
+      "id": "gap-esb",
+      "name": "Two legacy ESBs",
+      "kind": "retire",
+      "domain": "technology",
+      "description": "TIBCO and webMethods carry point-to-point flows.",
+      "baseline": "Two ESBs + Kafka",
+      "target": "API gateway + Kafka",
+      "elementIds": [
+        "tech-tibco",
+        "tech-webmethods",
+        "tech-kafka"
+      ]
+    },
+    {
+      "id": "gap-identity",
+      "name": "Separate customer logins per brand and stack",
+      "kind": "consolidate",
+      "domain": "data",
+      "description": "Customers have multiple logins and identities are not linked.",
+      "baseline": "Per-stack identities",
+      "target": "One CIAM with brand journeys",
+      "elementIds": [
+        "cap-identity",
+        "app-ciam",
+        "de-digital-identity"
+      ]
+    },
+    {
+      "id": "gap-tv",
+      "name": "TV platform end of life",
+      "kind": "enhance",
+      "domain": "application",
+      "description": "TV entitlements are tied to an ageing platform.",
+      "baseline": "Mediabox-centric",
+      "target": "App-first TV with partner entitlements",
+      "elementIds": [
+        "app-tv-platform",
+        "cap-content-partners"
+      ]
+    }
+  ],
+  "workPackages": [
+    {
+      "id": "wp-bss-foundation",
+      "name": "Digital BSS foundation & catalogue rationalization",
+      "description": "Complete the Digital BSS platform for all product lines and rationalize offers into one catalogue.",
+      "programme": "One Stack",
+      "status": "in-progress",
+      "start": "2027-01",
+      "end": "2027-09",
+      "budgetBand": "XL",
+      "sponsorId": "sh-cdio",
+      "objectiveIds": [
+        "obj-single-bss"
+      ],
+      "gapIds": [
+        "gap-catalog"
+      ],
+      "changesIds": [
+        "app-dbss",
+        "de-product-offering",
+        "cap-product-catalog"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Unified catalogue",
+        "Brand tenant model",
+        "Migration factory tooling"
+      ]
+    },
+    {
+      "id": "wp-tele2-migration",
+      "name": "Tele2 base migration & Tele2 BSS switch-off",
+      "description": "Migrate former Tele2 mobile customers in waves and decommission the Tele2 stack and Solaris estate.",
+      "programme": "One Stack",
+      "status": "approved",
+      "start": "2027-03",
+      "end": "2027-12",
+      "budgetBand": "L",
+      "sponsorId": "sh-cdio",
+      "objectiveIds": [
+        "obj-single-bss",
+        "obj-fewer-apps"
+      ],
+      "gapIds": [
+        "gap-three-bss"
+      ],
+      "changesIds": [
+        "app-tele2-bss",
+        "app-dbss",
+        "tech-solaris",
+        "tech-webmethods"
+      ],
+      "dependsOnIds": [
+        "wp-bss-foundation"
+      ],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Migration waves 1-4",
+        "Decommissioning certificate"
+      ]
+    },
+    {
+      "id": "wp-tmo-migration",
+      "name": "T-Mobile base migration",
+      "description": "Migrate postpaid and prepaid T-Mobile customers and retire the T-Mobile BSS.",
+      "programme": "One Stack",
+      "status": "proposed",
+      "start": "2027-10",
+      "end": "2028-10",
+      "budgetBand": "XL",
+      "sponsorId": "sh-cdio",
+      "objectiveIds": [
+        "obj-single-bss",
+        "obj-fewer-apps",
+        "obj-run-cost"
+      ],
+      "gapIds": [
+        "gap-three-bss"
+      ],
+      "changesIds": [
+        "app-tmo-bss",
+        "app-dbss",
+        "tech-amdocs"
+      ],
+      "dependsOnIds": [
+        "wp-tele2-migration",
+        "wp-billing-convergence"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Migration waves 5-12",
+        "Legacy archive"
+      ]
+    },
+    {
+      "id": "wp-fixed-migration",
+      "name": "Thuis fixed base migration",
+      "description": "Move legacy home internet and TV customers to Digital BSS and the wholesale gateway.",
+      "programme": "One Stack",
+      "status": "proposed",
+      "start": "2028-01",
+      "end": "2028-12",
+      "budgetBand": "L",
+      "sponsorId": "sh-consumer-director",
+      "objectiveIds": [
+        "obj-single-bss",
+        "obj-converged"
+      ],
+      "gapIds": [
+        "gap-three-bss"
+      ],
+      "changesIds": [
+        "app-fixed-bss",
+        "app-dbss",
+        "app-legacy-inventory"
+      ],
+      "dependsOnIds": [
+        "wp-bss-foundation",
+        "wp-wholesale-automation"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Fixed migration waves",
+        "Inventory reconciliation"
+      ]
+    },
+    {
+      "id": "wp-billing-convergence",
+      "name": "Convergent billing & household invoice",
+      "description": "Introduce one invoice per household across mobile, home and TV.",
+      "programme": "One Stack",
+      "status": "approved",
+      "start": "2027-06",
+      "end": "2028-06",
+      "budgetBand": "L",
+      "sponsorId": "sh-cfo",
+      "objectiveIds": [
+        "obj-converged",
+        "obj-single-bss"
+      ],
+      "gapIds": [
+        "gap-convergent-bill"
+      ],
+      "changesIds": [
+        "app-billing",
+        "de-invoice",
+        "de-household",
+        "cap-invoicing"
+      ],
+      "dependsOnIds": [
+        "wp-bss-foundation"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Convergent bill design",
+        "Household discount engine"
+      ]
+    },
+    {
+      "id": "wp-value-brands",
+      "name": "Ben & Simpel as brand tenants",
+      "description": "Re-platform the value brands on Digital BSS and the composable storefront.",
+      "programme": "One Stack",
+      "status": "proposed",
+      "start": "2029-01",
+      "end": "2029-09",
+      "budgetBand": "L",
+      "sponsorId": "sh-consumer-director",
+      "objectiveIds": [
+        "obj-single-bss",
+        "obj-fewer-apps"
+      ],
+      "gapIds": [
+        "gap-three-bss"
+      ],
+      "changesIds": [
+        "app-value-bss",
+        "app-value-web",
+        "app-storefront"
+      ],
+      "dependsOnIds": [
+        "wp-tmo-migration",
+        "wp-storefront"
+      ],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "Brand tenants",
+        "Value-brand storefronts"
+      ]
+    },
+    {
+      "id": "wp-storefront",
+      "name": "Composable storefront",
+      "description": "Build a shared headless storefront and self-service front end themed per brand.",
+      "programme": "One Stack",
+      "status": "approved",
+      "start": "2027-09",
+      "end": "2028-09",
+      "budgetBand": "M",
+      "sponsorId": "sh-consumer-director",
+      "objectiveIds": [
+        "obj-digital-share",
+        "obj-fewer-apps"
+      ],
+      "gapIds": [
+        "gap-catalog"
+      ],
+      "changesIds": [
+        "app-storefront",
+        "app-sitecore",
+        "cap-online-sales"
+      ],
+      "dependsOnIds": [
+        "wp-bss-foundation"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Storefront platform",
+        "Design system"
+      ]
+    },
+    {
+      "id": "wp-serviceability-hub",
+      "name": "Serviceability hub for all networks",
+      "description": "One address answer across ODF, DELTA Fiber, KPN, Glaspoort and 5G FWA coverage.",
+      "programme": "Fibre & Home",
+      "status": "in-progress",
+      "start": "2027-01",
+      "end": "2027-06",
+      "budgetBand": "M",
+      "sponsorId": "sh-consumer-director",
+      "objectiveIds": [
+        "obj-fixed-activation",
+        "obj-converged"
+      ],
+      "gapIds": [
+        "gap-serviceability"
+      ],
+      "changesIds": [
+        "app-serviceability",
+        "de-address",
+        "cap-serviceability"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Coverage ingestion",
+        "Address API"
+      ]
+    },
+    {
+      "id": "wp-wholesale-automation",
+      "name": "Automated wholesale ordering & appointments",
+      "description": "Straight-through ordering, appointment and fault handling with fibre partners.",
+      "programme": "Fibre & Home",
+      "status": "approved",
+      "start": "2027-04",
+      "end": "2028-03",
+      "budgetBand": "M",
+      "sponsorId": "sh-consumer-director",
+      "objectiveIds": [
+        "obj-fixed-activation"
+      ],
+      "gapIds": [
+        "gap-wholesale-auto"
+      ],
+      "changesIds": [
+        "app-wholesale-gateway",
+        "de-wholesale-order",
+        "cap-wholesale-access"
+      ],
+      "dependsOnIds": [
+        "wp-serviceability-hub",
+        "wp-integration"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Partner API adapters",
+        "Fallout dashboard"
+      ]
+    },
+    {
+      "id": "wp-fwa-zero-touch",
+      "name": "Klik&Klaar zero-touch activation",
+      "description": "Self-installed FWA routers activate automatically after delivery.",
+      "programme": "Fibre & Home",
+      "status": "approved",
+      "start": "2027-06",
+      "end": "2028-03",
+      "budgetBand": "M",
+      "sponsorId": "sh-ctio",
+      "objectiveIds": [
+        "obj-fixed-activation",
+        "obj-digital-share"
+      ],
+      "gapIds": [
+        "gap-fwa-touch"
+      ],
+      "changesIds": [
+        "app-acs",
+        "app-orchestrator",
+        "cap-fwa-activation"
+      ],
+      "dependsOnIds": [
+        "wp-serviceability-hub"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Activation flow",
+        "Router telemetry"
+      ]
+    },
+    {
+      "id": "wp-tv-next",
+      "name": "App-first TV & partner entitlements",
+      "description": "Replace Mediabox-centric entitlements with app-first TV and partner bundles.",
+      "programme": "Fibre & Home",
+      "status": "proposed",
+      "start": "2028-04",
+      "end": "2029-03",
+      "budgetBand": "M",
+      "sponsorId": "sh-consumer-director",
+      "objectiveIds": [
+        "obj-converged"
+      ],
+      "gapIds": [
+        "gap-tv"
+      ],
+      "changesIds": [
+        "app-tv-platform",
+        "cap-content-partners"
+      ],
+      "dependsOnIds": [
+        "wp-billing-convergence"
+      ],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "Entitlement service",
+        "Partner bundle APIs"
+      ]
+    },
+    {
+      "id": "wp-genesys",
+      "name": "Contact centre consolidation on Genesys",
+      "description": "Move remaining outsourced care to Genesys Cloud and switch off Avaya.",
+      "programme": "Digital Care",
+      "status": "in-progress",
+      "start": "2027-01",
+      "end": "2027-09",
+      "budgetBand": "M",
+      "sponsorId": "sh-cdio",
+      "objectiveIds": [
+        "obj-tnps",
+        "obj-fewer-apps"
+      ],
+      "gapIds": [
+        "gap-contact-centre"
+      ],
+      "changesIds": [
+        "app-avaya",
+        "app-genesys",
+        "tech-avaya"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Partner site cut-overs",
+        "Avaya decommissioning"
+      ]
+    },
+    {
+      "id": "wp-unified-case",
+      "name": "Unified case & knowledge",
+      "description": "One case and knowledge model on ServiceNow for consumer and business care.",
+      "programme": "Digital Care",
+      "status": "approved",
+      "start": "2027-03",
+      "end": "2027-12",
+      "budgetBand": "M",
+      "sponsorId": "sh-consumer-director",
+      "objectiveIds": [
+        "obj-fcr"
+      ],
+      "gapIds": [
+        "gap-ai-service"
+      ],
+      "changesIds": [
+        "app-servicenow-csm",
+        "de-case",
+        "de-knowledge-article",
+        "cap-case-mgmt"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Case model",
+        "Knowledge migration"
+      ]
+    },
+    {
+      "id": "wp-virtual-agent",
+      "name": "AI virtual agent & agent assist",
+      "description": "Generative-AI self-service, agent assist and summaries through the governed LLM gateway.",
+      "programme": "Digital Care",
+      "status": "approved",
+      "start": "2027-06",
+      "end": "2028-06",
+      "budgetBand": "M",
+      "sponsorId": "sh-consumer-director",
+      "objectiveIds": [
+        "obj-digital-share",
+        "obj-fcr",
+        "obj-tnps"
+      ],
+      "gapIds": [
+        "gap-ai-service"
+      ],
+      "changesIds": [
+        "app-virtual-agent",
+        "app-ml-platform",
+        "cap-knowledge",
+        "cap-self-service"
+      ],
+      "dependsOnIds": [
+        "wp-genesys",
+        "wp-unified-case",
+        "wp-data-platform"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Virtual agent",
+        "Agent assist",
+        "AI evaluation harness"
+      ]
+    },
+    {
+      "id": "wp-proactive-care",
+      "name": "Proactive care & AIOps",
+      "description": "Correlate network incidents with impacted customers and notify proactively.",
+      "programme": "Digital Care",
+      "status": "proposed",
+      "start": "2028-01",
+      "end": "2028-12",
+      "budgetBand": "M",
+      "sponsorId": "sh-ctio",
+      "objectiveIds": [
+        "obj-mttr",
+        "obj-tnps"
+      ],
+      "gapIds": [
+        "gap-proactive"
+      ],
+      "changesIds": [
+        "app-assurance",
+        "app-notification-hub",
+        "cap-network-assurance",
+        "cap-notifications"
+      ],
+      "dependsOnIds": [
+        "wp-unified-case"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Impact correlation",
+        "Proactive messaging"
+      ]
+    },
+    {
+      "id": "wp-b2b-portal",
+      "name": "Business fleet self-service",
+      "description": "Full fleet, user and cost-centre self-service with APIs for business admins.",
+      "programme": "Business & IoT",
+      "status": "approved",
+      "start": "2027-04",
+      "end": "2028-02",
+      "budgetBand": "M",
+      "sponsorId": "sh-business-director",
+      "objectiveIds": [
+        "obj-digital-share",
+        "obj-b2b-onboarding"
+      ],
+      "gapIds": [
+        "gap-b2b-self-service"
+      ],
+      "changesIds": [
+        "app-business-portal",
+        "cap-business-admin"
+      ],
+      "dependsOnIds": [
+        "wp-bss-foundation",
+        "wp-ciam"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Fleet management",
+        "Business APIs"
+      ]
+    },
+    {
+      "id": "wp-b2b-delivery",
+      "name": "Enterprise site delivery orchestration",
+      "description": "Orchestrate multi-site delivery and publish SLA performance to customers.",
+      "programme": "Business & IoT",
+      "status": "proposed",
+      "start": "2028-01",
+      "end": "2029-03",
+      "budgetBand": "L",
+      "sponsorId": "sh-business-director",
+      "objectiveIds": [
+        "obj-b2b-onboarding"
+      ],
+      "gapIds": [
+        "gap-b2b-delivery"
+      ],
+      "changesIds": [
+        "app-sdwan",
+        "app-sla-reporting",
+        "cap-managed-network",
+        "cap-sla-management"
+      ],
+      "dependsOnIds": [
+        "wp-wholesale-automation"
+      ],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "Site delivery tracker",
+        "SLA portal"
+      ]
+    },
+    {
+      "id": "wp-iot-scale",
+      "name": "IoT scale-out & 5G slicing",
+      "description": "Bulk eSIM provisioning, pooled billing and slice-based business offers.",
+      "programme": "Business & IoT",
+      "status": "proposed",
+      "start": "2028-03",
+      "end": "2029-06",
+      "budgetBand": "M",
+      "sponsorId": "sh-business-director",
+      "objectiveIds": [
+        "obj-iot-connections"
+      ],
+      "gapIds": [
+        "gap-iot-scale"
+      ],
+      "changesIds": [
+        "app-iot-platform",
+        "app-orchestrator",
+        "cap-iot-connectivity",
+        "cap-network-slicing"
+      ],
+      "dependsOnIds": [
+        "wp-integration"
+      ],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "SGP.32 provisioning",
+        "Slice catalogue"
+      ]
+    },
+    {
+      "id": "wp-cloud-landing",
+      "name": "Cloud landing zone & DC exit wave 1",
+      "description": "Build the AWS landing zone and move the first 60 workloads.",
+      "programme": "Run Better",
+      "status": "in-progress",
+      "start": "2027-01",
+      "end": "2027-12",
+      "budgetBand": "L",
+      "sponsorId": "sh-cdio",
+      "objectiveIds": [
+        "obj-cloud-share",
+        "obj-run-cost"
+      ],
+      "gapIds": [
+        "gap-dc-exit"
+      ],
+      "changesIds": [
+        "tech-aws",
+        "tech-eks",
+        "tech-private-cloud"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Landing zone",
+        "Wave 1 migrations"
+      ]
+    },
+    {
+      "id": "wp-dc-exit",
+      "name": "DC exit wave 2 & Oracle/WebLogic reduction",
+      "description": "Move remaining non-network workloads and shrink Oracle and WebLogic.",
+      "programme": "Run Better",
+      "status": "proposed",
+      "start": "2028-01",
+      "end": "2029-06",
+      "budgetBand": "L",
+      "sponsorId": "sh-cdio",
+      "objectiveIds": [
+        "obj-cloud-share",
+        "obj-run-cost",
+        "obj-fewer-apps"
+      ],
+      "gapIds": [
+        "gap-dc-exit"
+      ],
+      "changesIds": [
+        "tech-dc-onprem",
+        "tech-weblogic",
+        "tech-oracle-db",
+        "tech-private-cloud"
+      ],
+      "dependsOnIds": [
+        "wp-cloud-landing",
+        "wp-tmo-migration"
+      ],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "Wave 2-4 migrations",
+        "Data-centre consolidation"
+      ]
+    },
+    {
+      "id": "wp-data-platform",
+      "name": "Snowflake platform & Teradata exit",
+      "description": "Complete the data platform, move reports and campaigns, and switch off Teradata.",
+      "programme": "Run Better",
+      "status": "in-progress",
+      "start": "2027-01",
+      "end": "2027-12",
+      "budgetBand": "L",
+      "sponsorId": "sh-data-officer",
+      "objectiveIds": [
+        "obj-cloud-share",
+        "obj-fewer-apps"
+      ],
+      "gapIds": [
+        "gap-edw"
+      ],
+      "changesIds": [
+        "app-data-platform",
+        "app-edw",
+        "app-cdp",
+        "app-campaign-legacy"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Data products per subject area",
+        "Teradata decommissioning"
+      ]
+    },
+    {
+      "id": "wp-erp",
+      "name": "SAP S/4HANA finance transformation",
+      "description": "Replace SAP ECC with S/4HANA on RISE.",
+      "programme": "Run Better",
+      "status": "approved",
+      "start": "2027-01",
+      "end": "2028-09",
+      "budgetBand": "XL",
+      "sponsorId": "sh-cfo",
+      "objectiveIds": [
+        "obj-run-cost"
+      ],
+      "gapIds": [
+        "gap-erp"
+      ],
+      "changesIds": [
+        "app-sap-ecc",
+        "app-sap-s4",
+        "de-ledger"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "S/4HANA finance",
+        "New chart of accounts"
+      ]
+    },
+    {
+      "id": "wp-nis2",
+      "name": "NIS2 & zero-trust security",
+      "description": "Close NIS2 control gaps: incident reporting, supplier security, PAM and ZTNA.",
+      "programme": "Run Better",
+      "status": "in-progress",
+      "start": "2027-01",
+      "end": "2027-12",
+      "budgetBand": "M",
+      "sponsorId": "sh-ciso",
+      "objectiveIds": [
+        "obj-nis2",
+        "obj-mttr"
+      ],
+      "gapIds": [
+        "gap-nis2"
+      ],
+      "changesIds": [
+        "app-soc",
+        "app-iga",
+        "tech-zscaler",
+        "tech-qradar",
+        "cap-security-mgmt"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "24h incident reporting",
+        "PAM rollout",
+        "ZTNA for partners"
+      ]
+    },
+    {
+      "id": "wp-integration",
+      "name": "API & event backbone; ESB exit",
+      "description": "Move flows from TIBCO and webMethods to the API gateway and Kafka using TM Forum APIs.",
+      "programme": "Run Better",
+      "status": "approved",
+      "start": "2027-03",
+      "end": "2028-12",
+      "budgetBand": "L",
+      "sponsorId": "sh-cdio",
+      "objectiveIds": [
+        "obj-run-cost",
+        "obj-fewer-apps"
+      ],
+      "gapIds": [
+        "gap-esb"
+      ],
+      "changesIds": [
+        "tech-tibco",
+        "tech-webmethods",
+        "tech-kafka",
+        "tech-apigee"
+      ],
+      "dependsOnIds": [
+        "wp-cloud-landing"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Interface migration factory",
+        "ESB decommissioning"
+      ]
+    },
+    {
+      "id": "wp-ciam",
+      "name": "One customer identity",
+      "description": "One CIAM for Odido, Ben, Simpel and business users with delegation.",
+      "programme": "Run Better",
+      "status": "approved",
+      "start": "2027-04",
+      "end": "2028-03",
+      "budgetBand": "M",
+      "sponsorId": "sh-ciso",
+      "objectiveIds": [
+        "obj-digital-share",
+        "obj-nis2"
+      ],
+      "gapIds": [
+        "gap-identity"
+      ],
+      "changesIds": [
+        "app-ciam",
+        "de-digital-identity",
+        "cap-identity"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Identity migration",
+        "Delegation model"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "valueStreams": [
+    {
+      "id": "vs-acquire-mobile",
+      "name": "Acquire a mobile customer",
+      "description": "From interest in a plan to a ported number, a working SIM and a correct first bill.",
+      "trigger": "A consumer compares mobile plans or receives an offer.",
+      "valueProposition": "Switch to Odido in minutes, keep your number and trust your first bill.",
+      "stakeholderIds": [
+        "sh-consumers"
+      ],
+      "stages": [
+        {
+          "id": "discover",
+          "name": "Discover & choose",
+          "description": "Find a plan and device that fit.",
+          "capabilityIds": [
+            "cap-campaigns",
+            "cap-product-catalog",
+            "cap-online-sales"
+          ]
+        },
+        {
+          "id": "configure",
+          "name": "Configure & price",
+          "description": "Combine plan, device and convergence benefits.",
+          "capabilityIds": [
+            "cap-cpq",
+            "cap-pricing"
+          ]
+        },
+        {
+          "id": "identify",
+          "name": "Identify & contract",
+          "description": "Verify identity, credit check and sign.",
+          "capabilityIds": [
+            "cap-identity",
+            "cap-party-mgmt",
+            "cap-consent"
+          ]
+        },
+        {
+          "id": "activate",
+          "name": "Port & activate",
+          "description": "Deliver SIM or eSIM and port the number.",
+          "capabilityIds": [
+            "cap-number-porting",
+            "cap-sim-lifecycle",
+            "cap-order-orchestration"
+          ],
+          "entryCriteria": "Signed order",
+          "exitCriteria": "Service live"
+        },
+        {
+          "id": "first-bill",
+          "name": "First bill",
+          "description": "Charge and bill correctly from day one.",
+          "capabilityIds": [
+            "cap-charging",
+            "cap-invoicing"
+          ]
+        },
+        {
+          "id": "onboard",
+          "name": "Onboard",
+          "description": "Welcome, app activation and usage tips.",
+          "capabilityIds": [
+            "cap-notifications",
+            "cap-self-service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-connect-home",
+      "name": "Connect a home",
+      "description": "From address check to working internet and TV on partner fibre or 5G FWA.",
+      "trigger": "A household checks availability at an address.",
+      "valueProposition": "Know what you can get at your address and be online on the promised day.",
+      "stakeholderIds": [
+        "sh-consumers",
+        "sh-partners"
+      ],
+      "stages": [
+        {
+          "id": "check-address",
+          "name": "Check address",
+          "description": "Qualify fibre, copper and FWA options.",
+          "capabilityIds": [
+            "cap-serviceability",
+            "cap-wholesale-access"
+          ]
+        },
+        {
+          "id": "order",
+          "name": "Order",
+          "description": "Choose bundle and installation slot.",
+          "capabilityIds": [
+            "cap-online-sales",
+            "cap-cpq",
+            "cap-order-orchestration"
+          ]
+        },
+        {
+          "id": "wholesale-order",
+          "name": "Order access",
+          "description": "Place and track the wholesale line order.",
+          "capabilityIds": [
+            "cap-fixed-provisioning",
+            "cap-wholesale-access"
+          ]
+        },
+        {
+          "id": "install",
+          "name": "Install",
+          "description": "Ship router and complete installation.",
+          "capabilityIds": [
+            "cap-installation",
+            "cap-field-service",
+            "cap-fwa-activation"
+          ]
+        },
+        {
+          "id": "activate-tv",
+          "name": "Activate services",
+          "description": "Activate internet, TV and content entitlements.",
+          "capabilityIds": [
+            "cap-content-partners",
+            "cap-service-orchestration"
+          ]
+        },
+        {
+          "id": "first-bill-home",
+          "name": "First bill",
+          "description": "Bill the bundle with convergence discount.",
+          "capabilityIds": [
+            "cap-invoicing",
+            "cap-pricing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-resolve-issue",
+      "name": "Resolve a service issue",
+      "description": "From detecting a problem to a confirmed fix and learning.",
+      "trigger": "A fault is detected by the network or reported by a customer.",
+      "valueProposition": "Problems are fixed quickly, ideally before you notice.",
+      "stakeholderIds": [
+        "sh-consumers",
+        "sh-business-customers",
+        "sh-frontline"
+      ],
+      "stages": [
+        {
+          "id": "detect",
+          "name": "Detect",
+          "description": "Correlate network and service signals.",
+          "capabilityIds": [
+            "cap-network-assurance",
+            "cap-inventory"
+          ]
+        },
+        {
+          "id": "inform",
+          "name": "Inform",
+          "description": "Proactively notify impacted customers.",
+          "capabilityIds": [
+            "cap-notifications"
+          ]
+        },
+        {
+          "id": "contact",
+          "name": "Contact",
+          "description": "Customer reaches out in app, chat or phone.",
+          "capabilityIds": [
+            "cap-self-service",
+            "cap-case-mgmt"
+          ]
+        },
+        {
+          "id": "diagnose",
+          "name": "Diagnose",
+          "description": "Guided diagnosis with knowledge and service data.",
+          "capabilityIds": [
+            "cap-knowledge",
+            "cap-inventory"
+          ]
+        },
+        {
+          "id": "fix",
+          "name": "Fix",
+          "description": "Remote fix, re-provisioning or field visit.",
+          "capabilityIds": [
+            "cap-service-orchestration",
+            "cap-field-service"
+          ]
+        },
+        {
+          "id": "learn",
+          "name": "Confirm & learn",
+          "description": "Confirm resolution and analyse root causes.",
+          "capabilityIds": [
+            "cap-bi",
+            "cap-ai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-onboard-business",
+      "name": "Onboard a business customer",
+      "description": "From opportunity to all sites, lines and services live under SLA.",
+      "trigger": "A business requests a proposal or tender response.",
+      "valueProposition": "Predictable delivery of every site and line with transparent status.",
+      "stakeholderIds": [
+        "sh-business-customers"
+      ],
+      "stages": [
+        {
+          "id": "qualify",
+          "name": "Qualify",
+          "description": "Qualify the opportunity and requirements.",
+          "capabilityIds": [
+            "cap-lead-mgmt"
+          ]
+        },
+        {
+          "id": "propose",
+          "name": "Propose",
+          "description": "Design and quote the solution.",
+          "capabilityIds": [
+            "cap-cpq",
+            "cap-serviceability"
+          ]
+        },
+        {
+          "id": "contract",
+          "name": "Contract",
+          "description": "Set up account hierarchy and admins.",
+          "capabilityIds": [
+            "cap-party-mgmt",
+            "cap-business-admin"
+          ]
+        },
+        {
+          "id": "deliver-sites",
+          "name": "Deliver sites",
+          "description": "Deliver site connectivity and WAN.",
+          "capabilityIds": [
+            "cap-managed-network",
+            "cap-order-orchestration",
+            "cap-fixed-provisioning"
+          ]
+        },
+        {
+          "id": "activate-fleet",
+          "name": "Activate fleet",
+          "description": "Activate mobile lines and UC users.",
+          "capabilityIds": [
+            "cap-sim-lifecycle",
+            "cap-unified-comms"
+          ]
+        },
+        {
+          "id": "operate",
+          "name": "Operate under SLA",
+          "description": "Report SLAs and bill per cost centre.",
+          "capabilityIds": [
+            "cap-sla-management",
+            "cap-invoicing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-scale-iot",
+      "name": "Scale an IoT fleet",
+      "description": "From pilot to millions of connected devices with controlled cost.",
+      "trigger": "A device maker or integrator needs connectivity for a product.",
+      "valueProposition": "Connect and control devices at scale through APIs.",
+      "stakeholderIds": [
+        "sh-business-customers"
+      ],
+      "stages": [
+        {
+          "id": "design",
+          "name": "Design",
+          "description": "Select connectivity profile and plan.",
+          "capabilityIds": [
+            "cap-iot-connectivity",
+            "cap-cpq"
+          ]
+        },
+        {
+          "id": "provision",
+          "name": "Provision",
+          "description": "Provision SIMs and eSIM profiles in bulk.",
+          "capabilityIds": [
+            "cap-sim-lifecycle",
+            "cap-iot-connectivity"
+          ]
+        },
+        {
+          "id": "connect",
+          "name": "Connect & monitor",
+          "description": "Monitor device connectivity and slices.",
+          "capabilityIds": [
+            "cap-network-assurance",
+            "cap-network-slicing"
+          ]
+        },
+        {
+          "id": "bill-usage",
+          "name": "Bill usage",
+          "description": "Rate pooled usage and settle roaming.",
+          "capabilityIds": [
+            "cap-charging",
+            "cap-settlement"
+          ]
+        },
+        {
+          "id": "optimize",
+          "name": "Optimize",
+          "description": "Detect anomalies and optimize cost.",
+          "capabilityIds": [
+            "cap-ai",
+            "cap-revenue-assurance"
+          ]
+        }
+      ]
+    }
+  ]
+}

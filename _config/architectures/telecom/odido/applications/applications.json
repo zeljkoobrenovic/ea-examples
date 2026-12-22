@@ -1,0 +1,2303 @@
+{
+  "domains": [
+    {
+      "id": "dom-digital",
+      "name": "Digital Channels",
+      "description": "Web, app and portals for consumers and businesses.",
+      "applications": [
+        {
+          "id": "app-odido-web",
+          "name": "Odido.nl & Mijn Odido",
+          "description": "Public web shop and logged-in self-service for Odido consumers.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-consumer",
+          "capabilityIds": [
+            "cap-online-sales",
+            "cap-self-service"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-product-offering",
+              "access": "R"
+            },
+            {
+              "entityId": "de-customer-order",
+              "access": "C"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "R"
+            },
+            {
+              "entityId": "de-address",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-react",
+            "tech-nodejs",
+            "tech-eks",
+            "tech-redis",
+            "tech-contentful",
+            "tech-apigee",
+            "tech-argocd",
+            "tech-grafana"
+          ],
+          "users": "Millions of visits per month",
+          "costBand": "M"
+        },
+        {
+          "id": "app-odido-app",
+          "name": "Odido App",
+          "description": "Native iOS/Android app for usage, invoices, add-ons and support.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-consumer",
+          "capabilityIds": [
+            "cap-self-service",
+            "cap-notifications"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-subscription",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-balance",
+              "access": "R"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "R"
+            },
+            {
+              "entityId": "de-case",
+              "access": "CR"
+            }
+          ],
+          "technologyIds": [
+            "tech-mobile-native",
+            "tech-nodejs",
+            "tech-eks",
+            "tech-apigee"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-value-web",
+          "name": "Ben & Simpel Web Shops",
+          "description": "Separate web shops and self-service of the value brands, tightly coupled to their legacy stack.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "phasing-out",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-value-brands",
+          "capabilityIds": [
+            "cap-online-sales",
+            "cap-self-service"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer-order",
+              "access": "C"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-weblogic",
+            "tech-private-cloud"
+          ],
+          "retiredIn": "pl-target",
+          "costBand": "S"
+        },
+        {
+          "id": "app-storefront",
+          "name": "Composable Storefront Platform",
+          "description": "Shared headless commerce and self-service front-end, themed per brand.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 5,
+          "ownerId": "org-consumer",
+          "capabilityIds": [
+            "cap-online-sales",
+            "cap-self-service"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-product-offering",
+              "access": "R"
+            },
+            {
+              "entityId": "de-customer-order",
+              "access": "C"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "RU"
+            }
+          ],
+          "technologyIds": [
+            "tech-react",
+            "tech-nodejs",
+            "tech-eks",
+            "tech-redis",
+            "tech-contentful",
+            "tech-apigee",
+            "tech-otel"
+          ],
+          "introducedIn": "pl-t2",
+          "replacesIds": [
+            "app-value-web"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-business-portal",
+          "name": "Odido Business Portal",
+          "description": "Self-service for business admins: users, lines, orders and invoices per cost centre.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-business-sme",
+          "capabilityIds": [
+            "cap-business-admin",
+            "cap-self-service"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-business-org",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-contact",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-react",
+            "tech-java",
+            "tech-eks",
+            "tech-apigee"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-cms",
+          "name": "Headless CMS",
+          "description": "Content for web, app and storefront.",
+          "kind": "saas",
+          "vendor": "Contentful",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 5,
+          "ownerId": "org-marketing",
+          "capabilityIds": [
+            "cap-online-sales"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-product-offering",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-contentful"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-sitecore",
+          "name": "Legacy Web CMS",
+          "description": "Former T-Mobile web CMS still hosting business pages.",
+          "kind": "cots",
+          "vendor": "Sitecore",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "administrative",
+          "businessFit": 2,
+          "technicalFit": 2,
+          "ownerId": "org-marketing",
+          "capabilityIds": [
+            "cap-online-sales"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-sitecore",
+            "tech-dotnet",
+            "tech-private-cloud"
+          ],
+          "retiredIn": "pl-t1",
+          "costBand": "S"
+        }
+      ]
+    },
+    {
+      "id": "dom-sales",
+      "name": "Sales, Marketing & CRM",
+      "description": "Campaigns, retail, B2B CRM and quoting.",
+      "applications": [
+        {
+          "id": "app-salesforce",
+          "name": "B2B Sales Cloud",
+          "description": "B2B CRM for leads, opportunities, tenders and account plans.",
+          "kind": "saas",
+          "vendor": "Salesforce",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-business",
+          "capabilityIds": [
+            "cap-lead-mgmt",
+            "cap-cpq"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-business-org",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-quote",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-contact",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-salesforce"
+          ],
+          "users": "~700 sales users",
+          "costBand": "M"
+        },
+        {
+          "id": "app-b2b-cpq",
+          "name": "Enterprise CPQ",
+          "description": "Configuration and pricing of complex business solutions.",
+          "kind": "saas",
+          "vendor": "Salesforce",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-business",
+          "capabilityIds": [
+            "cap-cpq"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-quote",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-product-offering",
+              "access": "R"
+            },
+            {
+              "entityId": "de-price-plan",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-salesforce"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-retail-pos",
+          "name": "Retail Store POS & Sales Assist",
+          "description": "Store point of sale and assisted sales tablet app.",
+          "kind": "cots",
+          "vendor": "Retail POS vendor (unspecified)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-retail",
+          "capabilityIds": [
+            "cap-retail-sales"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer-order",
+              "access": "C"
+            },
+            {
+              "entityId": "de-device",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-payment",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-dotnet",
+            "tech-dc-onprem"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-cdp",
+          "name": "Customer Data Platform",
+          "description": "Real-time profiles and audiences for personalization.",
+          "kind": "saas",
+          "vendor": "Adobe",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-marketing",
+          "capabilityIds": [
+            "cap-campaigns",
+            "cap-retention"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer",
+              "access": "R"
+            },
+            {
+              "entityId": "de-consent",
+              "access": "R"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-aep",
+            "tech-snowflake"
+          ],
+          "introducedIn": "pl-t1",
+          "replacesIds": [
+            "app-campaign-legacy"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-campaign-legacy",
+          "name": "Campaign Manager",
+          "description": "Batch campaign management on the legacy data warehouse.",
+          "kind": "cots",
+          "vendor": "SAS",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "business-operational",
+          "businessFit": 2,
+          "technicalFit": 1,
+          "ownerId": "org-marketing",
+          "capabilityIds": [
+            "cap-campaigns"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer",
+              "access": "R"
+            },
+            {
+              "entityId": "de-consent",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-teradata",
+            "tech-dc-onprem"
+          ],
+          "retiredIn": "pl-t1",
+          "costBand": "S"
+        },
+        {
+          "id": "app-nba",
+          "name": "Next-Best-Action Engine",
+          "description": "Real-time decisioning for retention offers in all channels.",
+          "kind": "cots",
+          "vendor": "Pegasystems",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-marketing",
+          "capabilityIds": [
+            "cap-retention",
+            "cap-campaigns"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer",
+              "access": "R"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "R"
+            },
+            {
+              "entityId": "de-interaction",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-java",
+            "tech-openshift"
+          ],
+          "costBand": "M"
+        }
+      ]
+    },
+    {
+      "id": "dom-bss",
+      "name": "Core BSS",
+      "description": "Customer, product, order, charging and billing systems.",
+      "applications": [
+        {
+          "id": "app-dbss",
+          "name": "Digital BSS (Customer, Catalog & Order)",
+          "description": "Strategic BSS: party and account management, product catalogue, CPQ and order orchestration for all brands.",
+          "kind": "platform",
+          "vendor": "Netcracker",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-it",
+          "capabilityIds": [
+            "cap-party-mgmt",
+            "cap-product-catalog",
+            "cap-pricing",
+            "cap-order-orchestration",
+            "cap-cpq"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-account",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-household",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-business-org",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-contact",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-product-offering",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-product-spec",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-price-plan",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-customer-order",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-msisdn",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-netcracker",
+            "tech-eks",
+            "tech-postgres",
+            "tech-kafka"
+          ],
+          "users": "All brands; ~3,000 internal users",
+          "costBand": "XL",
+          "product": "Netcracker Digital BSS",
+          "notes": "Publicly announced as Odido's BSS consolidation platform (2024); module scope modelled here is illustrative."
+        },
+        {
+          "id": "app-billing",
+          "name": "Convergent Billing",
+          "description": "Convergent bill calculation and invoice production on the strategic BSS.",
+          "kind": "platform",
+          "vendor": "Netcracker",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-billing-ops",
+          "capabilityIds": [
+            "cap-invoicing"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-invoice",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-usage-record",
+              "access": "R"
+            },
+            {
+              "entityId": "de-account",
+              "access": "R"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-netcracker",
+            "tech-eks",
+            "tech-postgres"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-tmo-bss",
+          "name": "T-Mobile Legacy BSS",
+          "description": "Legacy CRM, order management and billing for the former T-Mobile postpaid and prepaid base.",
+          "kind": "cots",
+          "vendor": "Amdocs (modelled)",
+          "lifecycle": "phasing-out",
+          "time": "migrate",
+          "criticality": "mission-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-it",
+          "capabilityIds": [
+            "cap-party-mgmt",
+            "cap-invoicing",
+            "cap-order-orchestration"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-account",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-customer-order",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-oracle-db",
+            "tech-weblogic",
+            "tech-dc-onprem",
+            "tech-tibco",
+            "tech-amdocs",
+            "tech-splunk",
+            "tech-jenkins"
+          ],
+          "retiredIn": "pl-t2",
+          "users": "~3.5 million subscriptions at baseline (assumed)",
+          "costBand": "XL"
+        },
+        {
+          "id": "app-tele2-bss",
+          "name": "Tele2 Legacy BSS",
+          "description": "Former Tele2 mobile CRM and billing stack.",
+          "kind": "cots",
+          "vendor": "Oracle Siebel & Kenan (modelled)",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 1,
+          "ownerId": "org-it",
+          "capabilityIds": [
+            "cap-party-mgmt",
+            "cap-invoicing"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-account",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-oracle-db",
+            "tech-solaris",
+            "tech-webmethods",
+            "tech-dc-onprem"
+          ],
+          "retiredIn": "pl-t1",
+          "costBand": "L"
+        },
+        {
+          "id": "app-fixed-bss",
+          "name": "Thuis Fixed BSS",
+          "description": "Order handling and billing for legacy home internet and TV customers.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "phasing-out",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-it",
+          "capabilityIds": [
+            "cap-order-orchestration",
+            "cap-invoicing"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer-order",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-oracle-db",
+            "tech-weblogic",
+            "tech-private-cloud"
+          ],
+          "retiredIn": "pl-t2",
+          "costBand": "M"
+        },
+        {
+          "id": "app-value-bss",
+          "name": "Value Brands BSS",
+          "description": "Lightweight BSS behind Ben and Simpel.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-value-brands",
+          "capabilityIds": [
+            "cap-party-mgmt",
+            "cap-invoicing"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-postgres",
+            "tech-private-cloud"
+          ],
+          "retiredIn": "pl-target",
+          "costBand": "M"
+        },
+        {
+          "id": "app-ocs",
+          "name": "Online Charging System",
+          "description": "Real-time charging, balances and spend control for mobile and IoT.",
+          "kind": "cots",
+          "vendor": "Ericsson",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-it",
+          "capabilityIds": [
+            "cap-charging"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-usage-record",
+              "access": "CR"
+            },
+            {
+              "entityId": "de-balance",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-ericsson-charging",
+            "tech-dc-onprem"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-mediation",
+          "name": "Usage Mediation",
+          "description": "Collects and normalizes usage records from network elements.",
+          "kind": "cots",
+          "vendor": "Mediation vendor (unspecified)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "mission-critical",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-it",
+          "capabilityIds": [
+            "cap-charging"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-usage-record",
+              "access": "CR"
+            }
+          ],
+          "technologyIds": [
+            "tech-java",
+            "tech-dc-onprem",
+            "tech-kafka"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-serviceability",
+          "name": "Address Serviceability Hub",
+          "description": "Single address check across partner fibre, copper and FWA coverage.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-consumer-home",
+          "capabilityIds": [
+            "cap-serviceability"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-address",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-network-resource",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-java",
+            "tech-eks",
+            "tech-postgres",
+            "tech-apigee"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-porting",
+          "name": "Number Porting Gateway",
+          "description": "Exchanges port requests with the Dutch porting association.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-fulfilment",
+          "capabilityIds": [
+            "cap-number-porting"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-port-request",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-msisdn",
+              "access": "RU"
+            }
+          ],
+          "technologyIds": [
+            "tech-java",
+            "tech-openshift"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-esim",
+          "name": "eSIM Entitlement Server",
+          "description": "eSIM download, transfer and entitlement for devices and wearables.",
+          "kind": "cots",
+          "vendor": "Thales (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-consumer-mobile",
+          "capabilityIds": [
+            "cap-sim-lifecycle"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-sim",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-sm-dp",
+            "tech-hsm"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-sim-mgmt",
+          "name": "SIM Inventory & Logistics",
+          "description": "SIM stock, ICCID/IMSI allocation and SIM swaps.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "mission-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-consumer-mobile",
+          "capabilityIds": [
+            "cap-sim-lifecycle"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-sim",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-msisdn",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-java8",
+            "tech-oracle-db",
+            "tech-dc-onprem"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-device-catalog",
+          "name": "Device Catalog & Stock",
+          "description": "Device assortment, pricing input and stock positions.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-consumer-mobile",
+          "capabilityIds": [
+            "cap-device-portfolio"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-device",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-java",
+            "tech-postgres",
+            "tech-eks"
+          ],
+          "costBand": "S"
+        }
+      ]
+    },
+    {
+      "id": "dom-finance",
+      "name": "Finance, Billing Operations & Enterprise",
+      "description": "Payments, settlement, ERP, procurement and HR.",
+      "applications": [
+        {
+          "id": "app-payments",
+          "name": "Payment Hub",
+          "description": "Online, direct-debit and store payments.",
+          "kind": "saas",
+          "vendor": "Adyen (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 5,
+          "ownerId": "org-billing-ops",
+          "capabilityIds": [
+            "cap-payments"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-payment",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-apigee"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-collections",
+          "name": "Collections & Dunning",
+          "description": "Arrears management and collection strategies.",
+          "kind": "cots",
+          "vendor": "Collections vendor (unspecified)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-billing-ops",
+          "capabilityIds": [
+            "cap-payments"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-payment",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-account",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-oracle-db",
+            "tech-private-cloud"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-revenue-assurance",
+          "name": "Revenue Assurance & Fraud Management",
+          "description": "Reconciles order-to-cash and detects fraud patterns.",
+          "kind": "cots",
+          "vendor": "Subex (modelled)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-billing-ops",
+          "capabilityIds": [
+            "cap-revenue-assurance"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-usage-record",
+              "access": "R"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "R"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-oracle-db",
+            "tech-private-cloud"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-settlement",
+          "name": "Roaming & Interconnect Settlement",
+          "description": "TAP/RAP processing and partner settlement.",
+          "kind": "cots",
+          "vendor": "Clearing house (modelled)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-finance",
+          "capabilityIds": [
+            "cap-settlement"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-settlement",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-usage-record",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-sftp",
+            "tech-oracle-db"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-sap-ecc",
+          "name": "SAP ECC Finance",
+          "description": "Legacy ERP for finance and procurement postings.",
+          "kind": "cots",
+          "vendor": "SAP",
+          "lifecycle": "phasing-out",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-finance",
+          "capabilityIds": [
+            "cap-finance"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-ledger",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-supplier",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-sap-ecc",
+            "tech-dc-onprem",
+            "tech-tibco"
+          ],
+          "retiredIn": "pl-t2",
+          "costBand": "M"
+        },
+        {
+          "id": "app-sap-s4",
+          "name": "SAP S/4HANA Finance",
+          "description": "Target ERP on RISE private cloud.",
+          "kind": "cots",
+          "vendor": "SAP",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-finance",
+          "capabilityIds": [
+            "cap-finance"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-ledger",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-supplier",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-sap-s4",
+            "tech-kafka"
+          ],
+          "introducedIn": "pl-t2",
+          "replacesIds": [
+            "app-sap-ecc"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-coupa",
+          "name": "Procurement Suite",
+          "description": "Source-to-pay and supplier management.",
+          "kind": "saas",
+          "vendor": "Coupa",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "administrative",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-finance",
+          "capabilityIds": [
+            "cap-procurement"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-supplier",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-entra"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-workday",
+          "name": "HR Suite",
+          "description": "Core HR, recruiting and learning.",
+          "kind": "saas",
+          "vendor": "Workday",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "administrative",
+          "businessFit": 4,
+          "technicalFit": 5,
+          "ownerId": "org-people",
+          "capabilityIds": [
+            "cap-workforce"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-employee",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-entra"
+          ],
+          "costBand": "S"
+        }
+      ]
+    },
+    {
+      "id": "dom-service",
+      "name": "Customer Service",
+      "description": "Contact centre, case management, knowledge and field service.",
+      "applications": [
+        {
+          "id": "app-servicenow-csm",
+          "name": "Customer Service Management",
+          "description": "Cases, knowledge and complaint handling for consumer and business.",
+          "kind": "saas",
+          "vendor": "ServiceNow",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-care",
+          "capabilityIds": [
+            "cap-case-mgmt",
+            "cap-knowledge",
+            "cap-sla-management"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-case",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-knowledge-article",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-customer",
+              "access": "R"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-servicenow"
+          ],
+          "users": "~2,500 agents incl. partners",
+          "costBand": "M"
+        },
+        {
+          "id": "app-genesys",
+          "name": "Cloud Contact Centre",
+          "description": "Omnichannel routing, IVR, chat and telesales scripting.",
+          "kind": "saas",
+          "vendor": "Genesys",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 5,
+          "ownerId": "org-care",
+          "capabilityIds": [
+            "cap-case-mgmt",
+            "cap-telesales"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-interaction",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-customer",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-genesys"
+          ],
+          "introducedIn": "pl-baseline",
+          "replacesIds": [
+            "app-avaya"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-avaya",
+          "name": "Legacy Contact Centre",
+          "description": "On-premises ACD/IVR still used by part of the outsourced care.",
+          "kind": "cots",
+          "vendor": "Avaya",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "mission-critical",
+          "businessFit": 2,
+          "technicalFit": 1,
+          "ownerId": "org-care",
+          "capabilityIds": [
+            "cap-case-mgmt"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-interaction",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-avaya",
+            "tech-dc-onprem"
+          ],
+          "retiredIn": "pl-t1",
+          "costBand": "M"
+        },
+        {
+          "id": "app-virtual-agent",
+          "name": "AI Virtual Agent & Agent Assist",
+          "description": "Generative-AI chat and voice assistant, plus agent assist and summaries.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-care",
+          "capabilityIds": [
+            "cap-knowledge",
+            "cap-self-service"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-knowledge-article",
+              "access": "R"
+            },
+            {
+              "entityId": "de-interaction",
+              "access": "CR"
+            },
+            {
+              "entityId": "de-case",
+              "access": "CR"
+            }
+          ],
+          "technologyIds": [
+            "tech-llm-gateway",
+            "tech-eks",
+            "tech-genesys"
+          ],
+          "introducedIn": "pl-t1",
+          "costBand": "M"
+        },
+        {
+          "id": "app-notification-hub",
+          "name": "Customer Notification Hub",
+          "description": "Templated SMS, e-mail and push with preference checks.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-care",
+          "capabilityIds": [
+            "cap-notifications"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-notification",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-consent",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-kafka",
+            "tech-eks",
+            "tech-nodejs"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-field-service",
+          "name": "Field Service & Appointments",
+          "description": "Appointment booking, dispatch and installer apps.",
+          "kind": "saas",
+          "vendor": "ServiceNow",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-fulfilment",
+          "capabilityIds": [
+            "cap-field-service",
+            "cap-installation"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-appointment",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-work-order",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-servicenow"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-logistics",
+          "name": "Logistics Partner Portal",
+          "description": "Shipment of SIMs, routers and devices via the 3PL.",
+          "kind": "saas",
+          "vendor": "3PL partner",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-fulfilment",
+          "capabilityIds": [
+            "cap-installation"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-device",
+              "access": "R"
+            },
+            {
+              "entityId": "de-customer-order",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-sftp"
+          ],
+          "costBand": "S"
+        }
+      ]
+    },
+    {
+      "id": "dom-oss",
+      "name": "Network OSS & Service Platforms",
+      "description": "Inventory, orchestration, assurance and partner access.",
+      "applications": [
+        {
+          "id": "app-oss-inventory",
+          "name": "Service & Resource Inventory",
+          "description": "Strategic inventory of customer-facing services and network resources.",
+          "kind": "platform",
+          "vendor": "Netcracker",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-network",
+          "capabilityIds": [
+            "cap-inventory"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-service-instance",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-network-resource",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-netcracker",
+            "tech-openshift",
+            "tech-postgres"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-legacy-inventory",
+          "name": "Legacy Network Inventory",
+          "description": "Inventory inherited from Tele2 fixed operations.",
+          "kind": "cots",
+          "vendor": "Granite (modelled)",
+          "lifecycle": "phasing-out",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 2,
+          "ownerId": "org-network",
+          "capabilityIds": [
+            "cap-inventory"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-network-resource",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-oracle-db",
+            "tech-dc-onprem"
+          ],
+          "retiredIn": "pl-t2",
+          "costBand": "S"
+        },
+        {
+          "id": "app-orchestrator",
+          "name": "Network Service Orchestrator",
+          "description": "Model-driven activation of FWA, business VPN and 5G slices.",
+          "kind": "cots",
+          "vendor": "Cisco (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-network",
+          "capabilityIds": [
+            "cap-service-orchestration",
+            "cap-network-slicing",
+            "cap-fwa-activation"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-service-instance",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-network-resource",
+              "access": "RU"
+            }
+          ],
+          "technologyIds": [
+            "tech-nso",
+            "tech-openshift",
+            "tech-kafka"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-netmgmt",
+          "name": "Network Element Management",
+          "description": "Vendor element managers for RAN, core and transport.",
+          "kind": "cots",
+          "vendor": "Ericsson / Nokia",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "mission-critical",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-network",
+          "capabilityIds": [
+            "cap-network-assurance"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-network-kpi",
+              "access": "CR"
+            },
+            {
+              "entityId": "de-alarm",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-ran",
+            "tech-5g-core",
+            "tech-dc-onprem"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-assurance",
+          "name": "Service Assurance & AIOps",
+          "description": "Alarm correlation, service impact and incident management.",
+          "kind": "saas",
+          "vendor": "ServiceNow",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-network",
+          "capabilityIds": [
+            "cap-network-assurance"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-alarm",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-network-kpi",
+              "access": "R"
+            },
+            {
+              "entityId": "de-service-instance",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-servicenow",
+            "tech-dynatrace",
+            "tech-kafka"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-planning",
+          "name": "Network Planning & Rollout",
+          "description": "Radio planning, capacity and site rollout tracking.",
+          "kind": "cots",
+          "vendor": "Planning tool vendor",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-network",
+          "capabilityIds": [
+            "cap-network-planning"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-network-resource",
+              "access": "R"
+            },
+            {
+              "entityId": "de-network-kpi",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-private-cloud"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-wholesale-gateway",
+          "name": "Wholesale Access Gateway",
+          "description": "Ordering, appointment and fault APIs towards ODF, DELTA Fiber, KPN and Glaspoort.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-wholesale",
+          "capabilityIds": [
+            "cap-wholesale-access",
+            "cap-fixed-provisioning"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-wholesale-order",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-address",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-java",
+            "tech-eks",
+            "tech-apigee",
+            "tech-kafka",
+            "tech-camunda"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-acs",
+          "name": "CPE Management",
+          "description": "TR-069/USP management of routers and FWA modems.",
+          "kind": "cots",
+          "vendor": "Axiros (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-consumer-home",
+          "capabilityIds": [
+            "cap-fwa-activation",
+            "cap-fixed-provisioning"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-cpe",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-acs",
+            "tech-fwa-cpe",
+            "tech-openshift"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-tv-platform",
+          "name": "TV Platform & Entitlements",
+          "description": "Mediabox and app-based TV, channels and content entitlements.",
+          "kind": "cots",
+          "vendor": "TV platform vendor",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-consumer-home",
+          "capabilityIds": [
+            "cap-content-partners"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-subscription",
+              "access": "R"
+            },
+            {
+              "entityId": "de-cpe",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-private-cloud",
+            "tech-oracle-db"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-lawful-intercept",
+          "name": "Lawful Interception Management",
+          "description": "Administration and mediation of legally ordered interceptions.",
+          "kind": "cots",
+          "vendor": "LI vendor",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-legal",
+          "capabilityIds": [
+            "cap-regulatory"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-intercept-warrant",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-dc-onprem",
+            "tech-hsm"
+          ],
+          "costBand": "S"
+        }
+      ]
+    },
+    {
+      "id": "dom-b2b",
+      "name": "Business & IoT",
+      "description": "Managed networks, UC and IoT platforms.",
+      "applications": [
+        {
+          "id": "app-sdwan",
+          "name": "SD-WAN & Cloud Connect Orchestrator",
+          "description": "Design, deployment and monitoring of managed business networks.",
+          "kind": "cots",
+          "vendor": "SD-WAN vendor",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-business-enterprise",
+          "capabilityIds": [
+            "cap-managed-network"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-service-instance",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-network-resource",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-nso",
+            "tech-openshift"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-uc",
+          "name": "Unified Communications Platform",
+          "description": "Business calling, mobile-fixed integration and Teams Operator Connect.",
+          "kind": "saas",
+          "vendor": "UC vendor",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 4,
+          "ownerId": "org-business-enterprise",
+          "capabilityIds": [
+            "cap-unified-comms"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-msisdn",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-m365"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-iot-platform",
+          "name": "IoT Connectivity Management Platform",
+          "description": "Fleet portal and APIs for IoT SIMs, policies and usage.",
+          "kind": "saas",
+          "vendor": "Ericsson (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-iot",
+          "capabilityIds": [
+            "cap-iot-connectivity"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-iot-device",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-sim",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-usage-record",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-apigee",
+            "tech-5g-core"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-sla-reporting",
+          "name": "Enterprise SLA Reporting",
+          "description": "SLA dashboards and monthly service reviews.",
+          "kind": "custom",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-business-enterprise",
+          "capabilityIds": [
+            "cap-sla-management"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-case",
+              "access": "R"
+            },
+            {
+              "entityId": "de-alarm",
+              "access": "R"
+            },
+            {
+              "entityId": "de-service-instance",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-powerbi",
+            "tech-snowflake"
+          ],
+          "costBand": "S"
+        }
+      ]
+    },
+    {
+      "id": "dom-data",
+      "name": "Data & Analytics",
+      "description": "Data platforms, MDM, BI and AI.",
+      "applications": [
+        {
+          "id": "app-data-platform",
+          "name": "Enterprise Data Platform",
+          "description": "Lakehouse for analytics, regulatory reporting and ML features.",
+          "kind": "platform",
+          "vendor": "Snowflake",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 5,
+          "ownerId": "org-data-office",
+          "capabilityIds": [
+            "cap-bi",
+            "cap-ai"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer",
+              "access": "R"
+            },
+            {
+              "entityId": "de-subscription",
+              "access": "R"
+            },
+            {
+              "entityId": "de-usage-record",
+              "access": "R"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "R"
+            },
+            {
+              "entityId": "de-case",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-snowflake",
+            "tech-aws",
+            "tech-kafka"
+          ],
+          "replacesIds": [
+            "app-edw"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-edw",
+          "name": "Legacy Enterprise Data Warehouse",
+          "description": "On-premises warehouse feeding legacy reports and campaigns.",
+          "kind": "cots",
+          "vendor": "Teradata",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "business-operational",
+          "businessFit": 2,
+          "technicalFit": 1,
+          "ownerId": "org-data-office",
+          "capabilityIds": [
+            "cap-bi"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer",
+              "access": "R"
+            },
+            {
+              "entityId": "de-usage-record",
+              "access": "R"
+            },
+            {
+              "entityId": "de-invoice",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-teradata",
+            "tech-dc-onprem"
+          ],
+          "retiredIn": "pl-t1",
+          "costBand": "M"
+        },
+        {
+          "id": "app-mdm",
+          "name": "Customer & Product MDM",
+          "description": "Identity matching across brands and legacy stacks; golden-record service.",
+          "kind": "cots",
+          "vendor": "Informatica",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-data-office",
+          "capabilityIds": [
+            "cap-party-mgmt"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer",
+              "access": "RU"
+            },
+            {
+              "entityId": "de-business-org",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-informatica",
+            "tech-aws"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-ml-platform",
+          "name": "ML & GenAI Platform",
+          "description": "Feature store, model training and the governed LLM gateway.",
+          "kind": "platform",
+          "vendor": "Odido",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-data-office",
+          "capabilityIds": [
+            "cap-ai"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-usage-record",
+              "access": "R"
+            },
+            {
+              "entityId": "de-interaction",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-sagemaker",
+            "tech-llm-gateway",
+            "tech-aws"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-bi",
+          "name": "Self-Service BI",
+          "description": "Dashboards and self-service reporting.",
+          "kind": "saas",
+          "vendor": "Microsoft",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-data-office",
+          "capabilityIds": [
+            "cap-bi"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-powerbi",
+            "tech-snowflake"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-consent",
+          "name": "Consent & Preference Centre",
+          "description": "Consent capture, preference centre and consent API.",
+          "kind": "saas",
+          "vendor": "OneTrust (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-legal",
+          "capabilityIds": [
+            "cap-consent"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-consent",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-apigee"
+          ],
+          "costBand": "S"
+        }
+      ]
+    },
+    {
+      "id": "dom-security",
+      "name": "Identity & Security",
+      "description": "Customer and workforce identity and security operations.",
+      "applications": [
+        {
+          "id": "app-ciam",
+          "name": "Customer Identity (CIAM)",
+          "description": "Login, MFA and delegation for all brands.",
+          "kind": "cots",
+          "vendor": "Ping Identity (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 3,
+          "technicalFit": 4,
+          "ownerId": "org-security",
+          "capabilityIds": [
+            "cap-identity"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-digital-identity",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-contact",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-ciam",
+            "tech-eks"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-iga",
+          "name": "Workforce Identity & Governance",
+          "description": "Joiner-mover-leaver, access reviews and privileged access.",
+          "kind": "saas",
+          "vendor": "Microsoft / CyberArk",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-security",
+          "capabilityIds": [
+            "cap-security-mgmt"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-employee",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-entra",
+            "tech-cyberark"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-soc",
+          "name": "Security Operations (SIEM/SOAR)",
+          "description": "Detection, response and NIS2 incident reporting.",
+          "kind": "saas",
+          "vendor": "Microsoft",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-security",
+          "capabilityIds": [
+            "cap-security-mgmt"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-alarm",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-sentinel",
+            "tech-qradar"
+          ],
+          "costBand": "M"
+        }
+      ]
+    },
+    {
+      "id": "dom-governance",
+      "name": "Governance & Architecture",
+      "description": "Risk, compliance and architecture tooling.",
+      "applications": [
+        {
+          "id": "app-grc",
+          "name": "GRC & Policy Management",
+          "description": "Controls, risk register, audits and regulatory obligations.",
+          "kind": "saas",
+          "vendor": "ServiceNow",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-legal",
+          "capabilityIds": [
+            "cap-regulatory",
+            "cap-security-mgmt"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-servicenow"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-ea-repository",
+          "name": "Architecture Repository",
+          "description": "This model: principles, capabilities, portfolio, roadmap and decisions as code.",
+          "kind": "open-source",
+          "vendor": "ea-factory",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "administrative",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-ea",
+          "capabilityIds": [
+            "cap-architecture"
+          ],
+          "dataAccess": [],
+          "technologyIds": [
+            "tech-gitlab"
+          ],
+          "costBand": "S"
+        }
+      ]
+    }
+  ]
+}

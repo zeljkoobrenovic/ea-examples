@@ -1,0 +1,184 @@
+{
+  "principles": [
+    {
+      "id": "pr-customer-outcome",
+      "name": "Customer outcome first",
+      "domain": "business",
+      "statement": "Architecture choices are justified by a measurable customer or business outcome, not by technology preference.",
+      "rationale": "Odido competes on service experience in a saturated market; changes that do not move an outcome add cost and risk.",
+      "implications": [
+        "Every work package names the objectives it contributes to.",
+        "Architecture reviews reject proposals without an outcome hypothesis.",
+        "Journey and value-stream impact is assessed before solution design."
+      ]
+    },
+    {
+      "id": "pr-capability-ownership",
+      "name": "One accountable owner per capability",
+      "domain": "business",
+      "statement": "Each business capability has exactly one accountable business owner who sets its target maturity and investment stance.",
+      "rationale": "Three merged companies left overlapping ownership; unclear ownership blocks decommissioning.",
+      "implications": [
+        "The capability map records an owner for every capability.",
+        "Investment requests are routed through the capability owner.",
+        "Shared capabilities are owned centrally and consumed as services."
+      ]
+    },
+    {
+      "id": "pr-data-asset",
+      "name": "Data is an owned, classified asset",
+      "domain": "data",
+      "statement": "Every business data entity has a business owner, a classification and an agreed retention, and is managed as an asset.",
+      "rationale": "Customer, usage and location data are regulated and valuable; unmanaged copies create privacy and quality risk.",
+      "implications": [
+        "Data entities without an owner or classification cannot pass a compliance review.",
+        "Data owners approve new consumers of restricted data.",
+        "Retention is enforced technically, not only by policy."
+      ]
+    },
+    {
+      "id": "pr-single-source",
+      "name": "One system of record per entity",
+      "domain": "data",
+      "statement": "Each data entity is mastered in exactly one system of record; all other copies are read-only replicas or caches.",
+      "rationale": "Duplicate masters across the T-Mobile, Tele2 and value-brand stacks are the main source of billing and care errors.",
+      "implications": [
+        "Migrations move mastership explicitly and retire the old master.",
+        "Synchronization in both directions is an exception requiring a dispensation.",
+        "MDM matches identities; it does not become a second master."
+      ]
+    },
+    {
+      "id": "pr-quality-at-source",
+      "name": "Fix data quality at the source",
+      "domain": "data",
+      "statement": "Data quality is measured and corrected where data is created, not downstream in reports.",
+      "rationale": "Downstream fixes multiply and hide the root cause.",
+      "implications": [
+        "Validation rules live in the capturing application or API.",
+        "Quality KPIs are reported per system of record.",
+        "The data platform flags but does not silently repair source errors."
+      ]
+    },
+    {
+      "id": "pr-reuse-buy-build",
+      "name": "Reuse, then buy, then build",
+      "domain": "application",
+      "statement": "Prefer reusing a strategic platform, then configuring a market product, and build only where Odido differentiates.",
+      "rationale": "Custom code on commodity capabilities raises run cost and slows change.",
+      "implications": [
+        "New requirements are first mapped to existing strategic platforms.",
+        "Custom builds require a differentiation argument in the ADR.",
+        "Configuration over customization on SaaS and COTS products."
+      ]
+    },
+    {
+      "id": "pr-api-first",
+      "name": "API- and event-first integration",
+      "domain": "application",
+      "statement": "Applications integrate through managed, versioned APIs (TM Forum Open APIs where available) and business events; no new point-to-point or shared-database integration.",
+      "rationale": "Point-to-point integrations between legacy stacks make every migration expensive.",
+      "implications": [
+        "New interfaces are published through the API gateway or event backbone.",
+        "Shared database integration is prohibited for new work.",
+        "Interface contracts are catalogued with owners and consumers."
+      ]
+    },
+    {
+      "id": "pr-composable",
+      "name": "Composable, catalogue-driven products",
+      "domain": "application",
+      "statement": "Products and offers are configured in the product catalogue and composed from reusable services rather than coded per brand.",
+      "rationale": "Odido, Ben and Simpel must launch propositions quickly without separate stacks.",
+      "implications": [
+        "Brand differences are configuration, not forks.",
+        "Order, billing and care consume the same catalogue definitions.",
+        "Time-to-market is measured from catalogue change to sale."
+      ]
+    },
+    {
+      "id": "pr-retire-before-add",
+      "name": "Retire before you add",
+      "domain": "application",
+      "statement": "Every project that introduces an application names what it retires or why the portfolio may grow.",
+      "rationale": "The merger left a portfolio of more than 200 applications; growth must be deliberate.",
+      "implications": [
+        "Business cases include decommissioning costs and dates.",
+        "Portfolio size is a reported architecture KPI.",
+        "Applications marked Eliminate have a retirement plateau."
+      ]
+    },
+    {
+      "id": "pr-cloud-smart",
+      "name": "Cloud-smart, sovereign where required",
+      "domain": "technology",
+      "statement": "Run workloads on the strategic public cloud by default, except where latency to the network core, lawful obligations or data sovereignty require otherwise.",
+      "rationale": "Elastic platforms reduce run cost and enable automation, but some telecom workloads have regulatory or physical constraints.",
+      "implications": [
+        "New workloads default to the AWS landing zone.",
+        "On-premises placement needs an ADR or dispensation.",
+        "Customer and usage data remain in EU regions."
+      ]
+    },
+    {
+      "id": "pr-standard-platforms",
+      "name": "Few standard platforms",
+      "domain": "technology",
+      "statement": "Use technology rated Standard in the technology reference model; Containment technology is not used for new work.",
+      "rationale": "A smaller technology estate is cheaper to secure, patch and staff.",
+      "implications": [
+        "Technology standards are reviewed twice a year by the Technology Design Authority.",
+        "Using Emerging technology requires a time-boxed trial.",
+        "End-of-support dates drive migration planning."
+      ]
+    },
+    {
+      "id": "pr-automate",
+      "name": "Automate everything as code",
+      "domain": "technology",
+      "statement": "Infrastructure, configuration, policies and deployments are defined as code and delivered through pipelines.",
+      "rationale": "Manual changes cause outages and audit findings.",
+      "implications": [
+        "No manual production changes outside emergency procedures.",
+        "Every platform exposes self-service through the developer portal.",
+        "Compliance evidence is generated from pipelines."
+      ]
+    },
+    {
+      "id": "pr-zero-trust",
+      "name": "Zero trust by default",
+      "domain": "security",
+      "statement": "No implicit trust from network location; every access is authenticated, authorized and logged, with least privilege.",
+      "rationale": "Telecom operators are high-value targets and NIS2 raises the bar for essential entities.",
+      "implications": [
+        "Workforce access goes through the identity provider and ZTNA.",
+        "Privileged access is brokered and recorded.",
+        "Service-to-service calls use workload identity."
+      ]
+    },
+    {
+      "id": "pr-privacy-by-design",
+      "name": "Privacy by design",
+      "domain": "security",
+      "statement": "Personal data processing is minimized, purpose-bound and assessed before it starts.",
+      "rationale": "GDPR, the Telecommunications Act and customer trust require it; a breach affects millions of customers.",
+      "implications": [
+        "DPIAs are a gate for new processing of personal data.",
+        "Test environments use synthetic or masked data.",
+        "AI use of customer data goes through the governed LLM gateway."
+      ]
+    },
+    {
+      "id": "pr-resilience",
+      "name": "Design for failure",
+      "domain": "security",
+      "statement": "Critical services degrade gracefully and recover within agreed objectives; resilience is tested, not assumed.",
+      "rationale": "Mobile and emergency calling are vital services; outages are regulatory events.",
+      "implications": [
+        "Mission-critical applications define RTO/RPO and are tested yearly.",
+        "Single points of failure are recorded as risks.",
+        "Chaos and failover tests are part of release governance."
+      ]
+    }
+  ]
+}

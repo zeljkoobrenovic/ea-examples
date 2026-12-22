@@ -1,0 +1,17 @@
+{
+  "id": "odido",
+  "name": "Odido",
+  "description": "An illustrative TOGAF-style enterprise architecture for Odido, the Dutch mobile, fixed and business connectivity provider formed from T-Mobile Netherlands and Tele2: architecture vision, capability map, data and application landscape, technology standards, a 2027-2029 'One Stack' consolidation roadmap and governance. Systems, programmes and decisions are invented for illustration.",
+  "organization": {
+    "name": "Odido Nederland B.V. (modelled)",
+    "industry": "Telecommunications",
+    "headquarters": "The Hague, Netherlands",
+    "website": "https://www.odido.nl/",
+    "size": "~7 million customer relationships (rounded public order of magnitude); ~4,000 employees (assumed)"
+  },
+  "version": "1.0",
+  "status": "review",
+  "baselineDate": "2026-12",
+  "targetDate": "2029-12",
+  "disclaimer": "Illustrative, independent enterprise architecture model. Public facts (the 2023 rebrand of T-Mobile Netherlands and Tele2 to Odido, the Ben and Simpel brands, fibre wholesale partners, the 2024 3.5 GHz award and the publicly announced Netcracker BSS consolidation) frame the story; every system inventory, vendor choice beyond that, programme, decision, metric and date is invented for illustration and does not describe Odido's actual architecture, organization or plans."
+}

@@ -1,0 +1,69 @@
+Draw the picture described below for the top of an enterprise-architecture website.
+Enterprise: Odido
+Reader: an executive or engineer who needs the big picture of the enterprise in ten seconds.
+
+Background (for understanding only; do not write it in the image):
+What the enterprise is: An illustrative TOGAF-style enterprise architecture for Odido, the Dutch mobile, fixed and business connectivity provider formed from T-Mobile Netherlands and Tele2: architecture vision, capability map, data and application landscape, technology standards, a 2027-2029 'One Stack' consolidation roadmap and governance. Systems, programmes and decisions are invented for illustration.
+Industry: Telecommunications
+Architecture vision: By the end of 2029 Odido runs every brand, product and customer on one composable, cloud-smart platform, so that households and businesses get connectivity that is simple to buy, works first time and is fixed before they notice, at a structurally lower cost to serve.
+Repository size: 61 capabilities, 66 applications, 40 data entities, 69 technology components.
+
+Composition: one wide "enterprise context map" read from left to right.
+- Left, outside the boundary: each customer group as ONE small cluster of two or three generic people
+  with exactly one label, the group name.
+- Center: one large rounded boundary for the enterprise, holding four stacked horizontal bands like
+  layers of a building, top to bottom:
+  1. Business capabilities: a row of rounded capability tiles, each with a small pictogram.
+  2. Application domains: a row of application windows or screens, one per domain.
+  3. Data: a row of database cylinders, one per subject area.
+  4. Technology: a base row of platform shapes (cloud, servers, network tower, shield).
+  Each band has a distinct light tint; the bands touch, so the enterprise reads as one stack.
+- Right, outside the boundary: partners and regulators as separate tiles (a handshake, a building with
+  columns), each connected to the boundary with a two-way connector line.
+- Arrows: customers <-> the business capability band; partners and regulators <-> the boundary.
+  No other arrows.
+
+Text in the image: write the enterprise name "Odido" once as a small title at the top of
+the boundary, plus exactly these labels, spelled exactly as given, each next to its element:
+Customers (left, outside the boundary):
+  - Consumer customers
+  - Business & IoT customers
+Business capabilities (top band):
+  - Customer Engagement & Sales
+  - Product & Offer Management
+  - Customer & Account Management
+  - Order & Service Fulfilment
+  - Billing, Revenue & Charging
+Application domains (second band):
+  - Core BSS
+  - Network OSS & Service Platforms
+  - Finance, Billing Operations & Enterprise
+  - Digital Channels
+  - Customer Service
+Data subject areas (third band):
+  - Service & Resource
+  - Party
+  - Order
+  - Usage & Billing
+Technology platforms (bottom band):
+  - Telecom Platforms
+  - Enterprise SaaS Platforms
+  - Data Platforms
+  - Cloud & Hosting
+Partners and regulators (right, outside the boundary):
+  - Regulators
+  - Wholesale & delivery partners
+  - Strategic IT vendors
+Write no other text anywhere: no band captions (such as "Business", "Applications", "Data" or
+"Technology"), no headline or caption, no arrow labels, numbers, legends or invented names. Never
+write the words overview, diagram, illustration, architecture or picture.
+
+Style:
+- Background: pure white (#FFFFFF) across the whole canvas, with no cream, beige, paper tint,
+  texture, or vignette. Only boundaries, bands and tiles may have a light fill.
+- Clean flat editorial illustration with isometric hints: crisp navy outlines, restrained teal, blue,
+  and warm amber accents, soft shadows, no photorealism and no 3D rendering.
+- Labels in a clear sans-serif, large enough to read at half size on a laptop screen.
+- Generic, inclusive people and generic devices. No brand logos, trademarks, or watermarks anywhere,
+  even for named vendors, partners, or products: draw generic icons instead of company marks.
+- Aspect ratio 16:9, generous margins, everything inside the frame.

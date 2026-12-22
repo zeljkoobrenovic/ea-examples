@@ -1,0 +1,932 @@
+{
+  "interfaces": [
+    {
+      "id": "if-web-catalog",
+      "name": "Offers for web shop",
+      "sourceId": "app-dbss",
+      "targetId": "app-odido-web",
+      "pattern": "api",
+      "protocol": "TMF620 Product Catalog REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-product-offering",
+        "de-price-plan"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-web-order",
+      "name": "Web order submission",
+      "sourceId": "app-odido-web",
+      "targetId": "app-dbss",
+      "pattern": "api",
+      "protocol": "TMF622 Product Ordering REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-customer-order"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-app-subscription",
+      "name": "App subscription & usage",
+      "sourceId": "app-dbss",
+      "targetId": "app-odido-app",
+      "pattern": "api",
+      "protocol": "TMF637 Product Inventory REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-subscription"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-app-balance",
+      "name": "App balances",
+      "sourceId": "app-ocs",
+      "targetId": "app-odido-app",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-balance"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-storefront-order",
+      "name": "Storefront orders",
+      "sourceId": "app-storefront",
+      "targetId": "app-dbss",
+      "pattern": "api",
+      "protocol": "TMF622 REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-customer-order"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-value-web-bss",
+      "name": "Value brand web to BSS",
+      "sourceId": "app-value-web",
+      "targetId": "app-value-bss",
+      "pattern": "database",
+      "protocol": "Shared schema (legacy)",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-customer-order",
+        "de-subscription"
+      ],
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-serviceability-web",
+      "name": "Address check",
+      "sourceId": "app-serviceability",
+      "targetId": "app-odido-web",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-address"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-wholesale-serviceability",
+      "name": "Partner coverage feeds",
+      "sourceId": "app-wholesale-gateway",
+      "targetId": "app-serviceability",
+      "pattern": "batch",
+      "protocol": "Partner files / APIs",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-address"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-order-wholesale",
+      "name": "Wholesale line orders",
+      "sourceId": "app-dbss",
+      "targetId": "app-wholesale-gateway",
+      "pattern": "event",
+      "protocol": "Kafka OrderEvents",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-customer-order",
+        "de-wholesale-order"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-fixed-wholesale",
+      "name": "Legacy fixed orders",
+      "sourceId": "app-fixed-bss",
+      "targetId": "app-wholesale-gateway",
+      "pattern": "api",
+      "protocol": "SOAP",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-wholesale-order"
+      ],
+      "viaId": "tech-tibco",
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-order-porting",
+      "name": "Port-in requests",
+      "sourceId": "app-dbss",
+      "targetId": "app-porting",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-port-request"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-tmo-porting",
+      "name": "Legacy port requests",
+      "sourceId": "app-tmo-bss",
+      "targetId": "app-porting",
+      "pattern": "api",
+      "protocol": "SOAP",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-port-request"
+      ],
+      "viaId": "tech-tibco",
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-order-esim",
+      "name": "eSIM provisioning",
+      "sourceId": "app-dbss",
+      "targetId": "app-esim",
+      "pattern": "api",
+      "protocol": "GSMA ES2+",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-sim"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-order-sim",
+      "name": "SIM allocation",
+      "sourceId": "app-dbss",
+      "targetId": "app-sim-mgmt",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-sim",
+        "de-msisdn"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-order-orchestrator",
+      "name": "Service activation",
+      "sourceId": "app-dbss",
+      "targetId": "app-orchestrator",
+      "pattern": "api",
+      "protocol": "TMF641 Service Ordering",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-service-instance"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-orchestrator-inventory",
+      "name": "Inventory updates",
+      "sourceId": "app-orchestrator",
+      "targetId": "app-oss-inventory",
+      "pattern": "event",
+      "protocol": "Kafka",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-service-instance",
+        "de-network-resource"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-orchestrator-acs",
+      "name": "CPE configuration",
+      "sourceId": "app-orchestrator",
+      "targetId": "app-acs",
+      "pattern": "api",
+      "protocol": "USP/REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-cpe"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-legacy-inventory-sync",
+      "name": "Inventory migration sync",
+      "sourceId": "app-legacy-inventory",
+      "targetId": "app-oss-inventory",
+      "pattern": "batch",
+      "protocol": "ETL",
+      "frequency": "Nightly",
+      "dataEntityIds": [
+        "de-network-resource"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-order-ocs",
+      "name": "Subscription to charging",
+      "sourceId": "app-dbss",
+      "targetId": "app-ocs",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-subscription",
+        "de-balance"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-mediation-ocs",
+      "name": "Usage to charging",
+      "sourceId": "app-mediation",
+      "targetId": "app-ocs",
+      "pattern": "event",
+      "protocol": "Diameter/Kafka",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-usage-record"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-netmgmt-mediation",
+      "name": "Network usage collection",
+      "sourceId": "app-netmgmt",
+      "targetId": "app-mediation",
+      "pattern": "file",
+      "protocol": "CDR files",
+      "frequency": "Every 15 minutes",
+      "dataEntityIds": [
+        "de-usage-record"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-ocs-billing",
+      "name": "Rated usage to billing",
+      "sourceId": "app-ocs",
+      "targetId": "app-billing",
+      "pattern": "batch",
+      "protocol": "Rated EDR files",
+      "frequency": "Hourly",
+      "dataEntityIds": [
+        "de-usage-record"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-tmo-ocs",
+      "name": "Legacy rated usage",
+      "sourceId": "app-ocs",
+      "targetId": "app-tmo-bss",
+      "pattern": "batch",
+      "protocol": "Files",
+      "frequency": "Hourly",
+      "dataEntityIds": [
+        "de-usage-record"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-billing-payments",
+      "name": "Invoices to payment",
+      "sourceId": "app-billing",
+      "targetId": "app-payments",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-invoice",
+        "de-payment"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-payments-collections",
+      "name": "Arrears handover",
+      "sourceId": "app-payments",
+      "targetId": "app-collections",
+      "pattern": "batch",
+      "protocol": "Files",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-payment"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-billing-erp",
+      "name": "Revenue postings",
+      "sourceId": "app-billing",
+      "targetId": "app-sap-ecc",
+      "pattern": "batch",
+      "protocol": "IDoc via ESB",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-ledger"
+      ],
+      "viaId": "tech-tibco",
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-billing-s4",
+      "name": "Revenue postings (target)",
+      "sourceId": "app-billing",
+      "targetId": "app-sap-s4",
+      "pattern": "event",
+      "protocol": "Kafka",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-ledger"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-tmo-erp",
+      "name": "Legacy revenue postings",
+      "sourceId": "app-tmo-bss",
+      "targetId": "app-sap-ecc",
+      "pattern": "file",
+      "protocol": "Flat files",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-ledger"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-settlement-erp",
+      "name": "Settlement postings",
+      "sourceId": "app-settlement",
+      "targetId": "app-sap-ecc",
+      "pattern": "file",
+      "protocol": "Files",
+      "frequency": "Monthly",
+      "dataEntityIds": [
+        "de-settlement",
+        "de-ledger"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-ra-feeds",
+      "name": "Revenue assurance feeds",
+      "sourceId": "app-data-platform",
+      "targetId": "app-revenue-assurance",
+      "pattern": "batch",
+      "protocol": "Extracts",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-usage-record",
+        "de-invoice"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-bss-events-dp",
+      "name": "BSS business events",
+      "sourceId": "app-dbss",
+      "targetId": "app-data-platform",
+      "pattern": "event",
+      "protocol": "Kafka CDC",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-customer",
+        "de-subscription",
+        "de-customer-order"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-tmo-edw",
+      "name": "Legacy BSS extracts",
+      "sourceId": "app-tmo-bss",
+      "targetId": "app-edw",
+      "pattern": "batch",
+      "protocol": "ETL",
+      "frequency": "Nightly",
+      "dataEntityIds": [
+        "de-customer",
+        "de-subscription"
+      ],
+      "viaId": "tech-informatica",
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-edw-campaign",
+      "name": "Campaign selections",
+      "sourceId": "app-edw",
+      "targetId": "app-campaign-legacy",
+      "pattern": "database",
+      "protocol": "SQL",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-customer"
+      ],
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-dp-cdp",
+      "name": "Profiles to CDP",
+      "sourceId": "app-data-platform",
+      "targetId": "app-cdp",
+      "pattern": "batch",
+      "protocol": "Reverse ETL",
+      "frequency": "Hourly",
+      "dataEntityIds": [
+        "de-customer",
+        "de-subscription"
+      ],
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-consent-cdp",
+      "name": "Consent to CDP",
+      "sourceId": "app-consent",
+      "targetId": "app-cdp",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-consent"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-consent-notify",
+      "name": "Consent check",
+      "sourceId": "app-consent",
+      "targetId": "app-notification-hub",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-consent"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-mdm-bss",
+      "name": "Golden record match",
+      "sourceId": "app-mdm",
+      "targetId": "app-dbss",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-customer"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-ciam-bss",
+      "name": "Identity to account link",
+      "sourceId": "app-ciam",
+      "targetId": "app-dbss",
+      "pattern": "api",
+      "protocol": "OIDC / SCIM",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-digital-identity",
+        "de-contact"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-ciam-app",
+      "name": "App login",
+      "sourceId": "app-ciam",
+      "targetId": "app-odido-app",
+      "pattern": "api",
+      "protocol": "OIDC",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-digital-identity"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-genesys-csm",
+      "name": "Interaction to case",
+      "sourceId": "app-genesys",
+      "targetId": "app-servicenow-csm",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-interaction",
+        "de-case"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-csm-bss",
+      "name": "Customer 360 for agents",
+      "sourceId": "app-dbss",
+      "targetId": "app-servicenow-csm",
+      "pattern": "api",
+      "protocol": "TMF629/TMF637 REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-customer",
+        "de-subscription"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-csm-tmo",
+      "name": "Legacy customer view",
+      "sourceId": "app-tmo-bss",
+      "targetId": "app-servicenow-csm",
+      "pattern": "api",
+      "protocol": "SOAP via ESB",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-customer",
+        "de-subscription"
+      ],
+      "viaId": "tech-tibco",
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-avaya-csm",
+      "name": "Legacy CTI",
+      "sourceId": "app-avaya",
+      "targetId": "app-servicenow-csm",
+      "pattern": "api",
+      "protocol": "CTI",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-interaction"
+      ],
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-va-knowledge",
+      "name": "Knowledge for AI agent",
+      "sourceId": "app-servicenow-csm",
+      "targetId": "app-virtual-agent",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-knowledge-article"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-va-genesys",
+      "name": "AI agent in channels",
+      "sourceId": "app-virtual-agent",
+      "targetId": "app-genesys",
+      "pattern": "api",
+      "protocol": "Bot connector",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-interaction"
+      ],
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-assurance-notify",
+      "name": "Outage notifications",
+      "sourceId": "app-assurance",
+      "targetId": "app-notification-hub",
+      "pattern": "event",
+      "protocol": "Kafka IncidentEvents",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-alarm",
+        "de-notification"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-netmgmt-assurance",
+      "name": "Alarms to assurance",
+      "sourceId": "app-netmgmt",
+      "targetId": "app-assurance",
+      "pattern": "event",
+      "protocol": "SNMP/VES via Kafka",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-alarm",
+        "de-network-kpi"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-assurance-csm",
+      "name": "Major incidents to care",
+      "sourceId": "app-assurance",
+      "targetId": "app-servicenow-csm",
+      "pattern": "api",
+      "protocol": "Platform integration",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-alarm",
+        "de-case"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-field-wholesale",
+      "name": "Partner appointments",
+      "sourceId": "app-wholesale-gateway",
+      "targetId": "app-field-service",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-appointment"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-order-field",
+      "name": "Installation booking",
+      "sourceId": "app-dbss",
+      "targetId": "app-field-service",
+      "pattern": "api",
+      "protocol": "TMF646 Appointment",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-appointment"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-order-logistics",
+      "name": "Shipment orders",
+      "sourceId": "app-dbss",
+      "targetId": "app-logistics",
+      "pattern": "file",
+      "protocol": "SFTP CSV",
+      "frequency": "Every 30 minutes",
+      "dataEntityIds": [
+        "de-customer-order",
+        "de-device"
+      ],
+      "viaId": "tech-sftp",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-iot-ocs",
+      "name": "IoT usage control",
+      "sourceId": "app-iot-platform",
+      "targetId": "app-ocs",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-balance",
+        "de-usage-record"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-iot-esim",
+      "name": "IoT eSIM bulk provisioning",
+      "sourceId": "app-iot-platform",
+      "targetId": "app-esim",
+      "pattern": "api",
+      "protocol": "GSMA SGP.32",
+      "frequency": "Batch on demand",
+      "dataEntityIds": [
+        "de-sim"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-salesforce-bss",
+      "name": "B2B order handover",
+      "sourceId": "app-salesforce",
+      "targetId": "app-dbss",
+      "pattern": "event",
+      "protocol": "Kafka",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-quote",
+        "de-customer-order"
+      ],
+      "viaId": "tech-kafka",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-portal-bss",
+      "name": "Business portal operations",
+      "sourceId": "app-business-portal",
+      "targetId": "app-dbss",
+      "pattern": "api",
+      "protocol": "TMF REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-subscription",
+        "de-contact"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-sdwan-inventory",
+      "name": "Managed network inventory",
+      "sourceId": "app-sdwan",
+      "targetId": "app-oss-inventory",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-service-instance"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-sla-data",
+      "name": "SLA data",
+      "sourceId": "app-data-platform",
+      "targetId": "app-sla-reporting",
+      "pattern": "database",
+      "protocol": "SQL views",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-case",
+        "de-alarm"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-dp-ml",
+      "name": "Features for ML",
+      "sourceId": "app-data-platform",
+      "targetId": "app-ml-platform",
+      "pattern": "batch",
+      "protocol": "Feature pipelines",
+      "frequency": "Hourly",
+      "dataEntityIds": [
+        "de-usage-record",
+        "de-interaction"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-nba-genesys",
+      "name": "Next-best action for agents",
+      "sourceId": "app-nba",
+      "targetId": "app-genesys",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-interaction"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-retail-bss",
+      "name": "Store sales orders",
+      "sourceId": "app-retail-pos",
+      "targetId": "app-dbss",
+      "pattern": "api",
+      "protocol": "TMF622 REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-customer-order"
+      ],
+      "viaId": "tech-apigee",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-device-catalog",
+      "name": "Device offers",
+      "sourceId": "app-device-catalog",
+      "targetId": "app-dbss",
+      "pattern": "batch",
+      "protocol": "Catalog import",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-device",
+        "de-product-offering"
+      ],
+      "viaId": "tech-tibco",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-tele2-tmo",
+      "name": "Tele2 migration bridge",
+      "sourceId": "app-tele2-bss",
+      "targetId": "app-dbss",
+      "pattern": "batch",
+      "protocol": "Migration ETL",
+      "frequency": "Per wave",
+      "dataEntityIds": [
+        "de-customer",
+        "de-subscription",
+        "de-account"
+      ],
+      "viaId": "tech-webmethods",
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-workday-iga",
+      "name": "Joiner-mover-leaver",
+      "sourceId": "app-workday",
+      "targetId": "app-iga",
+      "pattern": "api",
+      "protocol": "SCIM",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-employee"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-coupa-erp",
+      "name": "Purchase postings",
+      "sourceId": "app-coupa",
+      "targetId": "app-sap-ecc",
+      "pattern": "api",
+      "protocol": "REST via ESB",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-supplier",
+        "de-ledger"
+      ],
+      "viaId": "tech-tibco",
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-li-netmgmt",
+      "name": "Intercept provisioning",
+      "sourceId": "app-lawful-intercept",
+      "targetId": "app-netmgmt",
+      "pattern": "api",
+      "protocol": "ETSI X1/X2/X3",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-intercept-warrant"
+      ],
+      "lifecycle": "active"
+    }
+  ]
+}

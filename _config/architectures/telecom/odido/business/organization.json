@@ -1,0 +1,197 @@
+{
+  "units": [
+    {
+      "id": "org-odido",
+      "name": "Odido Nederland",
+      "kind": "business-unit",
+      "description": "The modelled operating company behind the Odido, Ben and Simpel brands.",
+      "location": "The Hague",
+      "headcount": "~4,000 (assumed)",
+      "children": [
+        {
+          "id": "org-consumer",
+          "name": "Consumer Business Unit",
+          "kind": "business-unit",
+          "description": "Consumer propositions, brands and channels.",
+          "location": "The Hague",
+          "headcount": "~450",
+          "children": [
+            {
+              "id": "org-consumer-mobile",
+              "name": "Mobile Propositions",
+              "kind": "function",
+              "description": "Mobile plans, devices, roaming and the Samen bundle.",
+              "location": "The Hague"
+            },
+            {
+              "id": "org-consumer-home",
+              "name": "Home & TV Propositions",
+              "kind": "function",
+              "description": "Fibre, Klik&Klaar FWA and TV propositions and partner content.",
+              "location": "The Hague"
+            },
+            {
+              "id": "org-value-brands",
+              "name": "Ben & Simpel Value Brands",
+              "kind": "function",
+              "description": "Digital-only value brands with their own marketing and pricing.",
+              "location": "The Hague"
+            },
+            {
+              "id": "org-retail",
+              "name": "Retail & Telesales",
+              "kind": "function",
+              "description": "Odido stores, telesales and dealer channel.",
+              "location": "Nationwide",
+              "headcount": "~900"
+            }
+          ]
+        },
+        {
+          "id": "org-business",
+          "name": "Business Market Unit",
+          "kind": "business-unit",
+          "description": "SME, enterprise, public sector and IoT.",
+          "location": "The Hague",
+          "headcount": "~600",
+          "children": [
+            {
+              "id": "org-business-sme",
+              "name": "SME Sales & Service",
+              "kind": "function",
+              "description": "Small and medium business sales, onboarding and service.",
+              "location": "The Hague"
+            },
+            {
+              "id": "org-business-enterprise",
+              "name": "Enterprise & Public Sector",
+              "kind": "function",
+              "description": "Large accounts, tenders, managed networks and UC.",
+              "location": "The Hague"
+            },
+            {
+              "id": "org-iot",
+              "name": "IoT Solutions",
+              "kind": "function",
+              "description": "Managed IoT connectivity, platform and partner solutions.",
+              "location": "The Hague"
+            }
+          ]
+        },
+        {
+          "id": "org-customer-ops",
+          "name": "Customer Operations",
+          "kind": "business-unit",
+          "description": "End-to-end service operations from order to bill to care.",
+          "location": "The Hague",
+          "headcount": "~1,200",
+          "children": [
+            {
+              "id": "org-care",
+              "name": "Customer Care",
+              "kind": "function",
+              "description": "Contact centres, digital care and complaints, partly outsourced.",
+              "location": "The Hague / outsourced partners"
+            },
+            {
+              "id": "org-fulfilment",
+              "name": "Fulfilment & Field Partner Management",
+              "kind": "function",
+              "description": "Order handling, installation partners, logistics and appointments.",
+              "location": "The Hague"
+            },
+            {
+              "id": "org-billing-ops",
+              "name": "Billing & Collections",
+              "kind": "function",
+              "description": "Bill runs, payments, collections and revenue assurance.",
+              "location": "The Hague"
+            }
+          ]
+        },
+        {
+          "id": "org-technology",
+          "name": "Technology",
+          "kind": "business-unit",
+          "description": "Network, IT, security and architecture.",
+          "location": "The Hague / Amsterdam",
+          "headcount": "~1,100",
+          "children": [
+            {
+              "id": "org-network",
+              "name": "Network Engineering & Operations",
+              "kind": "function",
+              "description": "Mobile and fixed network, core, OSS and the network operations centre.",
+              "location": "The Hague"
+            },
+            {
+              "id": "org-it",
+              "name": "IT & Digital Platforms",
+              "kind": "function",
+              "description": "BSS, digital channels, integration, cloud and workplace platforms.",
+              "location": "The Hague"
+            },
+            {
+              "id": "org-ea",
+              "name": "Enterprise Architecture Office",
+              "kind": "shared-service",
+              "description": "Architecture repository, principles, ARB and portfolio analysis.",
+              "location": "The Hague",
+              "headcount": "~15"
+            },
+            {
+              "id": "org-security",
+              "name": "Security & Privacy Office",
+              "kind": "shared-service",
+              "description": "CISO organization, security operations centre and privacy office.",
+              "location": "The Hague"
+            }
+          ]
+        },
+        {
+          "id": "org-data-office",
+          "name": "Data & Analytics Office",
+          "kind": "shared-service",
+          "description": "Data governance, data platform, BI and AI.",
+          "location": "Amsterdam",
+          "headcount": "~120"
+        },
+        {
+          "id": "org-finance",
+          "name": "Finance & Procurement",
+          "kind": "function",
+          "description": "Financial control, planning, procurement and supplier management.",
+          "location": "The Hague"
+        },
+        {
+          "id": "org-marketing",
+          "name": "Marketing & Brand",
+          "kind": "function",
+          "description": "Brand, campaigns, customer insight and loyalty.",
+          "location": "The Hague"
+        },
+        {
+          "id": "org-legal",
+          "name": "Legal, Regulatory & Compliance",
+          "kind": "function",
+          "description": "Regulatory affairs, lawful interception coordination and compliance.",
+          "location": "The Hague"
+        },
+        {
+          "id": "org-people",
+          "name": "People & Culture",
+          "kind": "function",
+          "description": "HR, workforce planning and learning.",
+          "location": "The Hague"
+        },
+        {
+          "id": "org-wholesale",
+          "name": "Wholesale & Partnerships",
+          "kind": "function",
+          "description": "Fibre wholesale access, MVNO hosting and content partnerships.",
+          "location": "The Hague"
+        }
+      ]
+    }
+  ]
+}

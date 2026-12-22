@@ -1,0 +1,542 @@
+{
+  "decisions": [
+    {
+      "id": "adr-001",
+      "title": "Netcracker Digital BSS is the single strategic BSS",
+      "status": "accepted",
+      "date": "2024-03",
+      "bodyId": "gb-arb",
+      "context": "Odido inherited several BSS stacks; a public announcement in 2024 confirmed a Netcracker-led consolidation.",
+      "decision": "All brands, products and customers converge on the Netcracker Digital BSS; legacy stacks receive no new functionality.",
+      "consequences": [
+        "Legacy BSS are Tolerate or Migrate at best",
+        "Migration factory capability is required",
+        "Vendor dependency is managed through TM Forum APIs"
+      ],
+      "alternatives": [
+        "Evolve the T-Mobile stack",
+        "Best-of-breed per domain"
+      ],
+      "principleIds": [
+        "pr-single-source",
+        "pr-reuse-buy-build",
+        "pr-retire-before-add"
+      ],
+      "elementIds": [
+        "app-dbss",
+        "app-billing",
+        "app-tmo-bss",
+        "app-tele2-bss"
+      ]
+    },
+    {
+      "id": "adr-002",
+      "title": "Migrate in brand waves, Tele2 first",
+      "status": "accepted",
+      "date": "2025-06",
+      "bodyId": "gb-portfolio",
+      "context": "Big-bang migration of ~7 million relationships is too risky.",
+      "decision": "Migrate in waves by brand and product, starting with the smaller Tele2 base, never during the retail peak.",
+      "consequences": [
+        "Temporary coexistence and bridges",
+        "Wave-level rollback plans"
+      ],
+      "alternatives": [
+        "Big bang",
+        "Product-line-first"
+      ],
+      "principleIds": [
+        "pr-customer-outcome",
+        "pr-resilience"
+      ],
+      "elementIds": [
+        "wp-tele2-migration",
+        "wp-tmo-migration"
+      ]
+    },
+    {
+      "id": "adr-003",
+      "title": "TM Forum Open APIs as canonical BSS/OSS contracts",
+      "status": "accepted",
+      "date": "2025-02",
+      "bodyId": "gb-arb",
+      "context": "Point-to-point legacy integrations block migrations.",
+      "decision": "New BSS/OSS integrations use TM Forum Open APIs through the API gateway.",
+      "consequences": [
+        "Adapters for partners without TMF support",
+        "Contract testing in pipelines"
+      ],
+      "alternatives": [
+        "Vendor-native APIs"
+      ],
+      "principleIds": [
+        "pr-api-first"
+      ],
+      "elementIds": [
+        "tech-tmf-apis",
+        "tech-apigee",
+        "app-dbss"
+      ]
+    },
+    {
+      "id": "adr-004",
+      "title": "TIBCO BusinessWorks as enterprise service bus",
+      "status": "superseded",
+      "date": "2019-05",
+      "bodyId": "gb-tda",
+      "context": "Pre-merger T-Mobile standardized integrations on an ESB.",
+      "decision": "Route all synchronous integrations through TIBCO BusinessWorks.",
+      "consequences": [
+        "Central integration team bottleneck"
+      ],
+      "alternatives": [],
+      "principleIds": [
+        "pr-standard-platforms"
+      ],
+      "elementIds": [
+        "tech-tibco"
+      ]
+    },
+    {
+      "id": "adr-005",
+      "title": "API gateway plus Kafka replace the ESBs",
+      "status": "accepted",
+      "date": "2025-09",
+      "bodyId": "gb-tda",
+      "context": "Two ESBs are costly and hard to change; event streaming is needed for real-time care and analytics.",
+      "decision": "Synchronous integration via the API gateway, asynchronous via Kafka; TIBCO and webMethods are frozen and retired by end 2028.",
+      "consequences": [
+        "Interface migration factory",
+        "Teams own their APIs and events"
+      ],
+      "alternatives": [
+        "Upgrade TIBCO",
+        "iPaaS"
+      ],
+      "principleIds": [
+        "pr-api-first",
+        "pr-standard-platforms"
+      ],
+      "elementIds": [
+        "tech-kafka",
+        "tech-apigee",
+        "tech-tibco",
+        "tech-webmethods"
+      ],
+      "supersedesId": "adr-004"
+    },
+    {
+      "id": "adr-006",
+      "title": "AWS as primary cloud; Azure for workplace and AI services",
+      "status": "accepted",
+      "date": "2025-04",
+      "bodyId": "gb-tda",
+      "context": "A clear default is needed for landing zones and skills.",
+      "decision": "New application workloads default to AWS EU regions; Microsoft services are used for workplace, security and selected AI models.",
+      "consequences": [
+        "Two cloud control planes to govern",
+        "Exit plan per critical service"
+      ],
+      "alternatives": [
+        "Azure first",
+        "Multi-cloud by default"
+      ],
+      "principleIds": [
+        "pr-cloud-smart",
+        "pr-standard-platforms"
+      ],
+      "elementIds": [
+        "tech-aws",
+        "tech-eks",
+        "tech-m365"
+      ]
+    },
+    {
+      "id": "adr-007",
+      "title": "Charging stays on-premises near the core",
+      "status": "accepted",
+      "date": "2025-10",
+      "bodyId": "gb-tda",
+      "context": "Online charging is latency-sensitive and vital for service continuity.",
+      "decision": "Keep the OCS on owned infrastructure adjacent to the packet core with geo-redundancy.",
+      "consequences": [
+        "Data-centre footprint remains for network-adjacent workloads"
+      ],
+      "alternatives": [
+        "Cloud-hosted charging"
+      ],
+      "principleIds": [
+        "pr-resilience",
+        "pr-cloud-smart"
+      ],
+      "elementIds": [
+        "app-ocs",
+        "tech-ericsson-charging",
+        "tech-dc-onprem"
+      ]
+    },
+    {
+      "id": "adr-008",
+      "title": "Snowflake as the enterprise data platform",
+      "status": "accepted",
+      "date": "2025-11",
+      "bodyId": "gb-data-council",
+      "context": "Teradata is end-of-life and cannot serve near-real-time use cases.",
+      "decision": "Snowflake on AWS is the analytical platform; Teradata is retired in 2027.",
+      "consequences": [
+        "Report migration effort",
+        "Data products per subject area"
+      ],
+      "alternatives": [
+        "Databricks",
+        "Upgrade Teradata"
+      ],
+      "principleIds": [
+        "pr-cloud-smart",
+        "pr-data-asset"
+      ],
+      "elementIds": [
+        "app-data-platform",
+        "app-edw",
+        "tech-snowflake",
+        "tech-teradata"
+      ]
+    },
+    {
+      "id": "adr-009",
+      "title": "One CIAM across brands",
+      "status": "accepted",
+      "date": "2026-02",
+      "bodyId": "gb-arb",
+      "context": "Customers have several logins; delegation for households and businesses is inconsistent.",
+      "decision": "One CIAM tenant with brand-specific journeys and a shared delegation model.",
+      "consequences": [
+        "Identity migration per brand",
+        "Single point of failure must be designed out"
+      ],
+      "alternatives": [
+        "CIAM per brand"
+      ],
+      "principleIds": [
+        "pr-zero-trust",
+        "pr-single-source"
+      ],
+      "elementIds": [
+        "app-ciam",
+        "de-digital-identity"
+      ]
+    },
+    {
+      "id": "adr-010",
+      "title": "Genesys Cloud replaces Avaya",
+      "status": "accepted",
+      "date": "2026-01",
+      "bodyId": "gb-arb",
+      "context": "Avaya is end-of-life and blocks AI-assisted service.",
+      "decision": "Consolidate all contact-centre routing on Genesys Cloud.",
+      "consequences": [
+        "Outsourced partners must migrate"
+      ],
+      "alternatives": [
+        "Upgrade Avaya"
+      ],
+      "principleIds": [
+        "pr-reuse-buy-build",
+        "pr-retire-before-add"
+      ],
+      "elementIds": [
+        "app-genesys",
+        "app-avaya"
+      ]
+    },
+    {
+      "id": "adr-011",
+      "title": "Serviceability is a shared service owned by Fibre & Home",
+      "status": "accepted",
+      "date": "2026-04",
+      "bodyId": "gb-arb",
+      "context": "Address checks were duplicated in web, retail and B2B quoting.",
+      "decision": "The serviceability hub is the only source of address qualification; channels consume its API.",
+      "consequences": [
+        "Partners' coverage feeds become a managed data product"
+      ],
+      "alternatives": [],
+      "principleIds": [
+        "pr-single-source",
+        "pr-capability-ownership"
+      ],
+      "elementIds": [
+        "app-serviceability",
+        "cap-serviceability",
+        "de-address"
+      ]
+    },
+    {
+      "id": "adr-012",
+      "title": "Generative AI only through the governed LLM gateway",
+      "status": "accepted",
+      "date": "2026-06",
+      "bodyId": "gb-data-council",
+      "context": "Teams started experimenting with public AI tools on customer data.",
+      "decision": "All generative-AI use goes through the LLM gateway with PII redaction, logging, evaluation and model allow-listing.",
+      "consequences": [
+        "Central platform team for AI",
+        "Faster approvals for compliant use cases"
+      ],
+      "alternatives": [
+        "Per-team model access"
+      ],
+      "principleIds": [
+        "pr-privacy-by-design",
+        "pr-zero-trust"
+      ],
+      "elementIds": [
+        "tech-llm-gateway",
+        "app-virtual-agent",
+        "app-ml-platform"
+      ]
+    },
+    {
+      "id": "adr-013",
+      "title": "SAP S/4HANA on RISE private cloud",
+      "status": "accepted",
+      "date": "2026-03",
+      "bodyId": "gb-portfolio",
+      "context": "SAP ECC mainstream support ends.",
+      "decision": "Greenfield S/4HANA finance on RISE with a new chart of accounts.",
+      "consequences": [
+        "Finance process redesign",
+        "Integration via Kafka"
+      ],
+      "alternatives": [
+        "Brownfield conversion"
+      ],
+      "principleIds": [
+        "pr-reuse-buy-build"
+      ],
+      "elementIds": [
+        "app-sap-s4",
+        "app-sap-ecc"
+      ]
+    },
+    {
+      "id": "adr-014",
+      "title": "Sovereign hosting for lawful intercept and traffic data",
+      "status": "proposed",
+      "date": "2026-11",
+      "bodyId": "gb-data-council",
+      "context": "Traffic data and intercept records face strict legal and sovereignty requirements.",
+      "decision": "Host lawful-intercept and raw traffic-data workloads on-premises or on an EU sovereign cloud only.",
+      "consequences": [
+        "Separate landing zone",
+        "Higher unit cost"
+      ],
+      "alternatives": [
+        "Standard AWS regions"
+      ],
+      "principleIds": [
+        "pr-cloud-smart",
+        "pr-privacy-by-design"
+      ],
+      "elementIds": [
+        "app-lawful-intercept",
+        "tech-sovereign-cloud",
+        "de-usage-record"
+      ]
+    },
+    {
+      "id": "adr-015",
+      "title": "Composable storefront for all brands",
+      "status": "proposed",
+      "date": "2026-10",
+      "bodyId": "gb-arb",
+      "context": "Brand web shops are separate builds.",
+      "decision": "Build one headless storefront themed per brand on the Digital BSS APIs.",
+      "consequences": [
+        "Value-brand web retirement",
+        "Design system investment"
+      ],
+      "alternatives": [
+        "Keep separate shops"
+      ],
+      "principleIds": [
+        "pr-composable",
+        "pr-retire-before-add"
+      ],
+      "elementIds": [
+        "app-storefront",
+        "app-value-web",
+        "app-odido-web"
+      ]
+    },
+    {
+      "id": "adr-016",
+      "title": "Build an in-house network inventory",
+      "status": "rejected",
+      "date": "2025-08",
+      "bodyId": "gb-tda",
+      "context": "Proposal to replace legacy inventory with a custom build.",
+      "decision": "Rejected: use the Netcracker OSS inventory module.",
+      "consequences": [
+        "Custom build avoided"
+      ],
+      "alternatives": [
+        "Custom build"
+      ],
+      "principleIds": [
+        "pr-reuse-buy-build"
+      ],
+      "elementIds": [
+        "app-oss-inventory",
+        "app-legacy-inventory"
+      ]
+    }
+  ],
+  "dispensations": [
+    {
+      "id": "disp-001",
+      "title": "Tele2 BSS on Solaris beyond end of support",
+      "date": "2026-09",
+      "expires": "2027-12",
+      "bodyId": "gb-tda",
+      "reason": "Solaris servers under the Tele2 BSS reach end of support before the Tele2 migration completes.",
+      "conditions": [
+        "Extended vendor support contract",
+        "Network isolation of the Solaris segment",
+        "No new functionality"
+      ],
+      "waivesIds": [
+        "pr-standard-platforms",
+        "tech-solaris"
+      ],
+      "elementIds": [
+        "app-tele2-bss"
+      ]
+    },
+    {
+      "id": "disp-002",
+      "title": "New TIBCO flows for SAP ECC until S/4HANA",
+      "date": "2026-05",
+      "expires": "2028-09",
+      "bodyId": "gb-arb",
+      "reason": "Finance integrations must change for regulatory reporting before S/4HANA is live.",
+      "conditions": [
+        "Flows documented for migration",
+        "No new consumers"
+      ],
+      "waivesIds": [
+        "adr-005"
+      ],
+      "elementIds": [
+        "app-sap-ecc",
+        "tech-tibco"
+      ]
+    },
+    {
+      "id": "disp-003",
+      "title": "Shared admin accounts on store POS",
+      "date": "2026-10",
+      "expires": "2027-06",
+      "bodyId": "gb-arb",
+      "reason": "The POS product does not support named privileged accounts.",
+      "conditions": [
+        "Password vaulting",
+        "Quarterly access review",
+        "Replacement decision by Q2 2027"
+      ],
+      "waivesIds": [
+        "pr-zero-trust"
+      ],
+      "elementIds": [
+        "app-retail-pos"
+      ]
+    },
+    {
+      "id": "disp-004",
+      "title": "Lawful interception on dedicated hardware",
+      "date": "2025-12",
+      "expires": "2029-12",
+      "bodyId": "gb-tda",
+      "reason": "Legal requirements for physical separation.",
+      "conditions": [
+        "Annual audit"
+      ],
+      "waivesIds": [
+        "pr-cloud-smart"
+      ],
+      "elementIds": [
+        "app-lawful-intercept"
+      ]
+    }
+  ],
+  "changeRequests": [
+    {
+      "id": "cr-001",
+      "title": "eSIM transfer for value brands",
+      "date": "2026-11",
+      "status": "submitted",
+      "changeClass": "incremental",
+      "description": "Offer eSIM device-to-device transfer for Ben and Simpel before their re-platforming.",
+      "raisedById": "sh-consumer-director",
+      "elementIds": [
+        "app-esim",
+        "app-value-bss"
+      ]
+    },
+    {
+      "id": "cr-002",
+      "title": "Include Klik&Klaar in convergence discounts",
+      "date": "2026-10",
+      "status": "assessed",
+      "changeClass": "incremental",
+      "description": "Treat FWA home internet as a qualifying home product for household benefits.",
+      "raisedById": "sh-consumer-director",
+      "elementIds": [
+        "wp-billing-convergence",
+        "cap-pricing"
+      ],
+      "outcome": "Feasible in the convergent billing release; no target change."
+    },
+    {
+      "id": "cr-003",
+      "title": "NIS2 24-hour early warning",
+      "date": "2026-08",
+      "status": "approved",
+      "changeClass": "incremental",
+      "description": "Implementing rules require an early warning within 24 hours of significant incidents.",
+      "raisedById": "sh-ciso",
+      "elementIds": [
+        "app-soc",
+        "wp-nis2"
+      ],
+      "outcome": "Added to NIS2 work package scope."
+    },
+    {
+      "id": "cr-004",
+      "title": "Shift T-Mobile migration start by one quarter",
+      "date": "2026-12",
+      "status": "approved",
+      "changeClass": "simplification",
+      "description": "Avoid overlap with the retail peak and the Tele2 hypercare period.",
+      "raisedById": "sh-cdio",
+      "elementIds": [
+        "wp-tmo-migration"
+      ],
+      "outcome": "Start moved to October 2027."
+    },
+    {
+      "id": "cr-005",
+      "title": "Re-evaluate single orchestrator for enterprise SD-WAN",
+      "date": "2026-12",
+      "status": "submitted",
+      "changeClass": "re-architecting",
+      "description": "A new SD-WAN vendor brings its own orchestrator; review whether NSO remains the single orchestration layer.",
+      "raisedById": "sh-business-director",
+      "elementIds": [
+        "app-orchestrator",
+        "app-sdwan",
+        "tech-nso"
+      ]
+    }
+  ]
+}

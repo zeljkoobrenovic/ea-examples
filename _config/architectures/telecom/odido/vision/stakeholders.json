@@ -1,0 +1,340 @@
+{
+  "stakeholders": [
+    {
+      "id": "sh-ceo",
+      "name": "CEO & Executive Board",
+      "category": "Executive",
+      "description": "Accountable for strategy, performance and the value-creation plan agreed with shareholders.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Growth in converged households and business",
+        "Cost-to-serve and EBITDA",
+        "Execution risk of the BSS migration"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Quarterly architecture review in the executive board"
+    },
+    {
+      "id": "sh-cfo",
+      "name": "Chief Financial Officer",
+      "category": "Executive",
+      "description": "Chairs the portfolio board; owns finance, procurement and the business case of the transformation.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Run-cost reduction",
+        "Capex phasing",
+        "Revenue leakage during migrations"
+      ],
+      "viewpoints": [
+        "roadmap",
+        "applications"
+      ],
+      "communication": "Monthly portfolio board"
+    },
+    {
+      "id": "sh-cdio",
+      "name": "Chief Digital & IT Officer",
+      "category": "Executive",
+      "description": "Owns IT, digital channels and the One Stack programme.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Legacy complexity",
+        "Delivery capacity",
+        "Platform reliability"
+      ],
+      "viewpoints": [
+        "applications",
+        "technology",
+        "roadmap"
+      ],
+      "communication": "Weekly steering with the chief architect"
+    },
+    {
+      "id": "sh-ctio",
+      "name": "Chief Technology Officer (Network)",
+      "category": "Executive",
+      "description": "Owns the mobile and fixed network, OSS and spectrum investments.",
+      "power": "high",
+      "interest": "medium",
+      "concerns": [
+        "5G SA rollout",
+        "Network-IT integration",
+        "Resilience of vital services"
+      ],
+      "viewpoints": [
+        "technology",
+        "business"
+      ],
+      "communication": "Technology Design Authority"
+    },
+    {
+      "id": "sh-consumer-director",
+      "name": "Consumer Business Director",
+      "category": "Business",
+      "description": "Runs Odido, Ben and Simpel consumer propositions.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Time-to-market for propositions",
+        "Churn and convergence",
+        "Brand differentiation on shared platforms"
+      ],
+      "viewpoints": [
+        "business",
+        "vision"
+      ],
+      "communication": "Monthly capability review"
+    },
+    {
+      "id": "sh-business-director",
+      "name": "Business Market Director",
+      "category": "Business",
+      "description": "Runs SME, enterprise, public sector and IoT.",
+      "power": "high",
+      "interest": "medium",
+      "concerns": [
+        "Enterprise onboarding lead time",
+        "IoT growth",
+        "SLA transparency"
+      ],
+      "viewpoints": [
+        "business",
+        "applications"
+      ],
+      "communication": "Monthly capability review"
+    },
+    {
+      "id": "sh-chief-architect",
+      "name": "Chief Enterprise Architect",
+      "category": "Architecture",
+      "description": "Leads the Enterprise Architecture Office and chairs the Architecture Review Board.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Coherence of target state",
+        "Adherence to principles",
+        "Traceability from objectives to change"
+      ],
+      "viewpoints": [
+        "preliminary",
+        "vision",
+        "business",
+        "applications",
+        "roadmap",
+        "governance"
+      ],
+      "communication": "Owns the repository; bi-weekly ARB"
+    },
+    {
+      "id": "sh-ciso",
+      "name": "Chief Information Security Officer",
+      "category": "Risk & Compliance",
+      "description": "Accountable for security, NIS2 compliance and incident response.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Zero trust",
+        "Third-party risk",
+        "Detection and response"
+      ],
+      "viewpoints": [
+        "technology",
+        "governance"
+      ],
+      "communication": "ARB and TDA member"
+    },
+    {
+      "id": "sh-data-officer",
+      "name": "Chief Data Officer",
+      "category": "Risk & Compliance",
+      "description": "Leads the Data & Analytics Office and the Data & Privacy Council.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Data ownership",
+        "Privacy and AI use",
+        "Data platform adoption"
+      ],
+      "viewpoints": [
+        "data",
+        "governance"
+      ],
+      "communication": "Chairs the Data & Privacy Council"
+    },
+    {
+      "id": "sh-legal",
+      "name": "Legal, Regulatory & Privacy Counsel",
+      "category": "Risk & Compliance",
+      "description": "Advises on telecom regulation, GDPR, lawful interception and consumer law.",
+      "power": "medium",
+      "interest": "medium",
+      "concerns": [
+        "Regulatory deadlines",
+        "Contract and consent terms"
+      ],
+      "viewpoints": [
+        "governance",
+        "data"
+      ],
+      "communication": "Data & Privacy Council"
+    },
+    {
+      "id": "sh-shareholder",
+      "name": "Shareholder & Supervisory Board",
+      "category": "Owner",
+      "description": "Private-equity owner and supervisory board overseeing the value-creation plan.",
+      "power": "high",
+      "interest": "low",
+      "concerns": [
+        "Return on transformation investment",
+        "Major risk exposure"
+      ],
+      "viewpoints": [
+        "vision"
+      ],
+      "communication": "Half-yearly summary"
+    },
+    {
+      "id": "sh-regulators",
+      "name": "Regulators (ACM, RDI, AP)",
+      "category": "External",
+      "description": "Market, digital-infrastructure and data-protection supervisors.",
+      "power": "high",
+      "interest": "low",
+      "concerns": [
+        "Number portability and switching",
+        "Network resilience and incident reporting",
+        "Personal data protection"
+      ],
+      "viewpoints": [
+        "governance"
+      ],
+      "communication": "Through Legal & Regulatory"
+    },
+    {
+      "id": "sh-consumers",
+      "name": "Consumer customers",
+      "category": "Customer",
+      "description": "Mobile, home internet and TV customers across Odido, Ben and Simpel.",
+      "power": "low",
+      "interest": "high",
+      "concerns": [
+        "Reliable service",
+        "Simple switching and clear bills",
+        "Quick resolution"
+      ],
+      "viewpoints": [
+        "business"
+      ],
+      "communication": "Customer research and tNPS insights"
+    },
+    {
+      "id": "sh-business-customers",
+      "name": "Business & IoT customers",
+      "category": "Customer",
+      "description": "SME owners, enterprise IT administrators and IoT fleet operators.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Self-service administration",
+        "SLA and delivery predictability",
+        "API access"
+      ],
+      "viewpoints": [
+        "business",
+        "applications"
+      ],
+      "communication": "Customer advisory board"
+    },
+    {
+      "id": "sh-frontline",
+      "name": "Care agents & retail staff",
+      "category": "Employee",
+      "description": "Agents, store staff and field engineers who use the systems daily.",
+      "power": "low",
+      "interest": "high",
+      "concerns": [
+        "One customer view",
+        "Fewer swivel-chair tasks",
+        "Good knowledge support"
+      ],
+      "viewpoints": [
+        "applications"
+      ],
+      "communication": "Frontline panels per release"
+    },
+    {
+      "id": "sh-delivery-leads",
+      "name": "Product & engineering leads",
+      "category": "Delivery",
+      "description": "Leads of the product teams and platform teams that build and run the change.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Clear target state",
+        "Platform self-service",
+        "Realistic sequencing"
+      ],
+      "viewpoints": [
+        "applications",
+        "technology",
+        "roadmap"
+      ],
+      "communication": "Architecture community of practice"
+    },
+    {
+      "id": "sh-partners",
+      "name": "Wholesale & delivery partners",
+      "category": "Partner",
+      "description": "Fibre network owners (Open Dutch Fiber, DELTA Fiber, KPN, Glaspoort), installers and logistics partners.",
+      "power": "medium",
+      "interest": "medium",
+      "concerns": [
+        "Stable interface contracts",
+        "Order and appointment quality"
+      ],
+      "viewpoints": [
+        "applications"
+      ],
+      "communication": "Partner integration forum"
+    },
+    {
+      "id": "sh-vendors",
+      "name": "Strategic IT vendors",
+      "category": "Partner",
+      "description": "Suppliers of the core BSS, OSS, cloud and SaaS platforms.",
+      "power": "low",
+      "interest": "medium",
+      "concerns": [
+        "Roadmap alignment",
+        "Clear scope"
+      ],
+      "viewpoints": [
+        "technology"
+      ],
+      "communication": "Quarterly vendor reviews"
+    },
+    {
+      "id": "sh-works-council",
+      "name": "Works council",
+      "category": "Employee",
+      "description": "Employee representation consulted on organizational and monitoring changes.",
+      "power": "medium",
+      "interest": "medium",
+      "concerns": [
+        "Impact on jobs and roles",
+        "Employee monitoring and AI"
+      ],
+      "viewpoints": [
+        "vision"
+      ],
+      "communication": "Formal advice requests"
+    }
+  ]
+}

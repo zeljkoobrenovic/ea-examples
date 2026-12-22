@@ -1,0 +1,638 @@
+{
+  "capabilities": [
+    {
+      "id": "cap-engagement",
+      "name": "Customer Engagement & Sales",
+      "description": "Attract, convert and retain customers across channels.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-marketing",
+      "children": [
+        {
+          "id": "cap-campaigns",
+          "name": "Campaign & Offer Personalization",
+          "description": "Target segments and individuals with relevant offers.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-marketing"
+        },
+        {
+          "id": "cap-lead-mgmt",
+          "name": "Lead & Opportunity Management",
+          "description": "Manage business leads, opportunities and tenders.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-business"
+        },
+        {
+          "id": "cap-omnichannel-sales",
+          "name": "Omnichannel Sales",
+          "description": "Sell consistently in web, app, store and telesales.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-retail",
+          "children": [
+            {
+              "id": "cap-online-sales",
+              "name": "Online Shop",
+              "description": "Self-service purchase journeys for all brands.",
+              "importance": "high",
+              "maturity": 3,
+              "targetMaturity": 5,
+              "investment": "invest",
+              "ownerId": "org-consumer"
+            },
+            {
+              "id": "cap-retail-sales",
+              "name": "Retail Store Sales",
+              "description": "Assisted sales in Odido stores.",
+              "importance": "medium",
+              "maturity": 3,
+              "targetMaturity": 3,
+              "investment": "maintain",
+              "ownerId": "org-retail"
+            },
+            {
+              "id": "cap-telesales",
+              "name": "Telesales",
+              "description": "Outbound and inbound phone sales.",
+              "importance": "low",
+              "maturity": 2,
+              "targetMaturity": 2,
+              "investment": "divest",
+              "ownerId": "org-retail"
+            }
+          ]
+        },
+        {
+          "id": "cap-cpq",
+          "name": "Configure, Price & Quote",
+          "description": "Configure bundles and business quotes from the catalogue.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-business"
+        },
+        {
+          "id": "cap-retention",
+          "name": "Retention & Loyalty",
+          "description": "Predict churn and act with next-best actions and loyalty benefits.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-marketing"
+        }
+      ]
+    },
+    {
+      "id": "cap-product",
+      "name": "Product & Offer Management",
+      "description": "Define, price and govern products and offers for all brands.",
+      "importance": "high",
+      "maturity": 2,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-consumer",
+      "children": [
+        {
+          "id": "cap-product-catalog",
+          "name": "Product Catalog Management",
+          "description": "One catalogue of product specifications and offers across brands.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-consumer"
+        },
+        {
+          "id": "cap-pricing",
+          "name": "Pricing & Promotions",
+          "description": "Manage price plans, discounts and convergence benefits.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-consumer"
+        },
+        {
+          "id": "cap-content-partners",
+          "name": "Content & Partner Propositions",
+          "description": "Bundle TV, streaming and partner services.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-consumer-home"
+        },
+        {
+          "id": "cap-device-portfolio",
+          "name": "Device & Accessory Portfolio",
+          "description": "Select, stock and price handsets and home equipment.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-consumer-mobile"
+        }
+      ]
+    },
+    {
+      "id": "cap-customer-mgmt",
+      "name": "Customer & Account Management",
+      "description": "Know customers, their accounts, roles and permissions.",
+      "importance": "high",
+      "maturity": 2,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-customer-ops",
+      "children": [
+        {
+          "id": "cap-identity",
+          "name": "Customer Identity & Access",
+          "description": "Login, authentication and delegation for all brands.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-it"
+        },
+        {
+          "id": "cap-party-mgmt",
+          "name": "Party & Account Management",
+          "description": "Maintain parties, accounts, households and hierarchies.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-customer-ops"
+        },
+        {
+          "id": "cap-consent",
+          "name": "Consent & Preference Management",
+          "description": "Capture and enforce marketing and data-use consent.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-legal"
+        },
+        {
+          "id": "cap-business-admin",
+          "name": "Business Account & Fleet Administration",
+          "description": "Let business admins manage users, lines and permissions.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-business-sme"
+        }
+      ]
+    },
+    {
+      "id": "cap-fulfilment",
+      "name": "Order & Service Fulfilment",
+      "description": "Turn orders into working services.",
+      "importance": "high",
+      "maturity": 2,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-fulfilment",
+      "children": [
+        {
+          "id": "cap-serviceability",
+          "name": "Address & Coverage Qualification",
+          "description": "Determine what can be delivered at an address on which network.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-consumer-home"
+        },
+        {
+          "id": "cap-order-orchestration",
+          "name": "Order Orchestration",
+          "description": "Decompose and track orders across systems and partners.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-fulfilment"
+        },
+        {
+          "id": "cap-number-porting",
+          "name": "Number Portability",
+          "description": "Port numbers in and out within regulatory timelines.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-fulfilment"
+        },
+        {
+          "id": "cap-sim-lifecycle",
+          "name": "SIM & eSIM Lifecycle",
+          "description": "Issue, activate, swap and retire SIMs and eSIM profiles.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-consumer-mobile"
+        },
+        {
+          "id": "cap-fixed-provisioning",
+          "name": "Fixed Access Provisioning",
+          "description": "Order and activate fixed lines on partner fibre and copper.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-wholesale"
+        },
+        {
+          "id": "cap-installation",
+          "name": "Installation & Logistics",
+          "description": "Ship equipment and coordinate installation appointments.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-fulfilment"
+        }
+      ]
+    },
+    {
+      "id": "cap-billing",
+      "name": "Billing, Revenue & Charging",
+      "description": "Rate, charge, bill and collect revenue.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-billing-ops",
+      "children": [
+        {
+          "id": "cap-charging",
+          "name": "Online Charging & Rating",
+          "description": "Real-time charging, balances and spend controls.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-it"
+        },
+        {
+          "id": "cap-invoicing",
+          "name": "Billing & Invoicing",
+          "description": "Produce correct, convergent invoices.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-billing-ops"
+        },
+        {
+          "id": "cap-payments",
+          "name": "Payments & Collections",
+          "description": "Collect payments and manage arrears.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-billing-ops"
+        },
+        {
+          "id": "cap-revenue-assurance",
+          "name": "Revenue Assurance & Fraud",
+          "description": "Detect leakage and fraud across the order-to-cash chain.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-billing-ops"
+        },
+        {
+          "id": "cap-settlement",
+          "name": "Partner & Interconnect Settlement",
+          "description": "Settle roaming, interconnect, wholesale and content partners.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-finance"
+        }
+      ]
+    },
+    {
+      "id": "cap-service",
+      "name": "Customer Service & Assurance",
+      "description": "Help customers and resolve issues.",
+      "importance": "high",
+      "maturity": 2,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-care",
+      "children": [
+        {
+          "id": "cap-case-mgmt",
+          "name": "Case & Contact Management",
+          "description": "Handle contacts and cases across channels with one view.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-care"
+        },
+        {
+          "id": "cap-knowledge",
+          "name": "Knowledge & Guided Resolution",
+          "description": "Give agents and customers the right answer and next step.",
+          "importance": "high",
+          "maturity": 1,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-care"
+        },
+        {
+          "id": "cap-self-service",
+          "name": "Digital Self-Service",
+          "description": "Let customers manage services in app and web.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-consumer"
+        },
+        {
+          "id": "cap-notifications",
+          "name": "Customer Notifications",
+          "description": "Inform customers proactively across channels.",
+          "importance": "medium",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-care"
+        },
+        {
+          "id": "cap-field-service",
+          "name": "Field Service Management",
+          "description": "Dispatch and track engineers and installers.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-fulfilment"
+        }
+      ]
+    },
+    {
+      "id": "cap-network-ops",
+      "name": "Network & Service Operations",
+      "description": "Plan, operate and assure the network and services.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-network",
+      "children": [
+        {
+          "id": "cap-inventory",
+          "name": "Service & Resource Inventory",
+          "description": "Know which resources deliver which customer services.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-network"
+        },
+        {
+          "id": "cap-network-planning",
+          "name": "Network Planning & Rollout",
+          "description": "Plan capacity, sites and 5G rollout.",
+          "importance": "medium",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-network"
+        },
+        {
+          "id": "cap-network-assurance",
+          "name": "Network Fault & Performance Management",
+          "description": "Detect, correlate and resolve network faults.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-network"
+        },
+        {
+          "id": "cap-service-orchestration",
+          "name": "Network Service Orchestration",
+          "description": "Automate activation and change of network services.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-network",
+          "children": [
+            {
+              "id": "cap-network-slicing",
+              "name": "5G Network Slicing",
+              "description": "Offer and manage dedicated 5G slices for business use.",
+              "importance": "medium",
+              "maturity": 1,
+              "targetMaturity": 3,
+              "investment": "invest",
+              "ownerId": "org-network"
+            },
+            {
+              "id": "cap-fwa-activation",
+              "name": "FWA Activation",
+              "description": "Zero-touch activation of Klik&Klaar 5G home routers.",
+              "importance": "high",
+              "maturity": 2,
+              "targetMaturity": 4,
+              "investment": "invest",
+              "ownerId": "org-network"
+            }
+          ]
+        },
+        {
+          "id": "cap-wholesale-access",
+          "name": "Wholesale Access Management",
+          "description": "Manage access contracts and ordering with fibre partners.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-wholesale"
+        }
+      ]
+    },
+    {
+      "id": "cap-business-solutions",
+      "name": "Business & IoT Solutions",
+      "description": "Deliver managed business connectivity, communications and IoT.",
+      "importance": "high",
+      "maturity": 2,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-business",
+      "children": [
+        {
+          "id": "cap-managed-network",
+          "name": "Managed WAN & Cloud Connect",
+          "description": "Design, deliver and operate business networks.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-business-enterprise"
+        },
+        {
+          "id": "cap-unified-comms",
+          "name": "Unified Communications",
+          "description": "Business calling, Teams integration and contact centre services.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-business-enterprise"
+        },
+        {
+          "id": "cap-iot-connectivity",
+          "name": "IoT Connectivity Management",
+          "description": "Manage IoT SIM fleets via portal and APIs.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-iot"
+        },
+        {
+          "id": "cap-sla-management",
+          "name": "Enterprise Service Level Management",
+          "description": "Report and manage SLAs for business customers.",
+          "importance": "medium",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-business-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "cap-enterprise",
+      "name": "Enterprise Management",
+      "description": "Run the company and its change.",
+      "importance": "medium",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "maintain",
+      "ownerId": "org-finance",
+      "children": [
+        {
+          "id": "cap-finance",
+          "name": "Financial Management",
+          "description": "Accounting, planning and reporting.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-finance"
+        },
+        {
+          "id": "cap-procurement",
+          "name": "Procurement & Supplier Management",
+          "description": "Source, contract and manage suppliers.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-finance"
+        },
+        {
+          "id": "cap-workforce",
+          "name": "Workforce Management",
+          "description": "HR administration, planning and learning.",
+          "importance": "low",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-people"
+        },
+        {
+          "id": "cap-data-analytics",
+          "name": "Data & Analytics",
+          "description": "Turn data into decisions and AI products.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-data-office",
+          "children": [
+            {
+              "id": "cap-bi",
+              "name": "Reporting & BI",
+              "description": "Trusted management and operational reporting.",
+              "importance": "medium",
+              "maturity": 3,
+              "targetMaturity": 4,
+              "investment": "maintain",
+              "ownerId": "org-data-office"
+            },
+            {
+              "id": "cap-ai",
+              "name": "AI & Advanced Analytics",
+              "description": "Machine learning and generative AI products.",
+              "importance": "high",
+              "maturity": 1,
+              "targetMaturity": 4,
+              "investment": "invest",
+              "ownerId": "org-data-office"
+            }
+          ]
+        },
+        {
+          "id": "cap-security-mgmt",
+          "name": "Security & Identity Governance",
+          "description": "Protect assets, detect threats and govern access.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-security"
+        },
+        {
+          "id": "cap-regulatory",
+          "name": "Regulatory & Legal Compliance",
+          "description": "Meet telecom, privacy and lawful interception obligations.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-legal"
+        },
+        {
+          "id": "cap-architecture",
+          "name": "Architecture & Portfolio Management",
+          "description": "Govern the target state and the change portfolio.",
+          "importance": "medium",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-ea"
+        }
+      ]
+    }
+  ]
+}
