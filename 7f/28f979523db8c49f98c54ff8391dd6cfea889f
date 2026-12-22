@@ -1,0 +1,39 @@
+_config/architectures/financial-services/bux/media/plateaus/pl-t2.prompt.txt
+  s_27f68ae2964432::t_a0927df54a7072 1-37
+_config/architectures/financial-services/bux/media/plateaus/pl-target.prompt.txt
+  s_27f68ae2964432::t_a0927df54a7072 1-35
+_config/architectures/financial-services/bux/media/plateaus/pl-baseline.prompt.txt
+  s_27f68ae2964432::t_a0927df54a7072 1-35
+_config/architectures/financial-services/bux/media/plateaus/pl-baseline.alt.txt
+  s_27f68ae2964432::t_a0927df54a7072 1
+_config/architectures/financial-services/bux/media/plateaus/pl-t1.alt.txt
+  s_27f68ae2964432::t_a0927df54a7072 1
+_config/architectures/financial-services/bux/media/plateaus/pl-t1.prompt.txt
+  s_27f68ae2964432::t_a0927df54a7072 1-37
+_config/architectures/financial-services/bux/media/overview.prompt.txt
+  s_27f68ae2964432::t_a0927df54a7072 1-69
+_config/architectures/financial-services/bux/media/plateaus/pl-t2.alt.txt
+  s_27f68ae2964432::t_a0927df54a7072 1
+_config/architectures/financial-services/bux/media/overview.alt.txt
+  s_27f68ae2964432::t_a0927df54a7072 1
+_config/architectures/financial-services/bux/media/plateaus/pl-target.alt.txt
+  s_27f68ae2964432::t_a0927df54a7072 1
+docs/financial-services/bux/repository.js
+  s_27f68ae2964432::t_a1e30b410e01b3 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f28f979523db8c49f98c54ff8391dd6cfea889f",
+  "prompts": {},
+  "sessions": {
+    "s_27f68ae2964432": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f2e474cc-5295-48c4-bf9d-2b3788009081",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zeljko Obrenovic <zeljkoobrenovic@yahoo.com>"
+    }
+  }
+}
