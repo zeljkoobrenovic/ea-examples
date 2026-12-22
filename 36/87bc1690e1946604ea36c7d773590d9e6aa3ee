@@ -1,0 +1,255 @@
+.gitignore
+  s_27f68ae2964432::t_e95bfe2bc9e98d 1-12
+AGENTS.md
+  s_27f68ae2964432::t_b3c4361a98584d 1-33
+README.md
+  s_27f68ae2964432::t_3394fd27e65060 1-72
+_config/architectures/telecom/odido/_architecture/ARCHITECTURE.md
+  s_27f68ae2964432::t_61d79ddd3ea907 1-98
+_config/architectures/telecom/odido/applications/applications.json
+  s_27f68ae2964432::t_3f8837f897d9e5 1-2303
+_config/architectures/telecom/odido/applications/interfaces.json
+  s_27f68ae2964432::t_c15d6c9b598354 1-932
+_config/architectures/telecom/odido/business/capabilities.json
+  s_27f68ae2964432::t_2bbcbb83ef6132 1-638
+_config/architectures/telecom/odido/business/organization.json
+  s_27f68ae2964432::t_2da43a7c5a7073 1-197
+_config/architectures/telecom/odido/business/value-streams.json
+  s_27f68ae2964432::t_a2d50f8be4e6da 1-334
+_config/architectures/telecom/odido/data/data-entities.json
+  s_27f68ae2964432::t_e8ec7110edbbdb 1-778
+_config/architectures/telecom/odido/governance/decisions.json
+  s_27f68ae2964432::t_5a0c5b07b9e387 1-542
+_config/architectures/telecom/odido/governance/requirements.json
+  s_27f68ae2964432::t_17b6c0a3de82a8 1-407
+_config/architectures/telecom/odido/governance/risks.json
+  s_27f68ae2964432::t_87523fd53305ac 1-279
+_config/architectures/telecom/odido/media/icons/tech-5g-core.alt.txt
+  s_27f68ae2964432::t_0f4dba2bcb4ac6 1
+_config/architectures/telecom/odido/media/icons/tech-5g-core.svg
+  s_27f68ae2964432::t_d6391f78733340 1
+_config/architectures/telecom/odido/media/icons/tech-apigee.alt.txt
+  s_27f68ae2964432::t_3a6dfc004036b6 1
+_config/architectures/telecom/odido/media/icons/tech-apigee.svg
+  s_27f68ae2964432::t_1cd0ea224d6de5 1
+_config/architectures/telecom/odido/media/icons/tech-argocd.alt.txt
+  s_27f68ae2964432::t_43b820a2c98463 1
+_config/architectures/telecom/odido/media/icons/tech-argocd.svg
+  s_27f68ae2964432::t_6138baa2b02465 1
+_config/architectures/telecom/odido/media/icons/tech-aws.alt.txt
+  s_27f68ae2964432::t_30a73fc33efa6a 1
+_config/architectures/telecom/odido/media/icons/tech-aws.svg
+  s_27f68ae2964432::t_98600f6f1e10da 1-3
+_config/architectures/telecom/odido/media/icons/tech-backstage.alt.txt
+  s_27f68ae2964432::t_263e1f259a2605 1
+_config/architectures/telecom/odido/media/icons/tech-backstage.svg
+  s_27f68ae2964432::t_c2496540cd7e62 1
+_config/architectures/telecom/odido/media/icons/tech-camunda.alt.txt
+  s_27f68ae2964432::t_4902c1fe4bb686 1
+_config/architectures/telecom/odido/media/icons/tech-camunda.svg
+  s_27f68ae2964432::t_3ae841e8ad74f6 1
+_config/architectures/telecom/odido/media/icons/tech-contentful.alt.txt
+  s_27f68ae2964432::t_fcc3317975ed1f 1
+_config/architectures/telecom/odido/media/icons/tech-contentful.svg
+  s_27f68ae2964432::t_0f5df84c222a38 1
+_config/architectures/telecom/odido/media/icons/tech-databricks.alt.txt
+  s_27f68ae2964432::t_b7aad880810a6d 1
+_config/architectures/telecom/odido/media/icons/tech-databricks.svg
+  s_27f68ae2964432::t_0c03f3aafe555e 1
+_config/architectures/telecom/odido/media/icons/tech-dotnet.alt.txt
+  s_27f68ae2964432::t_b86e702af9676c 1
+_config/architectures/telecom/odido/media/icons/tech-dotnet.svg
+  s_27f68ae2964432::t_cbc4d43bc14577 1
+_config/architectures/telecom/odido/media/icons/tech-dynatrace.alt.txt
+  s_27f68ae2964432::t_95890014d52fe3 1
+_config/architectures/telecom/odido/media/icons/tech-dynatrace.svg
+  s_27f68ae2964432::t_ec3918f4285bd4 1
+_config/architectures/telecom/odido/media/icons/tech-eks.alt.txt
+  s_27f68ae2964432::t_84eea48f23e921 1
+_config/architectures/telecom/odido/media/icons/tech-eks.svg
+  s_27f68ae2964432::t_d6ed5d05ee7d88 1
+_config/architectures/telecom/odido/media/icons/tech-entra.alt.txt
+  s_27f68ae2964432::t_9c835a82ea5bb2 1
+_config/architectures/telecom/odido/media/icons/tech-entra.svg
+  s_27f68ae2964432::t_cbd474bdd164fa 1
+_config/architectures/telecom/odido/media/icons/tech-ericsson-charging.alt.txt
+  s_27f68ae2964432::t_974d2df25283a8 1
+_config/architectures/telecom/odido/media/icons/tech-ericsson-charging.svg
+  s_27f68ae2964432::t_15f566e1582036 1
+_config/architectures/telecom/odido/media/icons/tech-gitlab.alt.txt
+  s_27f68ae2964432::t_ae856726384e95 1
+_config/architectures/telecom/odido/media/icons/tech-gitlab.svg
+  s_27f68ae2964432::t_9d01b3cccf1cb7 1
+_config/architectures/telecom/odido/media/icons/tech-grafana.alt.txt
+  s_27f68ae2964432::t_9a6633069a28e5 1
+_config/architectures/telecom/odido/media/icons/tech-grafana.svg
+  s_27f68ae2964432::t_21b186d6955553 1
+_config/architectures/telecom/odido/media/icons/tech-hadoop.alt.txt
+  s_27f68ae2964432::t_e6e7b8ce000853 1
+_config/architectures/telecom/odido/media/icons/tech-hadoop.svg
+  s_27f68ae2964432::t_bd16f06a505853 1
+_config/architectures/telecom/odido/media/icons/tech-java.alt.txt
+  s_27f68ae2964432::t_fe963ad260812a 1
+_config/architectures/telecom/odido/media/icons/tech-java.svg
+  s_27f68ae2964432::t_13d49de1debfe7 1
+_config/architectures/telecom/odido/media/icons/tech-java8.alt.txt
+  s_27f68ae2964432::t_aa58e8bb00a6d3 1
+_config/architectures/telecom/odido/media/icons/tech-java8.svg
+  s_27f68ae2964432::t_c5ea83cd917b8d 1
+_config/architectures/telecom/odido/media/icons/tech-jenkins.alt.txt
+  s_27f68ae2964432::t_4c214195bc8099 1
+_config/architectures/telecom/odido/media/icons/tech-jenkins.svg
+  s_27f68ae2964432::t_1104a8620198bd 1
+_config/architectures/telecom/odido/media/icons/tech-kafka.alt.txt
+  s_27f68ae2964432::t_ab47f20a21f77a 1
+_config/architectures/telecom/odido/media/icons/tech-kafka.svg
+  s_27f68ae2964432::t_70972ff7ffb948 1
+_config/architectures/telecom/odido/media/icons/tech-logo-sources.json
+  s_27f68ae2964432::t_2506befa7af2d2 1-217
+_config/architectures/telecom/odido/media/icons/tech-mobile-native.alt.txt
+  s_27f68ae2964432::t_86ac88b992d04a 1
+_config/architectures/telecom/odido/media/icons/tech-mobile-native.svg
+  s_27f68ae2964432::t_397cdf5e2339dc 1
+_config/architectures/telecom/odido/media/icons/tech-nodejs.alt.txt
+  s_27f68ae2964432::t_0280c32cbc5c2f 1
+_config/architectures/telecom/odido/media/icons/tech-nodejs.svg
+  s_27f68ae2964432::t_6cad5bdc89fd4a 1
+_config/architectures/telecom/odido/media/icons/tech-nso.alt.txt
+  s_27f68ae2964432::t_bda720e2a84d6b 1
+_config/architectures/telecom/odido/media/icons/tech-nso.svg
+  s_27f68ae2964432::t_d183c78bdd2ca6 1
+_config/architectures/telecom/odido/media/icons/tech-openshift.alt.txt
+  s_27f68ae2964432::t_09125823db89a6 1
+_config/architectures/telecom/odido/media/icons/tech-openshift.svg
+  s_27f68ae2964432::t_425e42d3ff680e 1
+_config/architectures/telecom/odido/media/icons/tech-oracle-db.alt.txt
+  s_27f68ae2964432::t_9353c739f7ac81 1
+_config/architectures/telecom/odido/media/icons/tech-oracle-db.svg
+  s_27f68ae2964432::t_029b650ac1d9cb 1
+_config/architectures/telecom/odido/media/icons/tech-otel.alt.txt
+  s_27f68ae2964432::t_badeb34b9512a3 1
+_config/architectures/telecom/odido/media/icons/tech-otel.svg
+  s_27f68ae2964432::t_cc966acad9e9d8 1
+_config/architectures/telecom/odido/media/icons/tech-postgres.alt.txt
+  s_27f68ae2964432::t_3d2a6c2c9285d6 1
+_config/architectures/telecom/odido/media/icons/tech-postgres.svg
+  s_27f68ae2964432::t_4aeacbb7175373 1
+_config/architectures/telecom/odido/media/icons/tech-private-cloud.alt.txt
+  s_27f68ae2964432::t_2952f5da0f9bbc 1
+_config/architectures/telecom/odido/media/icons/tech-private-cloud.svg
+  s_27f68ae2964432::t_e8bb98658f6e20 1
+_config/architectures/telecom/odido/media/icons/tech-react.alt.txt
+  s_27f68ae2964432::t_0206243eec2643 1
+_config/architectures/telecom/odido/media/icons/tech-react.svg
+  s_27f68ae2964432::t_49ce4c9f2cb366 1
+_config/architectures/telecom/odido/media/icons/tech-redis.alt.txt
+  s_27f68ae2964432::t_86e15f544b3798 1
+_config/architectures/telecom/odido/media/icons/tech-redis.svg
+  s_27f68ae2964432::t_6fee8d6ef702a7 1
+_config/architectures/telecom/odido/media/icons/tech-sagemaker.alt.txt
+  s_27f68ae2964432::t_266514cd6fc41f 1
+_config/architectures/telecom/odido/media/icons/tech-sagemaker.svg
+  s_27f68ae2964432::t_f4d37adb5b5542 1-3
+_config/architectures/telecom/odido/media/icons/tech-salesforce.alt.txt
+  s_27f68ae2964432::t_a06efdd0643d63 1
+_config/architectures/telecom/odido/media/icons/tech-salesforce.svg
+  s_27f68ae2964432::t_bee5bad95f6bf7 1
+_config/architectures/telecom/odido/media/icons/tech-sap-ecc.alt.txt
+  s_27f68ae2964432::t_7ded13f2280aeb 1
+_config/architectures/telecom/odido/media/icons/tech-sap-ecc.svg
+  s_27f68ae2964432::t_bfe2f5b4ada526 1
+_config/architectures/telecom/odido/media/icons/tech-sap-s4.alt.txt
+  s_27f68ae2964432::t_e4ae84e6a3a0d8 1
+_config/architectures/telecom/odido/media/icons/tech-sap-s4.svg
+  s_27f68ae2964432::t_cde12220f22319 1
+_config/architectures/telecom/odido/media/icons/tech-sentinel.alt.txt
+  s_27f68ae2964432::t_77fafe033fc812 1
+_config/architectures/telecom/odido/media/icons/tech-sentinel.svg
+  s_27f68ae2964432::t_957f75f827b77a 1
+_config/architectures/telecom/odido/media/icons/tech-sitecore.alt.txt
+  s_27f68ae2964432::t_f512db72651494 1
+_config/architectures/telecom/odido/media/icons/tech-sitecore.svg
+  s_27f68ae2964432::t_4adbbefd9be6e8 1
+_config/architectures/telecom/odido/media/icons/tech-snowflake.alt.txt
+  s_27f68ae2964432::t_758968d1efe815 1
+_config/architectures/telecom/odido/media/icons/tech-snowflake.svg
+  s_27f68ae2964432::t_5527d729903ae2 1
+_config/architectures/telecom/odido/media/icons/tech-solaris.alt.txt
+  s_27f68ae2964432::t_969acfec6ea50d 1
+_config/architectures/telecom/odido/media/icons/tech-solaris.svg
+  s_27f68ae2964432::t_89a4262b647562 1
+_config/architectures/telecom/odido/media/icons/tech-splunk.alt.txt
+  s_27f68ae2964432::t_b02c45263f5cdb 1
+_config/architectures/telecom/odido/media/icons/tech-splunk.svg
+  s_27f68ae2964432::t_f16bc9c5b6bdbf 1
+_config/architectures/telecom/odido/media/icons/tech-teradata.alt.txt
+  s_27f68ae2964432::t_5459e0baaabf92 1
+_config/architectures/telecom/odido/media/icons/tech-teradata.svg
+  s_27f68ae2964432::t_aedc02f21140c8 1
+_config/architectures/telecom/odido/media/icons/tech-terraform.alt.txt
+  s_27f68ae2964432::t_1a13e5912c48d2 1
+_config/architectures/telecom/odido/media/icons/tech-terraform.svg
+  s_27f68ae2964432::t_f1cb6bf68f946c 1
+_config/architectures/telecom/odido/media/icons/tech-tmf-apis.alt.txt
+  s_27f68ae2964432::t_90781b971ad166 1
+_config/architectures/telecom/odido/media/icons/tech-tmf-apis.svg
+  s_27f68ae2964432::t_ae8dfe57dbaf49 1
+_config/architectures/telecom/odido/media/icons/tech-weblogic.alt.txt
+  s_27f68ae2964432::t_8777108dfb43ec 1
+_config/architectures/telecom/odido/media/icons/tech-weblogic.svg
+  s_27f68ae2964432::t_ed6556bcfba1b3 1
+_config/architectures/telecom/odido/media/overview.alt.txt
+  s_27f68ae2964432::t_18ee82984d7b31 1
+_config/architectures/telecom/odido/media/overview.prompt.txt
+  s_27f68ae2964432::t_8eaf634cc66400 1-69
+_config/architectures/telecom/odido/media/plateaus/pl-baseline.alt.txt
+  s_27f68ae2964432::t_307d83de89a786 1
+_config/architectures/telecom/odido/media/plateaus/pl-baseline.prompt.txt
+  s_27f68ae2964432::t_077cf2a72dfb13 1-36
+_config/architectures/telecom/odido/media/plateaus/pl-t1.alt.txt
+  s_27f68ae2964432::t_e06f7608d17612 1
+_config/architectures/telecom/odido/media/plateaus/pl-t1.prompt.txt
+  s_27f68ae2964432::t_1651a400cccfd6 1-37
+_config/architectures/telecom/odido/media/plateaus/pl-t2.alt.txt
+  s_27f68ae2964432::t_32e468838d2982 1
+_config/architectures/telecom/odido/media/plateaus/pl-t2.prompt.txt
+  s_27f68ae2964432::t_7b41d0967ae816 1-37
+_config/architectures/telecom/odido/media/plateaus/pl-target.alt.txt
+  s_27f68ae2964432::t_8e05d52143fd4d 1
+_config/architectures/telecom/odido/media/plateaus/pl-target.prompt.txt
+  s_27f68ae2964432::t_295fa040a31d7a 1-36
+_config/architectures/telecom/odido/preliminary/governance.json
+  s_27f68ae2964432::t_8fd3e6dd0f6a41 1-241
+_config/architectures/telecom/odido/preliminary/principles.json
+  s_27f68ae2964432::t_ef4111d3f40dc4 1-184
+_config/architectures/telecom/odido/roadmap/roadmap.json
+  s_27f68ae2964432::t_742074c60b1d40 1-1094
+_config/architectures/telecom/odido/start/config.json
+  s_27f68ae2964432::t_f0f92d3ea6ad0c 1-17
+_config/architectures/telecom/odido/technology/technology.json
+  s_27f68ae2964432::t_b365558346f1ce 1-780
+_config/architectures/telecom/odido/vision/stakeholders.json
+  s_27f68ae2964432::t_c8f79f2c0c9a8f 1-340
+_config/architectures/telecom/odido/vision/vision.json
+  s_27f68ae2964432::t_5499de88e1f5e6 1-343
+eascapes.json
+  s_27f68ae2964432::t_d5b3931c998a7d 1-4
+eascapes.py
+  s_27f68ae2964432::t_3dfc7c7231acb1 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3687bc1690e1946604ea36c7d773590d9e6aa3ee",
+  "prompts": {},
+  "sessions": {
+    "s_27f68ae2964432": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f2e474cc-5295-48c4-bf9d-2b3788009081",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zeljko Obrenovic <zeljkoobrenovic@yahoo.com>"
+    }
+  }
+}
