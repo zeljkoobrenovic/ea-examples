@@ -1,0 +1,1 @@
+BUX, baseline state 2026-12: A fintech stack inside a bank (52 applications in production, 51 operated by BUX; 61% of position and cash records reconciled automatically; 1 capability on a group platform (clearing & custody)).
