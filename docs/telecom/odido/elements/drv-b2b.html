@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Business and IoT growth ambition · Driver (Odido)</title>
+    <style>
+    .breadcrumbs-container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 0;
+        padding: 6px 4px;
+        font-size: 80%;
+        color: #5b6472;
+    }
+
+    .breadcrumb {
+    }
+
+    .breadcrumb a {
+        text-decoration: none;
+        color: #343434;
+    }
+</style>
+<script>
+    // Pages shown inside the start page's viewer get their section links,
+    // breadcrumbs and sibling-page icon strips from its sidebar and top bar,
+    // so hide their own.
+    if (window.self !== window.top) {
+        document.documentElement.classList.add('embedded');
+        // Keep links to other Productscape pages inside the viewer instead of a new
+        // browser tab, where they would show without the sidebar.
+        document.addEventListener('click', event => {
+            const link = event.target.closest && event.target.closest('a[target="_blank"]');
+            const href = link && link.getAttribute('href');
+            if (!href || href.startsWith('#') || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) return;
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            window.location.href = link.href;
+        }, true);
+    }
+</script>
+<style>
+    html.embedded .site-nav,
+    html.embedded #breadcrumbs,
+    html.embedded .image-tabs,
+    html.embedded .nav-strip,
+    html.embedded .channel-nav,
+    html.embedded .section-tabs {
+        display: none !important;
+    }
+</style>
+
+    <style>
+    /* Shared design tokens for all generated pages.
+       Canonical palette promoted from the evidence-explorer page, plus the
+       de-facto grays/blues already used across templates. New CSS should use
+       these instead of hex literals; existing literals migrate opportunistically. */
+    :root {
+        /* surfaces */
+        --bg: #f6f8fb;
+        --panel: #ffffff;
+        --surface: #f8fafc;
+        --surface-muted: #eef2f7;
+        --surface-fallback: #f8fafc;
+
+        /* text */
+        --ink: #1f2430;
+        --ink-soft: #5b6472;
+        --muted: #6b7280;
+        --muted-strong: #8a94a6;
+
+        /* lines and borders */
+        --line: #e5e7eb;
+        --line-strong: #d1d5db;
+        --group-border: #d8e0ea;
+
+        /* accent */
+        --accent: #2563eb;
+        --accent-ink: #1d4ed8;
+        --accent-soft: #eff4ff;
+        --accent-line: #c9dbff;
+        --highlight-color: #dbeafe;
+
+        /* shape and depth */
+        --radius: 14px;
+        --radius-sm: 10px;
+        --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 18px rgba(16, 24, 40, 0.06);
+        --shadow-hover: 0 2px 6px rgba(16, 24, 40, 0.08), 0 14px 30px rgba(16, 24, 40, 0.12);
+        --card-shadow: rgba(0, 0, 0, 0.15) 0px 2px 8px;
+    }
+</style>
+
+    <style>
+    .tab {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid #e5e7eb;
+        margin-bottom: 24px;
+    }
+
+    .tab button {
+        position: relative;
+        background-color: transparent;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        padding: 11px 16px;
+        margin-bottom: -1px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        color: #6b7280;
+        border-bottom: 2px solid transparent;
+        border-radius: 8px 8px 0 0;
+        transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tab button:hover {
+        color: #1f2937;
+        background-color: #f3f4f6;
+    }
+
+    .tab button:focus-visible {
+        outline: 2px solid #1d4ed8;
+        outline-offset: -2px;
+    }
+
+    .tab button.active {
+        color: #1d4ed8;
+        border-bottom-color: #1d4ed8;
+    }
+
+    .tabcontent {
+        display: none;
+        padding: 2px 2px;
+        animation: tabContentFade 0.2s ease;
+    }
+
+    @keyframes tabContentFade {
+        from {
+            opacity: 0;
+            transform: translateY(3px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 720px) {
+        .tab {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .tab button {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 0;
+            border-bottom: 1px solid #e5e7eb;
+            border-radius: 0;
+        }
+
+        .tab button.active {
+            border-bottom-color: #1d4ed8;
+        }
+    }
+</style>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Ubuntu:400,500,700&display=swap">
+<style>
+    /* Shared enterprise-architecture page styles. Layer colours come from the
+       metamodel at runtime (--layer, --layer-soft on each element chip). */
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: Ubuntu, Optima, Segoe, "Segoe UI", Candara, Calibri, Arial, sans-serif;
+        color: var(--ink);
+        background: #fff;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+    .ea-page { max-width: 1480px; margin: 0 auto; padding: 0 28px 48px; }
+
+    /* ---------- section navigation (productscape site-nav) ---------- */
+    .ea-nav { max-width: 1480px; margin: 0 auto; padding: 6px 28px 0; }
+    .site-nav {
+        display: flex; flex-wrap: wrap; gap: 2px; align-items: center;
+        margin: 2px 0 6px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 13px;
+    }
+    .site-nav a { color: var(--muted); padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+    .site-nav a:hover { color: var(--accent-ink); background: #eff6ff; }
+    .site-nav a.active { color: var(--accent-ink); font-weight: 600; background: var(--highlight-color); }
+    .phase-letter {
+        display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px;
+        padding: 0 4px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; background: var(--layer, #475569);
+    }
+    html.embedded .ea-nav { display: none !important; }
+    html.embedded .ea-page { padding-top: 14px; }
+
+    /* ---------- hero (productscape page header) ---------- */
+    .ea-hero { display: flex; gap: 20px; align-items: flex-start; padding: 10px 0 6px; }
+    .hero-icon { flex: none; width: 92px; height: 92px; padding-top: 8px; }
+    .hero-icon svg, .hero-icon img { width: 100%; height: 100%; display: block; }
+    .hero-copy { min-width: 0; }
+    .page-type-badge {
+        display: inline-block; padding: 2px 6px; border-radius: 999px; border: 1px dashed #989898;
+        text-transform: uppercase; color: #8c8c8c; font-size: 11px; letter-spacing: 0.04em;
+    }
+    .ea-hero h1 { font-size: 52px; line-height: 1.1; font-weight: 400; margin: 4px 0 6px; }
+    .ea-hero .subtitle { color: var(--muted); font-size: 18px; line-height: 1.4; max-width: 960px; margin: 0 0 12px; }
+    .stat-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .stat {
+        font-size: 12px; color: var(--accent-ink); background: var(--accent-soft);
+        border: 1px solid var(--accent-line); border-radius: 999px; padding: 2px 10px;
+    }
+    .stat b { font-weight: 700; }
+    @media (max-width: 900px) {
+        .ea-hero { gap: 12px; }
+        .hero-icon { width: 56px; height: 56px; }
+        .ea-hero h1 { font-size: 32px; }
+        .ea-page, .ea-nav { padding-left: 16px; padding-right: 16px; }
+    }
+
+    /* Gemini line-art icons are black on white; multiply drops the white on tinted backgrounds. */
+    .media-icon { width: 30px; height: 30px; object-fit: contain; mix-blend-mode: multiply; vertical-align: middle; flex: none; }
+
+    /* ---------- generic blocks ---------- */
+    .section-title {
+        font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+        margin: 26px 0 10px; font-weight: 500;
+    }
+    .lead { color: var(--ink-soft); font-size: 14px; line-height: 1.55; max-width: 980px; margin: 0 0 14px; }
+    .card {
+        background: var(--panel); border: 1px solid var(--group-border); border-radius: var(--radius);
+        padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 6px 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(var(--min, 320px), 1fr)); }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+    .toolbar label { font-size: 13px; color: var(--ink-soft); }
+    .toolbar select, .toolbar input[type="search"] {
+        height: 32px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 8px;
+        background: var(--surface); font: inherit; font-size: 13px;
+    }
+    .toolbar input[type="search"] { min-width: 240px; }
+    .segmented { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+    .segmented button { border: 0; background: var(--panel); padding: 6px 12px; font-size: 13px; cursor: pointer; color: var(--ink-soft); }
+    .segmented button + button { border-left: 1px solid var(--line-strong); }
+    .segmented button.on { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
+    ul.plain { margin: 6px 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+
+    /* ---------- element chips and links ---------- */
+    .el-chip {
+        display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+        padding: 3px 9px 3px 7px; margin: 2px 3px 2px 0; border-radius: 999px; font-size: 12.5px;
+        background: var(--layer-soft, #f1f5f9); border: 1px solid color-mix(in srgb, var(--layer, #475569) 28%, transparent);
+        color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+    }
+    .el-chip:hover { border-color: var(--layer); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+    .el-chip::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--layer, #475569); flex: none; }
+    .el-link { color: var(--accent-ink); }
+    .el-link:hover { text-decoration: underline; }
+    .pill {
+        display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; line-height: 1.5;
+        background: color-mix(in srgb, var(--pill, #64748b) 14%, white); color: color-mix(in srgb, var(--pill, #64748b) 80%, black);
+        border: 1px solid color-mix(in srgb, var(--pill, #64748b) 30%, transparent); white-space: nowrap;
+    }
+    .type-badge {
+        display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; text-transform: uppercase;
+        letter-spacing: 0.06em; color: #fff; background: var(--layer, #475569);
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--ink-soft); margin: 8px 0 14px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    /* ---------- tables and matrices ---------- */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    table.ea-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    .ea-table th, .ea-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .ea-table th { background: var(--surface); font-weight: 500; color: var(--ink-soft); position: sticky; top: 0; z-index: 1; cursor: default; }
+    .ea-table th.sortable { cursor: pointer; }
+    .ea-table th.sortable:hover { color: var(--ink); }
+    .ea-table tr:last-child td { border-bottom: 0; }
+    .ea-table tr:hover td { background: #fbfcfe; }
+    table.matrix { border-collapse: separate; border-spacing: 0; font-size: 12px; }
+    .matrix th, .matrix td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0; }
+    .matrix thead th { position: sticky; top: 0; background: #fff; z-index: 2; height: 170px; vertical-align: bottom; }
+    .matrix thead th div {
+        writing-mode: vertical-rl; transform: rotate(180deg); padding: 8px 4px; white-space: nowrap;
+        max-height: 168px; overflow: hidden; text-overflow: ellipsis; font-weight: 400;
+    }
+    .matrix tbody th {
+        position: sticky; left: 0; background: #fff; z-index: 1; text-align: left; padding: 4px 10px;
+        font-weight: 400; white-space: nowrap; max-width: 300px; overflow: hidden; text-overflow: ellipsis;
+    }
+    .matrix tbody th.group { background: var(--surface-muted); font-weight: 500; color: var(--ink-soft); }
+    .matrix td { width: 26px; min-width: 26px; height: 24px; text-align: center; font-size: 10.5px; font-weight: 700; }
+    .matrix td.on { color: #fff; }
+    .matrix tr:hover th, .matrix tr:hover td:not(.on) { background: var(--accent-soft); }
+    .matrix-wrap { overflow: auto; max-height: 78vh; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+
+    /* ---------- detail drawer-like lists ---------- */
+    .kv { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 14px; font-size: 13.5px; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; }
+    .empty-note {
+        padding: 22px; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--muted);
+        text-align: center; font-size: 14px; background: var(--surface);
+    }
+    .footer-note { margin-top: 40px; color: var(--muted-strong); font-size: 12px; }
+</style>
+
+    <style>
+        .el-head { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 20px; align-items: start; padding: 10px 0 6px; }
+        .el-icon { width: 92px; height: 92px; border-radius: 14px; background: var(--layer-soft); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+        .el-icon svg, .el-icon .el-media { width: 62px; height: 62px; }
+        .el-head h1 { margin: 6px 0 6px; font-size: 44px; line-height: 1.1; font-weight: 400; }
+        .el-head .desc { color: var(--muted); font-size: 17px; line-height: 1.45; max-width: 1000px; margin: 0; }
+        @media (max-width: 900px) { .el-head { grid-template-columns: 56px minmax(0, 1fr); } .el-icon { width: 56px; height: 56px; } .el-icon svg { width: 38px; height: 38px; } .el-head h1 { font-size: 30px; } }
+        .el-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 540px); gap: 22px; align-items: start; margin-top: 10px; }
+        @media (max-width: 1100px) { .el-grid { grid-template-columns: 1fr; } }
+        .rel-group { margin-bottom: 14px; }
+        .rel-group h4 { margin: 0 0 4px; font-size: 13px; color: var(--ink-soft); font-weight: 500; }
+        .rel-group h4 .dir { color: var(--muted); font-weight: 400; }
+        .note { font-size: 11px; color: var(--muted); margin-right: 8px; }
+        .kv dd ul { margin: 0; padding-left: 16px; }
+        svg.chart { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+        svg.chart text { font-family: Ubuntu, Arial, sans-serif; }
+        svg.chart a:hover circle { stroke: #0f172a; stroke-width: 2; }
+    </style>
+</head>
+<body>
+<div class="ea-nav" id="ea-nav"></div>
+<div class="ea-page">
+    <div id="breadcrumbs"></div>
+    <div class="el-head" id="head"></div>
+    <div class="el-grid">
+        <div>
+            <div class="section-title">Relationships</div>
+            <div id="relations"></div>
+            <div class="section-title">Properties</div>
+            <div class="card"><dl class="kv" id="props"></dl></div>
+        </div>
+        <div>
+            <div class="section-title">Neighbourhood</div>
+            <div id="graph"></div>
+            <div id="layerLegend"></div>
+        </div>
+    </div>
+    <div id="footer"></div>
+</div>
+<script src="../repository.js"></script>
+<script>
+    const breadcrumbs_context = {"breadcrumbs": [{"link": "../start/index.html", "label": "Odido Home"}, {"link": "../vision/index.html#motivation", "label": "Vision"}, {"label": "Business and IoT growth ambition"}]};
+    const divId = "breadcrumbs";
+
+    function renderBreadcrumbs() {
+        const container = document.getElementById(divId);
+        if (!container) {
+            console.log('Breadcrumbs container with id "' + divId + '" not found.');
+            return;
+        }
+        container.innerHTML = '';
+        let html = '';
+        html += '<div class="breadcrumbs-container">';
+        if (breadcrumbs_context && breadcrumbs_context.breadcrumbs && breadcrumbs_context.breadcrumbs.length) {
+            breadcrumbs_context.breadcrumbs.forEach((crumb, index) => {
+                html += '<div class="breadcrumb">';
+                let suffix = index < breadcrumbs_context.breadcrumbs.length - 1 ? '&nbsp;&nbsp;>&nbsp;&nbsp;' : '';
+                if (crumb.link) {
+                    html += '<a href="' + crumb.link + '">' + crumb.label + '</a>';
+                } else {
+                    html += '<span>' + crumb.label + '</span>';
+                }
+                html += '<span>' + suffix + '</span>';
+                html += '</div>';
+            });
+        }
+        html += '</div>';
+
+        container.innerHTML = html;
+    }
+
+    renderBreadcrumbs();
+</script>
+
+<script>
+    function resolveHashTabName() {
+        if (window.location.hash) {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById('tab_' + hash) && document.getElementById('tab_content_' + hash)) {
+                return hash;
+            }
+        }
+
+        return '';
+    }
+
+    function resolveFallbackTabName(tabName) {
+        if (tabName && document.getElementById('tab_' + tabName) && document.getElementById('tab_content_' + tabName)) {
+            return tabName;
+        }
+
+        const firstTab = document.querySelector('.tablinks[id^="tab_"]');
+        if (firstTab) {
+            return firstTab.id.substring(4);
+        }
+
+        return '';
+    }
+
+    function initTab(tabName) {
+        setupTabAccessibility();
+        const resolvedTabName = resolveHashTabName() || resolveFallbackTabName(tabName);
+        openTab(resolvedTabName, { updateHistory: false });
+    }
+
+    // WAI-ARIA tab pattern: roles, aria-selected, and arrow-key navigation.
+    // Applied once; safe to call repeatedly.
+    function setupTabAccessibility() {
+        document.querySelectorAll('.tab').forEach(bar => {
+            if (bar.dataset.a11yReady) return;
+            bar.dataset.a11yReady = '1';
+            bar.setAttribute('role', 'tablist');
+            const buttons = Array.from(bar.querySelectorAll('.tablinks'));
+            buttons.forEach(btn => {
+                btn.setAttribute('role', 'tab');
+                const name = btn.id && btn.id.startsWith('tab_') ? btn.id.substring(4) : '';
+                if (name && document.getElementById('tab_content_' + name)) {
+                    btn.setAttribute('aria-controls', 'tab_content_' + name);
+                    const panel = document.getElementById('tab_content_' + name);
+                    panel.setAttribute('role', 'tabpanel');
+                }
+            });
+            bar.addEventListener('keydown', event => {
+                if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+                const current = buttons.indexOf(document.activeElement);
+                if (current === -1) return;
+                event.preventDefault();
+                const offset = event.key === 'ArrowRight' ? 1 : -1;
+                const next = buttons[(current + offset + buttons.length) % buttons.length];
+                next.focus();
+                next.click();
+            });
+        });
+    }
+
+    function openTab(tabName, options) {
+        const resolvedTabName = resolveFallbackTabName(tabName);
+        if (!resolvedTabName) {
+            return '';
+        }
+
+        const tabcontent = document.getElementsByClassName('tabcontent');
+        for (let i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = 'none';
+        }
+        const tablinks = document.getElementsByClassName('tablinks');
+        for (let i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(' active', '');
+            tablinks[i].setAttribute('aria-selected', 'false');
+        }
+
+        const shouldUpdateHistory = !options || options.updateHistory !== false;
+        if (shouldUpdateHistory && window.location.hash !== '#' + resolvedTabName) {
+            history.pushState({}, '', '#' + resolvedTabName);
+        }
+
+        document.getElementById('tab_content_' + resolvedTabName).style.display = 'block';
+        const activeTab = document.getElementById('tab_' + resolvedTabName);
+        activeTab.className += ' active';
+        activeTab.setAttribute('aria-selected', 'true');
+        // Overview pages name the open tab in their title, as the start page's sidebar does.
+        const heroTitle = document.querySelector('[data-follows-tab]');
+        if (heroTitle) {
+            if (!heroTitle.dataset.defaultTitle) heroTitle.dataset.defaultTitle = heroTitle.textContent;
+            heroTitle.textContent = activeTab.dataset.tabTitle || heroTitle.dataset.defaultTitle;
+        }
+        // A tab may describe itself; otherwise the page's own subtitle stays.
+        const heroSubtitle = document.querySelector('[data-follows-tab-subtitle]');
+        if (heroSubtitle) {
+            if (!heroSubtitle.dataset.defaultSubtitle) heroSubtitle.dataset.defaultSubtitle = heroSubtitle.textContent.trim();
+            heroSubtitle.textContent = activeTab.dataset.tabSubtitle || heroSubtitle.dataset.defaultSubtitle;
+        }
+        if (typeof window.afterOpenTab === 'function') {
+            window.afterOpenTab(resolvedTabName);
+        }
+
+        return resolvedTabName;
+    }
+
+    // In-page links to another tab (e.g. the top bar's Insights link on the
+    // Customers page) only change the hash; switch to that tab.
+    window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.substring(1);
+        if (hash && document.getElementById('tab_' + hash) && document.getElementById('tab_content_' + hash)) {
+            openTab(hash, {updateHistory: false});
+        }
+    });
+</script>
+
+<script>
+    /* Shared enterprise-architecture helpers. Reads window.EA_REPOSITORY, written
+       by the generator into <architecture>/repository.js. Pages live one folder
+       below the architecture root, so links use the '../' prefix. */
+    const EA = (() => {
+        const R = window.EA_REPOSITORY || {elements: [], relations: [], metamodel: {}, sources: {}, architecture: {}};
+        const mm = R.metamodel;
+        const ROOT = '../';
+        const index = (list, key = 'id') => Object.fromEntries((list || []).map(item => [item[key], item]));
+        const types = index(mm.elementTypes);
+        const layers = index(mm.layers);
+        const relationTypes = index(mm.relationTypes);
+        const sections = index(mm.sections);
+        const byId = index(R.elements);
+        const outgoing = {};
+        const incoming = {};
+        R.relations.forEach(rel => {
+            (outgoing[rel.source] = outgoing[rel.source] || []).push(rel);
+            (incoming[rel.target] = incoming[rel.target] || []).push(rel);
+        });
+
+        // Optional Gemini illustrations published by the build (see eascapes.py images).
+        const MEDIA = Object.assign({overview: null, plateaus: {}, icons: {}}, R.media || {});
+        function mediaIcon(id, className = 'media-icon') {
+            const item = (MEDIA.icons || {})[id];
+            return item ? `<img class="${className}" src="${ROOT}${esc(item.src)}" alt="" loading="lazy">` : '';
+        }
+        const mediaSrc = item => item ? ROOT + item.src : '';
+
+
+        const COLORS = {
+            time: {tolerate: '#d97706', invest: '#16a34a', migrate: '#2563eb', eliminate: '#dc2626'},
+            lifecycle: {planned: '#7c3aed', active: '#16a34a', 'phasing-out': '#d97706', retired: '#9ca3af'},
+            standardStatus: {emerging: '#7c3aed', standard: '#16a34a', containment: '#d97706', retired: '#dc2626'},
+            importance: {high: '#b91c1c', medium: '#d97706', low: '#94a3b8'},
+            investment: {invest: '#16a34a', maintain: '#2563eb', divest: '#dc2626'},
+            classification: {public: '#16a34a', internal: '#2563eb', confidential: '#d97706', restricted: '#dc2626'},
+            criticality: {'mission-critical': '#b91c1c', 'business-critical': '#ea580c', 'business-operational': '#2563eb', administrative: '#94a3b8'},
+            kind: {custom: '#7c3aed', cots: '#2563eb', saas: '#0891b2', 'open-source': '#16a34a', platform: '#475569'},
+            hosting: {'on-premises': '#78716c', 'private-cloud': '#2563eb', 'public-cloud': '#0891b2', saas: '#7c3aed', hybrid: '#d97706', edge: '#16a34a'},
+            workPackageStatus: {proposed: '#94a3b8', approved: '#2563eb', 'in-progress': '#d97706', done: '#16a34a', 'on-hold': '#dc2626'},
+            decisionStatus: {proposed: '#d97706', accepted: '#16a34a', superseded: '#94a3b8', rejected: '#dc2626'},
+            priority: {must: '#b91c1c', should: '#d97706', could: '#2563eb', wont: '#94a3b8'},
+            requirementStatus: {proposed: '#94a3b8', agreed: '#2563eb', realized: '#16a34a', deferred: '#d97706'},
+            riskStatus: {open: '#dc2626', mitigating: '#d97706', accepted: '#2563eb', closed: '#16a34a'},
+            changeRequestStatus: {submitted: '#94a3b8', assessed: '#2563eb', approved: '#16a34a', rejected: '#dc2626', implemented: '#0f766e'},
+            gapKind: {new: '#16a34a', enhance: '#2563eb', retire: '#dc2626', consolidate: '#d97706', replace: '#7c3aed'},
+            plateauKind: {baseline: '#64748b', transition: '#2563eb', target: '#16a34a'},
+            principleDomain: {business: '#b45309', data: '#0f766e', application: '#1d4ed8', technology: '#15803d', security: '#b91c1c'},
+            driverKind: {external: '#7c3aed', internal: '#0891b2'},
+        };
+        // Heatmaps use the soft productscape palette with dark text.
+        const SCALE = ['#f4cccc', '#fce5cd', '#fff2cc', '#d9ead3', '#b6d7a8'];
+        // Blend a vocabulary colour towards white for large filled areas.
+        function tint(hex, amount = 0.3) {
+            const n = parseInt(String(hex).replace('#', ''), 16);
+            if (Number.isNaN(n)) return hex;
+            const mix = c => Math.round(255 - (255 - c) * amount);
+            return '#' + [n >> 16 & 255, n >> 8 & 255, n & 255].map(mix).map(c => c.toString(16).padStart(2, '0')).join('');
+        }
+
+        function esc(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+        }
+        const el = id => byId[id];
+        const ofType = type => R.elements.filter(e => e.type === type);
+        const typeOf = id => types[(byId[id] || {}).type] || {};
+        const layerOf = id => layers[typeOf(id).layer] || {color: '#475569', soft: '#f1f5f9'};
+        const url = id => ROOT + 'elements/' + encodeURIComponent(id) + '.html';
+        const prop = (id, name, fallback = '') => ((byId[id] || {}).props || {})[name] ?? fallback;
+
+        function layerVars(id) {
+            const layer = layerOf(id);
+            return `--layer:${layer.color};--layer-soft:${layer.soft}`;
+        }
+
+        function chip(id, label) {
+            const element = byId[id];
+            if (!element) return `<span class="el-chip" title="unknown">${esc(id)}</span>`;
+            return `<a class="el-chip" style="${layerVars(id)}" href="${url(id)}" title="${esc(typeOf(id).name + ': ' + element.name)}">${esc(label || element.name)}</a>`;
+        }
+        const chips = ids => (ids || []).map(id => chip(id)).join('') || '<span class="muted small">none</span>';
+        const link = (id, label) => byId[id] ? `<a class="el-link" href="${url(id)}">${esc(label || byId[id].name)}</a>` : esc(id);
+
+        function pill(vocab, value, label) {
+            if (value === undefined || value === null || value === '') return '';
+            const color = (COLORS[vocab] || {})[value] || '#64748b';
+            return `<span class="pill" style="--pill:${color}">${esc(label || value)}</span>`;
+        }
+        const color = (vocab, value) => (COLORS[vocab] || {})[value] || '#94a3b8';
+        const scaleColor = (value, max = 5) => SCALE[Math.max(0, Math.min(SCALE.length - 1, Math.round((value - 1) / (max - 1) * (SCALE.length - 1))))];
+
+        function typeBadge(typeId) {
+            const type = types[typeId] || {};
+            const layer = layers[type.layer] || {};
+            return `<span class="type-badge" style="--layer:${layer.color}">${esc(type.name || typeId)}</span>`;
+        }
+
+        // Relations: rels(id, {dir: 'out'|'in', type, targetType}) -> [{rel, other}]
+        function rels(id, options = {}) {
+            const dir = options.dir || 'out';
+            const list = (dir === 'out' ? outgoing[id] : incoming[id]) || [];
+            return list.filter(rel => !options.type || rel.type === options.type)
+                .map(rel => ({rel, other: dir === 'out' ? rel.target : rel.source}))
+                .filter(item => !options.otherType || (byId[item.other] || {}).type === options.otherType);
+        }
+        const targets = (id, type, otherType) => rels(id, {dir: 'out', type, otherType}).map(r => r.other);
+        const sources = (id, type, otherType) => rels(id, {dir: 'in', type, otherType}).map(r => r.other);
+        const source = file => R.sources[file] || {};
+
+        function legend(vocab, values, labels = {}, tinted = false) {
+            const items = values || Object.keys(COLORS[vocab] || {});
+            return '<div class="legend">' + items.map(v => `<span><i style="background:${tinted ? tint(color(vocab, v)) : color(vocab, v)}"></i>${esc(labels[v] || v)}</span>`).join('') + '</div>';
+        }
+
+        function phaseLetters(sectionId) {
+            const section = sections[sectionId];
+            if (!section) return '';
+            const phases = mm.phases.filter(p => section.phaseIds.includes(p.id));
+            return [...new Set(phases.map(p => p.letter))].join('/');
+        }
+        const SECTION_LAYER = {preliminary: 'preliminary', vision: 'motivation', business: 'business', data: 'data',
+            applications: 'application', technology: 'technology', roadmap: 'migration', governance: 'governance'};
+        const sectionColor = id => (layers[SECTION_LAYER[id]] || {}).color || '#475569';
+
+        const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0f172a"/>' +
+            [0, 1, 2, 3, 4, 5, 6, 7].map(i => {
+                const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+                return `<circle cx="${(16 + Math.cos(a) * 10).toFixed(1)}" cy="${(16 + Math.sin(a) * 10).toFixed(1)}" r="2.6" fill="${['#475569', '#7c3aed', '#b45309', '#0f766e', '#1d4ed8', '#15803d', '#be185d', '#c2410c'][i]}"/>`;
+            }).join('') + '<circle cx="16" cy="16" r="3.4" fill="#fff"/></svg>';
+
+        // Line icons in the spirit of the productscape icon set, one per section.
+        const ICON_PATHS = {
+            start: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="1.6"/><circle cx="20.5" cy="12" r="1.6"/><circle cx="12" cy="20.5" r="1.6"/><circle cx="3.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="2.6"/>',
+            preliminary: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/>',
+            vision: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="M12 12l8-8M17 4h3v3"/>',
+            business: '<rect x="3" y="7.5" width="18" height="13" rx="1.5"/><path d="M8.5 7.5V4.5h7v3M3 13h18M10.5 13v2h3v-2"/>',
+            data: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+            applications: '<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19"/><circle cx="5.3" cy="6.3" r=".5"/><circle cx="7.3" cy="6.3" r=".5"/><rect x="5.5" y="11" width="5.5" height="6"/><path d="M13.5 12h5M13.5 14.5h5M13.5 17h3"/>',
+            technology: '<rect x="3.5" y="3" width="17" height="5.5" rx="1"/><rect x="3.5" y="9.3" width="17" height="5.5" rx="1"/><rect x="3.5" y="15.6" width="17" height="5.5" rx="1"/><path d="M7 5.8h.01M7 12h.01M7 18.4h.01M11 5.8h6M11 12h6M11 18.4h6"/>',
+            roadmap: '<path d="M4 21V3.5M4 4h12l-2.5 3.5L16 11H4"/><path d="M9 21c0-3 3-3 3-6s5-2 7-2"/><circle cx="19.5" cy="13" r="1.5"/>',
+            governance: '<path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+        };
+        function iconSvg(name, color = '#111827') {
+            return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ICON_PATHS.start}</svg>`;
+        }
+        const iconUri = (name, color) => 'data:image/svg+xml,' + encodeURIComponent(iconSvg(name, color));
+        const logoUri = () => 'data:image/svg+xml,' + encodeURIComponent(LOGO);
+
+        // Productscape-style section navigation: plain links, the active one as a soft pill.
+        function renderNav(active) {
+            const nav = document.getElementById('ea-nav');
+            if (!nav) return;
+            nav.innerHTML = '<nav class="site-nav" aria-label="Architecture sections">' +
+                `<a href="${ROOT}start/index.html">Home</a>` + mm.sections.map(section =>
+                    `<a${section.id === active ? ' class="active" aria-current="page"' : ''} href="${ROOT}${section.file}" title="Phase ${esc(phaseLetters(section.id))}">${esc(section.name)}</a>`).join('') +
+                '</nav>';
+        }
+
+        function hero({section, title, subtitle, stats, icon, badge}) {
+            const phases = mm.phases.filter(p => (sections[section] || {phaseIds: []}).phaseIds.includes(p.id));
+            const eyebrow = badge || phases.map(p => `Phase ${p.letter === 'P' ? 'Preliminary' : p.letter === 'R' ? 'Requirements' : p.letter}`).filter((v, i, a) => a.indexOf(v) === i).join(' · ');
+            const purpose = subtitle || phases.map(p => p.purpose).join(' ');
+            const statHtml = (stats || []).map(([value, label]) => `<span class="stat"><b>${esc(value)}</b> ${esc(label)}</span>`).join('');
+            return `<div class="hero-icon">${icon || iconSvg(section)}</div>` +
+                `<div class="hero-copy"><span class="page-type-badge">${esc(eyebrow)}</span>` +
+                `<h1>${esc(title)}</h1><p class="subtitle">${esc(purpose)}</p>` +
+                (statHtml ? `<div class="stat-strip">${statHtml}</div>` : '') + '</div>';
+        }
+
+        // Sortable, filterable table. columns: [{label, value(row) -> sortable, html(row) -> cell html}]
+        function table(target, columns, rows, options = {}) {
+            const container = typeof target === 'string' ? document.getElementById(target) : target;
+            let sortIndex = options.sortIndex ?? -1;
+            let ascending = true;
+            let query = '';
+            const id = 'tbl_' + Math.random().toString(36).slice(2);
+            container.innerHTML = (options.search === false ? '' :
+                `<div class="toolbar"><input type="search" id="${id}_q" placeholder="Filter ${esc(options.noun || 'rows')}..."><span class="muted small" id="${id}_n"></span>${options.toolbar || ''}</div>`) +
+                `<div class="table-wrap"><table class="ea-table"><thead><tr>${columns.map((c, i) =>
+                    `<th class="${c.value ? 'sortable' : ''}" data-i="${i}" style="${c.width ? 'width:' + c.width : ''}">${esc(c.label)}</th>`).join('')}</tr></thead><tbody id="${id}_b"></tbody></table></div>`;
+            const body = document.getElementById(id + '_b');
+            const text = row => columns.map(c => c.value ? String(c.value(row)) : '').join(' ').toLowerCase() + ' ' + (options.text ? options.text(row) : '');
+            function draw() {
+                let list = rows.filter(row => !query || text(row).includes(query));
+                if (sortIndex >= 0 && columns[sortIndex].value) {
+                    const v = columns[sortIndex].value;
+                    list = [...list].sort((a, b) => {
+                        const x = v(a), y = v(b);
+                        const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y));
+                        return ascending ? r : -r;
+                    });
+                }
+                body.innerHTML = list.map(row => '<tr>' + columns.map(c => `<td>${c.html ? c.html(row) : esc(c.value(row))}</td>`).join('') + '</tr>').join('') ||
+                    `<tr><td colspan="${columns.length}" class="muted">Nothing matches.</td></tr>`;
+                const counter = document.getElementById(id + '_n');
+                if (counter) counter.textContent = `${list.length} of ${rows.length}`;
+            }
+            container.querySelectorAll('th.sortable').forEach(th => th.addEventListener('click', () => {
+                const i = Number(th.dataset.i);
+                ascending = sortIndex === i ? !ascending : true;
+                sortIndex = i;
+                draw();
+            }));
+            const input = document.getElementById(id + '_q');
+            if (input) input.addEventListener('input', () => { query = input.value.trim().toLowerCase(); draw(); });
+            draw();
+        }
+
+        // Cross-reference matrix. rows/cols: [{id, group?}]; cell(rowId, colId) -> {text, color} | null
+        function matrix(target, rows, cols, cell, options = {}) {
+            const container = typeof target === 'string' ? document.getElementById(target) : target;
+            let lastGroup = null;
+            const head = '<thead><tr><th style="position:sticky;left:0;z-index:3;background:#fff"></th>' +
+                cols.map(c => `<th title="${esc((byId[c.id] || {}).name || c.id)}"><div><a href="${url(c.id)}">${esc(c.label || (byId[c.id] || {}).name || c.id)}</a></div></th>`).join('') + '</tr></thead>';
+            const body = rows.map(r => {
+                let groupRow = '';
+                if (r.group !== undefined && r.group !== lastGroup) {
+                    lastGroup = r.group;
+                    groupRow = `<tr><th class="group" colspan="${cols.length + 1}">${esc(r.group)}</th></tr>`;
+                }
+                const cells = cols.map(c => {
+                    const value = cell(r.id, c.id);
+                    return value ? `<td class="on" style="background:${value.color || 'var(--accent)'}" title="${esc(((byId[r.id] || {}).name || r.id) + ' × ' + ((byId[c.id] || {}).name || c.id) + (value.title ? ': ' + value.title : ''))}">${esc(value.text || '')}</td>` : '<td></td>';
+                }).join('');
+                return groupRow + `<tr><th style="padding-left:${10 + (r.indent || 0) * 14}px"><a href="${url(r.id)}" title="${esc((byId[r.id] || {}).name)}">${esc(r.label || (byId[r.id] || {}).name || r.id)}</a></th>${cells}</tr>`;
+            }).join('');
+            container.innerHTML = (options.caption ? `<p class="lead">${options.caption}</p>` : '') +
+                `<div class="matrix-wrap"><table class="matrix">${head}<tbody>${body}</tbody></table></div>`;
+        }
+
+        function setText(id, value) {
+            const node = document.getElementById(id);
+            if (node) node.innerHTML = value;
+        }
+
+        function footer() {
+            const a = R.architecture;
+            const parts = [`Built ${esc(a.buildDate || '')} with ea-factory`, `version ${esc(a.version || '-')}`, `status ${esc(a.status || '-')}`];
+            return `<div class="footer-note">${parts.join(' · ')}${a.disclaimer ? '<br>' + esc(a.disclaimer) : ''}</div>`;
+        }
+
+        // A tab hash (#risks) can also match a content element's id; keep the page at
+        // its header instead of jumping to that element.
+        const isTabHash = () => location.hash && document.getElementById('tab_' + location.hash.slice(1));
+        window.addEventListener('load', () => { if (isTabHash()) setTimeout(() => window.scrollTo(0, 0), 0); });
+        window.addEventListener('hashchange', () => { if (isTabHash()) window.scrollTo(0, 0); });
+
+        return {R, mm, types, layers, relationTypes, sections, byId, el, ofType, typeOf, layerOf, layerVars, url, prop,
+            esc, chip, chips, link, pill, color, scaleColor, typeBadge, rels, targets, sources, source, legend,
+            renderNav, hero, table, matrix, setText, footer, phaseLetters, sectionColor, LOGO, COLORS, ROOT,
+            SCALE, tint, iconSvg, iconUri, logoUri, ICON_PATHS, MEDIA, mediaIcon, mediaSrc};
+    })();
+</script>
+
+<script>
+    const ID = 'drv-b2b';
+    const element = EA.el(ID);
+    const type = EA.types[element.type];
+    const layer = EA.layers[type.layer];
+    EA.renderNav(type.section);
+    document.body.style.setProperty('--layer', layer.color);
+    document.body.style.setProperty('--layer-soft', layer.soft);
+    const section = EA.sections[type.section];
+    EA.setText('head', `<div class="el-icon" title="${EA.esc(type.name)}">${EA.mediaIcon(ID, 'media-icon el-media') || EA.iconSvg(type.section, layer.color)}</div><div>` +
+        `<span class="page-type-badge">${EA.esc(type.name)}</span> <span class="muted small">${EA.esc(layer.name)} layer · <code>${EA.esc(ID)}</code>${element.group ? ' · ' + EA.esc(element.group) : ''}</span>` +
+        `<h1>${EA.esc(element.name)}</h1><p class="desc">${EA.esc(element.description || element.props.statement || element.props.decision || element.props.reason || '')}</p>` +
+        `<p class="small"><a class="el-link" href="../${section.file}#${type.tab}">Open in ${EA.esc(section.name)} →</a></p></div>`);
+
+    // ---------- relationships, grouped by relation and direction ----------
+    const groups = {};
+    [...EA.rels(ID, {dir: 'out'}).map(r => ({...r, dir: 'out'})), ...EA.rels(ID, {dir: 'in'}).map(r => ({...r, dir: 'in'}))].forEach(r => {
+        const rt = EA.relationTypes[r.rel.type];
+        const label = r.dir === 'out' ? rt.label : rt.inverse;
+        const otherType = EA.types[EA.el(r.other).type];
+        const key = label + '|' + otherType.id;
+        (groups[key] = groups[key] || {label, otherType, items: []}).items.push(r);
+    });
+    const ordered = Object.values(groups).sort((a, b) => EA.mm.elementTypes.indexOf(a.otherType) - EA.mm.elementTypes.indexOf(b.otherType));
+    EA.setText('relations', ordered.map(g => `<div class="rel-group"><h4>${EA.esc(g.label)} <span class="dir">${EA.esc(g.items.length === 1 ? g.otherType.name : g.otherType.plural)} (${g.items.length})</span></h4>` +
+        g.items.map(r => EA.chip(r.other) + (r.rel.note ? `<span class="note">${EA.esc(r.rel.note)}</span>` : '')).join('') + '</div>').join('') ||
+        '<div class="empty-note">This element has no relationships yet.</div>');
+
+    // ---------- properties ----------
+    const hidden = new Set(['name', 'title', 'description']);
+    const fmt = (key, value) => {
+        if (Array.isArray(value)) {
+            if (!value.length) return '<span class="muted">none</span>';
+            if (typeof value[0] === 'object') return `<ul>${value.map(v => `<li>${Object.entries(v).map(([k, x]) => EA.byId[x] ? EA.chip(x) : `<span class="muted">${EA.esc(k)}:</span> ${EA.esc(x)}`).join(' ')}</li>`).join('')}</ul>`;
+            if (value.every(v => EA.byId[v])) return EA.chips(value);
+            return `<ul>${value.map(v => `<li>${EA.esc(v)}</li>`).join('')}</ul>`;
+        }
+        if (typeof value === 'string' && EA.byId[value] && /Id$|In$/.test(key)) return EA.chip(value);
+        if (typeof value === 'boolean') return value ? 'yes' : 'no';
+        if (typeof value === 'object' && value) return EA.esc(JSON.stringify(value));
+        const vocabMap = {time: 'time', lifecycle: 'lifecycle', criticality: 'criticality', classification: 'classification', standardStatus: 'standardStatus',
+            importance: 'importance', investment: 'investment', priority: 'priority', hosting: 'hosting'};
+        if (vocabMap[key]) return EA.pill(vocabMap[key], value);
+        if (key === 'status') {
+            const vocab = {decision: 'decisionStatus', 'work-package': 'workPackageStatus', requirement: 'requirementStatus', risk: 'riskStatus', 'change-request': 'changeRequestStatus'}[element.type];
+            return vocab ? EA.pill(vocab, value) : EA.esc(value);
+        }
+        if (/^(maturity|targetMaturity|businessFit|technicalFit|likelihood|impact)$/.test(key)) return `<b>${EA.esc(value)}</b> <span class="muted">/ 5</span>`;
+        if (/^https?:\/\//.test(String(value))) return `<a class="el-link" href="${EA.esc(value)}" target="_blank" rel="noopener">${EA.esc(value)}</a>`;
+        return EA.esc(value);
+    };
+    const human = key => key.replace(/Ids?$/, '').replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
+    EA.setText('props', Object.entries(element.props).filter(([k, v]) => !hidden.has(k) && v !== '' && v !== null)
+        .map(([k, v]) => `<dt>${EA.esc(human(k))}</dt><dd>${fmt(k, v)}</dd>`).join('') || '<dt>–</dt><dd class="muted">No properties.</dd>');
+
+    // ---------- neighbourhood diagram ----------
+    (function drawGraph() {
+        const neighbours = [...new Set([...EA.rels(ID).map(r => r.other), ...EA.rels(ID, {dir: 'in'}).map(r => r.other)])];
+        neighbours.sort((a, b) => EA.mm.elementTypes.indexOf(EA.typeOf(a)) - EA.mm.elementTypes.indexOf(EA.typeOf(b)));
+        const W = 760, S = 560, CX = W / 2, C = S / 2, R = 190;
+        // Up to 24 neighbours are drawn individually; busier elements show one node per
+        // related element type, sized by count, so the picture stays readable.
+        const aggregate = neighbours.length > 24;
+        const nodes = aggregate
+            ? Object.values(neighbours.reduce((groups, id) => {
+                const t = EA.typeOf(id);
+                (groups[t.id] = groups[t.id] || {type: t, ids: []}).ids.push(id);
+                return groups;
+            }, {}))
+            : neighbours.map(id => ({id}));
+        let s = `<svg class="chart" viewBox="0 0 ${W} ${S}" role="img" aria-label="Related elements">`;
+        nodes.forEach((node, i) => {
+            const a = (i / Math.max(1, nodes.length)) * Math.PI * 2 - Math.PI / 2;
+            const x = CX + Math.cos(a) * R * 1.2, y = C + Math.sin(a) * R;
+            const sample = aggregate ? node.ids[0] : node.id;
+            const l = EA.layerOf(sample);
+            const name = aggregate ? `${node.ids.length} ${node.ids.length === 1 ? node.type.name : node.type.plural}` : EA.el(node.id).name;
+            const short = name.length > 24 ? name.slice(0, 23) + '…' : name;
+            const right = Math.cos(a) >= 0;
+            const radius = aggregate ? 8 + Math.min(14, Math.sqrt(node.ids.length) * 4) : 8;
+            const title = aggregate ? node.ids.map(id => EA.el(id).name).join(', ') : EA.typeOf(node.id).name + ': ' + name;
+            const href = aggregate ? `../${EA.sections[node.type.section].file}#${node.type.tab}` : EA.url(node.id);
+            s += `<line x1="${CX}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${l.color}" stroke-opacity="0.35" stroke-width="${aggregate ? 1 + Math.min(5, node.ids.length / 3) : 1}"/>`;
+            s += `<a href="${href}"><title>${EA.esc(title)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${radius.toFixed(1)}" fill="${l.color}" stroke="#fff" stroke-width="2"/>` +
+                `<text x="${(x + (right ? radius + 5 : -radius - 5)).toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="${aggregate ? 12 : 10.5}" fill="#334155" text-anchor="${right ? 'start' : 'end'}">${EA.esc(short)}</text></a>`;
+        });
+        if (aggregate) s += `<text x="12" y="${S - 12}" font-size="11" fill="#94a3b8">${neighbours.length} related elements, grouped by type; the list on the left names each one.</text>`;
+        s += `<circle cx="${CX}" cy="${C}" r="50" fill="${layer.soft}" stroke="${layer.color}" stroke-width="3"/>`;
+        const words = element.name.split(' ');
+        const lines = [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')].filter(Boolean);
+        lines.forEach((line, k) => s += `<text x="${CX}" y="${C + 4 + (k - (lines.length - 1) / 2) * 13}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f172a">${EA.esc(line.length > 18 ? line.slice(0, 17) + '…' : line)}</text>`);
+        EA.setText('graph', neighbours.length ? s + '</svg>' : '<div class="empty-note">No related elements.</div>');
+        const used = [...new Set(neighbours.map(id => EA.typeOf(id).layer))];
+        EA.setText('layerLegend', '<div class="legend">' + used.map(l => `<span><i style="background:${EA.layers[l].color}"></i>${EA.esc(EA.layers[l].name)}</span>`).join('') + '</div>');
+    })();
+    EA.setText('footer', EA.footer());
+</script>
+</body>
+</html>
