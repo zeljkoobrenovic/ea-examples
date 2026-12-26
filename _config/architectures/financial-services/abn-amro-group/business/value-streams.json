@@ -1,0 +1,79 @@
+{
+  "valueStreams": [
+    {
+      "id": "vs-onboard-subsidiary",
+      "name": "Bring a subsidiary onto a group platform",
+      "description": "From a request to a subsidiary running on a shared platform.",
+      "trigger": "A subsidiary or integration board asks to use a platform.",
+      "valueProposition": "One standard way in, with known cost, service levels and roadmap.",
+      "stakeholderIds": [
+        "sh-subsidiaries"
+      ],
+      "stages": [
+        {
+          "id": "assess",
+          "name": "Assess fit",
+          "description": "Check needs, risk and the platform roadmap.",
+          "capabilityIds": [
+            "cap-ict-risk"
+          ]
+        },
+        {
+          "id": "connect",
+          "name": "Connect",
+          "description": "Set up tenancy, access and interfaces.",
+          "capabilityIds": [
+            "cap-integration",
+            "cap-workforce-access"
+          ]
+        },
+        {
+          "id": "run",
+          "name": "Run and report",
+          "description": "Operate, monitor and settle the costs.",
+          "capabilityIds": [
+            "cap-detect-respond",
+            "cap-consolidation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-hold-savings",
+      "name": "Hold savings for a client",
+      "description": "From opening an account to paying interest.",
+      "trigger": "A client of the bank or a subsidiary opens a savings account.",
+      "valueProposition": "A safe account with correct balances and interest.",
+      "stakeholderIds": [
+        "sh-savers"
+      ],
+      "stages": [
+        {
+          "id": "identify",
+          "name": "Identify",
+          "description": "Authenticate the client.",
+          "capabilityIds": [
+            "cap-customer-auth"
+          ]
+        },
+        {
+          "id": "administer",
+          "name": "Administer",
+          "description": "Open the account, book money and accrue interest.",
+          "capabilityIds": [
+            "cap-deposit-accounting"
+          ]
+        },
+        {
+          "id": "account",
+          "name": "Account",
+          "description": "Post and consolidate balances.",
+          "capabilityIds": [
+            "cap-consolidation",
+            "cap-liquidity"
+          ]
+        }
+      ]
+    }
+  ]
+}

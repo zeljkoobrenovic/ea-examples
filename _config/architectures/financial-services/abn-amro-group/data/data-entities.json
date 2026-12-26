@@ -1,0 +1,155 @@
+{
+  "subjectAreas": [
+    {
+      "id": "sa-identity",
+      "name": "Identity",
+      "description": "Clients and staff as platform users.",
+      "ownerId": "org-security",
+      "entities": [
+        {
+          "id": "de-customer-identity",
+          "name": "Customer Identity",
+          "description": "A client login with its authenticators, per tenant.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-security",
+          "systemOfRecordId": "app-ciam",
+          "keyAttributes": [
+            "identity id",
+            "tenant"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-savings-account",
+              "label": "accesses",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-workforce-identity",
+          "name": "Workforce Identity",
+          "description": "A staff or supplier identity with roles.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-security",
+          "systemOfRecordId": "app-workforce-iam",
+          "keyAttributes": [
+            "identity id",
+            "role"
+          ],
+          "relationships": []
+        }
+      ]
+    },
+    {
+      "id": "sa-money",
+      "name": "Money & Securities",
+      "description": "Accounts and positions held by the group.",
+      "ownerId": "org-deposits",
+      "entities": [
+        {
+          "id": "de-savings-account",
+          "name": "Savings Account",
+          "description": "A savings account or term deposit, for any group brand.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-deposits",
+          "systemOfRecordId": "app-savings-ledger",
+          "keyAttributes": [
+            "account number",
+            "brand",
+            "balance"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-ledger-entry",
+              "label": "is posted as",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-custody-position",
+          "name": "Custody Position",
+          "description": "Securities held in custody for a group company.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-clearing",
+          "systemOfRecordId": "app-clearing",
+          "keyAttributes": [
+            "account",
+            "ISIN",
+            "quantity"
+          ],
+          "relationships": []
+        }
+      ]
+    },
+    {
+      "id": "sa-steering",
+      "name": "Steering",
+      "description": "Data to run and control the group.",
+      "ownerId": "org-finance",
+      "entities": [
+        {
+          "id": "de-ledger-entry",
+          "name": "Ledger Entry",
+          "description": "A posting in the books of a group company.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-finance",
+          "systemOfRecordId": "app-finance",
+          "keyAttributes": [
+            "company code",
+            "account",
+            "amount"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-security-event",
+          "name": "Security Event",
+          "description": "A logged or detected event with its response.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-security",
+          "systemOfRecordId": "app-soc",
+          "keyAttributes": [
+            "event id",
+            "source"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-ict-service",
+          "name": "ICT Service & Supplier",
+          "description": "A registered ICT service, supplier and contract.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-security",
+          "systemOfRecordId": "app-ict-register",
+          "keyAttributes": [
+            "service id",
+            "supplier"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-data-product",
+          "name": "Data Product",
+          "description": "A governed dataset with purpose and owner.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-platform-services",
+          "systemOfRecordId": "app-data-lake",
+          "keyAttributes": [
+            "product id",
+            "purpose"
+          ],
+          "relationships": []
+        }
+      ]
+    }
+  ]
+}

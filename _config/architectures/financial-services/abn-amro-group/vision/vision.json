@@ -1,0 +1,128 @@
+{
+  "statement": "By 2030 every group company runs its commodity capabilities on a small set of modern shared platforms, as a tenant with a roadmap it can rely on.",
+  "summary": "The group platforms for identity, security, finance and workplace are ready for subsidiaries. Two older areas are not: savings still runs on a mainframe ledger, and clearing data still travels in nightly files. This cycle replaces both while subsidiaries such as BUX are being onboarded, so timing between the plans matters more than any single design.",
+  "scope": {
+    "timeHorizon": "Baseline December 2026; target December 2030, with transitions at end-2027 and end-2028.",
+    "inScope": [
+      "Platforms shared with subsidiaries: identity, savings, clearing, finance, treasury, security, integration, data and workplace"
+    ],
+    "outOfScope": [
+      "All other banking systems and business lines",
+      "The internal design of subsidiaries"
+    ],
+    "constraints": [
+      "No interruption of savings or clearing services during replacement"
+    ],
+    "assumptions": [
+      "Subsidiaries follow the group onboarding process"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "drv-integration",
+      "name": "Subsidiaries move onto group platforms",
+      "kind": "internal",
+      "description": "Acquired companies such as BUX adopt group identity, finance and security."
+    },
+    {
+      "id": "drv-mainframe",
+      "name": "Ageing savings ledger",
+      "kind": "internal",
+      "description": "Mainframe skills are scarce and every new savings brand needs custom work."
+    },
+    {
+      "id": "drv-resilience",
+      "name": "Operational resilience rules",
+      "kind": "external",
+      "description": "DORA asks for tested resilience and control of ICT suppliers across the group."
+    }
+  ],
+  "goals": [
+    {
+      "id": "goal-shared",
+      "name": "Shared platforms that subsidiaries can rely on",
+      "description": "Subsidiaries run commodity capabilities as tenants.",
+      "driverIds": [
+        "drv-integration"
+      ]
+    },
+    {
+      "id": "goal-modern-core",
+      "name": "A modern deposit core",
+      "description": "Savings leaves the mainframe.",
+      "driverIds": [
+        "drv-mainframe"
+      ]
+    },
+    {
+      "id": "goal-resilient",
+      "name": "Resilient, monitored platforms",
+      "description": "Interfaces and platforms are monitored and tested.",
+      "driverIds": [
+        "drv-resilience"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj-subsidiaries",
+      "name": "Subsidiaries on shared platforms",
+      "description": "Onboard subsidiaries as standard tenants.",
+      "goalIds": [
+        "goal-shared"
+      ],
+      "ownerIds": [
+        "sh-group-cio"
+      ],
+      "measure": "Subsidiaries on group identity, finance and SOC",
+      "baseline": "2 of 6 (assumed)",
+      "target": "6 of 6",
+      "dueDate": "2028-12"
+    },
+    {
+      "id": "obj-savings-migrated",
+      "name": "Savings off the mainframe",
+      "description": "Move all savings accounts to the deposit core.",
+      "goalIds": [
+        "goal-modern-core"
+      ],
+      "ownerIds": [
+        "org-deposits"
+      ],
+      "measure": "Share of savings accounts on the deposit core",
+      "baseline": "0%",
+      "target": "100%",
+      "dueDate": "2030-06"
+    },
+    {
+      "id": "obj-no-files",
+      "name": "No clearing files",
+      "description": "Serve clearing data through APIs and events.",
+      "goalIds": [
+        "goal-resilient"
+      ],
+      "ownerIds": [
+        "org-clearing"
+      ],
+      "measure": "Clearing consumers still using files",
+      "baseline": "14 (assumed)",
+      "target": "0",
+      "dueDate": "2027-12"
+    },
+    {
+      "id": "obj-notice",
+      "name": "Two years of notice",
+      "description": "Tell consumers about replacements in time.",
+      "goalIds": [
+        "goal-shared"
+      ],
+      "ownerIds": [
+        "sh-chief-architect"
+      ],
+      "measure": "Retirements announced at least 24 months ahead",
+      "baseline": "40% (assumed)",
+      "target": "100%",
+      "dueDate": "2027-12"
+    }
+  ]
+}

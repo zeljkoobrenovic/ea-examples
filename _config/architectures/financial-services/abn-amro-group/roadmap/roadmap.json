@@ -1,0 +1,293 @@
+{
+  "plateaus": [
+    {
+      "id": "pl-baseline",
+      "name": "Baseline 2026: ready platforms, two old ones",
+      "kind": "baseline",
+      "date": "2026-12",
+      "description": "Identity, security, finance and workplace platforms serve the first subsidiaries. Savings runs on the mainframe and clearing data is delivered in files.",
+      "highlights": [
+        "12 platforms in production, 2 phasing out",
+        "2 of 6 subsidiaries onboarded (assumed)"
+      ]
+    },
+    {
+      "id": "pl-t1",
+      "name": "Transition 1 (end 2027): clearing on APIs",
+      "kind": "transition",
+      "date": "2027-12",
+      "description": "The clearing API replaces the file exchange, and the last companies leave the legacy consolidation tool.",
+      "highlights": [
+        "File exchange closed",
+        "Legacy consolidation retired"
+      ]
+    },
+    {
+      "id": "pl-t2",
+      "name": "Transition 2 (end 2028): deposit core live",
+      "kind": "transition",
+      "date": "2028-12",
+      "description": "The deposit core opens for new accounts, and all subsidiaries use group identity, finance and SOC.",
+      "highlights": [
+        "Deposit core live",
+        "6 of 6 subsidiaries onboarded"
+      ]
+    },
+    {
+      "id": "pl-target",
+      "name": "Target 2030: one modern platform set",
+      "kind": "target",
+      "date": "2030-12",
+      "description": "All savings accounts run on the deposit core and the savings ledger is retired.",
+      "highlights": [
+        "Mainframe savings ledger retired"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap-deposit-core",
+      "name": "Savings on the mainframe",
+      "kind": "replace",
+      "domain": "application",
+      "description": "The savings ledger is hard to change and to offer to new brands.",
+      "baseline": "Custom ledger on the mainframe",
+      "target": "Deposit core in the landing zone",
+      "elementIds": [
+        "app-savings-ledger",
+        "app-deposit-core",
+        "tech-mainframe"
+      ]
+    },
+    {
+      "id": "gap-clearing-files",
+      "name": "Clearing data in files",
+      "kind": "replace",
+      "domain": "application",
+      "description": "Consumers learn about missing or late positions the next day.",
+      "baseline": "Nightly SFTP files",
+      "target": "APIs and events",
+      "elementIds": [
+        "app-clearing-files",
+        "app-clearing-api",
+        "tech-sftp"
+      ]
+    },
+    {
+      "id": "gap-tenancy",
+      "name": "Uneven tenancy for subsidiaries",
+      "kind": "enhance",
+      "domain": "business",
+      "description": "Each onboarding is still partly custom.",
+      "baseline": "Custom onboarding projects",
+      "target": "Standard tenant onboarding",
+      "elementIds": [
+        "app-ciam",
+        "app-finance",
+        "app-soc",
+        "app-workforce-iam",
+        "app-workplace"
+      ]
+    },
+    {
+      "id": "gap-consolidation",
+      "name": "Second consolidation tool",
+      "kind": "retire",
+      "domain": "application",
+      "description": "Smaller companies are consolidated outside the group ledger.",
+      "baseline": "Two consolidation tools",
+      "target": "Group ledger only",
+      "elementIds": [
+        "app-legacy-consolidation"
+      ]
+    }
+  ],
+  "workPackages": [
+    {
+      "id": "wp-tenant-onboarding",
+      "name": "Standard tenant onboarding",
+      "description": "One onboarding path for identity, finance, SOC and workplace.",
+      "programme": "Subsidiary Onboarding",
+      "status": "in-progress",
+      "start": "2026-09",
+      "end": "2028-12",
+      "budgetBand": "L",
+      "sponsorId": "sh-group-cio",
+      "objectiveIds": [
+        "obj-subsidiaries"
+      ],
+      "gapIds": [
+        "gap-tenancy"
+      ],
+      "changesIds": [
+        "app-ciam",
+        "app-finance",
+        "app-soc",
+        "app-workforce-iam",
+        "app-workplace"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Onboarding kit"
+      ]
+    },
+    {
+      "id": "wp-clearing-api",
+      "name": "Clearing API",
+      "description": "Offer positions, statements and events as APIs.",
+      "programme": "Clearing Modernization",
+      "status": "approved",
+      "start": "2027-01",
+      "end": "2027-09",
+      "budgetBand": "M",
+      "sponsorId": "sh-platform-owners",
+      "objectiveIds": [
+        "obj-no-files"
+      ],
+      "gapIds": [
+        "gap-clearing-files"
+      ],
+      "changesIds": [
+        "app-clearing-api"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "API in production"
+      ]
+    },
+    {
+      "id": "wp-close-files",
+      "name": "Close the file exchange",
+      "description": "Move consumers to the API and switch off the files.",
+      "programme": "Clearing Modernization",
+      "status": "approved",
+      "start": "2027-06",
+      "end": "2027-12",
+      "budgetBand": "S",
+      "sponsorId": "sh-platform-owners",
+      "objectiveIds": [
+        "obj-no-files"
+      ],
+      "gapIds": [
+        "gap-clearing-files"
+      ],
+      "changesIds": [
+        "app-clearing-files",
+        "tech-sftp"
+      ],
+      "dependsOnIds": [
+        "wp-clearing-api"
+      ],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Decommissioning record"
+      ]
+    },
+    {
+      "id": "wp-deposit-core",
+      "name": "Deposit core",
+      "description": "Implement the deposit core and open it for new accounts.",
+      "programme": "Deposit Renewal",
+      "status": "approved",
+      "start": "2027-03",
+      "end": "2028-09",
+      "budgetBand": "XL",
+      "sponsorId": "sh-group-cio",
+      "objectiveIds": [
+        "obj-savings-migrated"
+      ],
+      "gapIds": [
+        "gap-deposit-core"
+      ],
+      "changesIds": [
+        "app-deposit-core"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Deposit core live"
+      ]
+    },
+    {
+      "id": "wp-savings-migration",
+      "name": "Migrate savings brand by brand",
+      "description": "Move accounts of each brand and retire the savings ledger.",
+      "programme": "Deposit Renewal",
+      "status": "proposed",
+      "start": "2028-10",
+      "end": "2030-06",
+      "budgetBand": "XL",
+      "sponsorId": "sh-group-cio",
+      "objectiveIds": [
+        "obj-savings-migrated"
+      ],
+      "gapIds": [
+        "gap-deposit-core"
+      ],
+      "changesIds": [
+        "app-savings-ledger",
+        "tech-mainframe",
+        "tech-cobol"
+      ],
+      "dependsOnIds": [
+        "wp-deposit-core"
+      ],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "Ledger retired"
+      ]
+    },
+    {
+      "id": "wp-consolidation",
+      "name": "Retire the second consolidation tool",
+      "description": "Move remaining companies to the group ledger.",
+      "programme": "Subsidiary Onboarding",
+      "status": "in-progress",
+      "start": "2026-10",
+      "end": "2027-10",
+      "budgetBand": "M",
+      "sponsorId": "sh-group-cfo",
+      "objectiveIds": [
+        "obj-subsidiaries"
+      ],
+      "gapIds": [
+        "gap-consolidation"
+      ],
+      "changesIds": [
+        "app-legacy-consolidation"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Tool retired"
+      ]
+    },
+    {
+      "id": "wp-lifecycle-notice",
+      "name": "Publish platform lifecycles",
+      "description": "Publish replacement and retirement dates to all consumers.",
+      "programme": "Subsidiary Onboarding",
+      "status": "proposed",
+      "start": "2027-01",
+      "end": "2027-06",
+      "budgetBand": "S",
+      "sponsorId": "sh-chief-architect",
+      "objectiveIds": [
+        "obj-notice"
+      ],
+      "gapIds": [
+        "gap-tenancy"
+      ],
+      "changesIds": [
+        "app-api-platform"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Lifecycle calendar"
+      ]
+    }
+  ]
+}

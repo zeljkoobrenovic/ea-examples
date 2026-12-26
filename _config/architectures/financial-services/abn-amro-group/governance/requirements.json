@@ -1,0 +1,65 @@
+{
+  "requirements": [
+    {
+      "id": "req-001",
+      "name": "Separate brands",
+      "statement": "Each brand has its own tenant, branding and data separation.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-subsidiaries"
+      ],
+      "realizedByIds": [
+        "app-ciam",
+        "app-deposit-core"
+      ],
+      "acceptance": "No data of one brand is visible to another."
+    },
+    {
+      "id": "req-002",
+      "name": "Lifecycle notice",
+      "statement": "Consumers hear about a replacement at least 24 months ahead.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "proposed",
+      "sourceIds": [
+        "pr-published-roadmap"
+      ],
+      "realizedByIds": [
+        "wp-lifecycle-notice"
+      ],
+      "acceptance": "Dates published for every platform."
+    },
+    {
+      "id": "req-003",
+      "name": "Continuous savings service",
+      "statement": "Savings migrations do not interrupt access to balances.",
+      "kind": "quality",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-savers"
+      ],
+      "realizedByIds": [
+        "app-deposit-core"
+      ],
+      "acceptance": "No interruption longer than one hour."
+    },
+    {
+      "id": "req-004",
+      "name": "Resilience evidence",
+      "statement": "Critical platforms have tested recovery plans.",
+      "kind": "quality",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-supervisors"
+      ],
+      "realizedByIds": [
+        "app-ict-register"
+      ],
+      "acceptance": "Annual test per critical platform."
+    }
+  ]
+}

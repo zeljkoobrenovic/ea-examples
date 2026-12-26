@@ -1,0 +1,451 @@
+{
+  "domains": [
+    {
+      "id": "dom-identity",
+      "name": "Identity & Security",
+      "description": "Client and staff identity, monitoring and ICT risk.",
+      "applications": [
+        {
+          "id": "app-ciam",
+          "name": "Group CIAM (modelled)",
+          "description": "Client login and strong authentication, with a tenant per brand.",
+          "kind": "platform",
+          "vendor": "ForgeRock (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-security",
+          "capabilityIds": [
+            "cap-customer-auth"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-customer-identity",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-ciam",
+            "tech-azure"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-workforce-iam",
+          "name": "Workforce Identity (modelled)",
+          "description": "Staff identity, access requests and privileged access.",
+          "kind": "platform",
+          "vendor": "Microsoft",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-security",
+          "capabilityIds": [
+            "cap-workforce-access"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-workforce-identity",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-entra"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-soc",
+          "name": "Group SOC Service (modelled)",
+          "description": "24x7 detection and response for the group and its subsidiaries.",
+          "kind": "platform",
+          "vendor": "Group",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-security",
+          "capabilityIds": [
+            "cap-detect-respond"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-security-event",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-soc",
+            "tech-azure"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-ict-register",
+          "name": "ICT & Third-Party Register (modelled)",
+          "description": "Register of ICT services, suppliers and resilience tests.",
+          "kind": "saas",
+          "vendor": "ServiceNow (modelled)",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-security",
+          "capabilityIds": [
+            "cap-ict-risk"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-ict-service",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-saas"
+          ],
+          "costBand": "M"
+        }
+      ]
+    },
+    {
+      "id": "dom-money",
+      "name": "Deposits & Clearing",
+      "description": "Systems that hold client money and securities.",
+      "applications": [
+        {
+          "id": "app-savings-ledger",
+          "name": "Savings Ledger (modelled)",
+          "description": "Savings and term deposit administration on the mainframe. Being replaced by the new deposit core.",
+          "kind": "custom",
+          "vendor": "Group",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "mission-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-deposits",
+          "capabilityIds": [
+            "cap-deposit-accounting"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-savings-account",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-ledger-entry",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-mainframe",
+            "tech-cobol"
+          ],
+          "costBand": "XL",
+          "retiredIn": "pl-target"
+        },
+        {
+          "id": "app-deposit-core",
+          "name": "Deposit Core (modelled)",
+          "description": "Cloud deposit core that takes over savings and term deposits brand by brand.",
+          "kind": "cots",
+          "vendor": "Thought Machine (modelled)",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 5,
+          "ownerId": "org-deposits",
+          "capabilityIds": [
+            "cap-deposit-accounting"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-savings-account",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-ledger-entry",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-azure",
+            "tech-kubernetes"
+          ],
+          "costBand": "L",
+          "introducedIn": "pl-t2"
+        },
+        {
+          "id": "app-clearing",
+          "name": "Clearing Custody & Settlement (modelled)",
+          "description": "Clearing, settlement and custody for group companies and other clients.",
+          "kind": "platform",
+          "vendor": "Group",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-clearing",
+          "capabilityIds": [
+            "cap-clearing-custody"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-custody-position",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-private-cloud",
+            "tech-java"
+          ],
+          "costBand": "XL"
+        },
+        {
+          "id": "app-clearing-files",
+          "name": "Clearing File Exchange (modelled)",
+          "description": "Nightly SFTP files with positions, corporate actions and lending data. Being replaced by APIs.",
+          "kind": "custom",
+          "vendor": "Group",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 1,
+          "ownerId": "org-clearing",
+          "capabilityIds": [
+            "cap-clearing-custody",
+            "cap-integration"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-custody-position",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-sftp",
+            "tech-private-cloud"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t1"
+        },
+        {
+          "id": "app-clearing-api",
+          "name": "Clearing API (modelled)",
+          "description": "Positions, statements and corporate actions as APIs and events.",
+          "kind": "custom",
+          "vendor": "Group",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 5,
+          "technicalFit": 5,
+          "ownerId": "org-clearing",
+          "capabilityIds": [
+            "cap-clearing-custody",
+            "cap-integration"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-custody-position",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-api-management",
+            "tech-java",
+            "tech-azure"
+          ],
+          "costBand": "M",
+          "introducedIn": "pl-t1"
+        }
+      ]
+    },
+    {
+      "id": "dom-steering",
+      "name": "Finance & Treasury",
+      "description": "Group ledger, consolidation and liquidity.",
+      "applications": [
+        {
+          "id": "app-finance",
+          "name": "Group Finance (modelled)",
+          "description": "Group ledger and consolidation, with a company code per subsidiary.",
+          "kind": "platform",
+          "vendor": "SAP",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-finance",
+          "capabilityIds": [
+            "cap-consolidation"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-ledger-entry",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-sap"
+          ],
+          "costBand": "XL"
+        },
+        {
+          "id": "app-treasury",
+          "name": "Group Treasury (modelled)",
+          "description": "Cash, funding and liquidity for group companies.",
+          "kind": "cots",
+          "vendor": "FIS (modelled)",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-finance",
+          "capabilityIds": [
+            "cap-liquidity"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-ledger-entry",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-private-cloud"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-legacy-consolidation",
+          "name": "Legacy Consolidation Tool (modelled)",
+          "description": "Consolidation of smaller companies not yet on the group ledger.",
+          "kind": "cots",
+          "vendor": "Oracle Hyperion (modelled)",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "business-operational",
+          "businessFit": 2,
+          "technicalFit": 1,
+          "ownerId": "org-finance",
+          "capabilityIds": [
+            "cap-consolidation"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-ledger-entry",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-private-cloud"
+          ],
+          "costBand": "M",
+          "retiredIn": "pl-t1"
+        }
+      ]
+    },
+    {
+      "id": "dom-shared",
+      "name": "Shared Services",
+      "description": "Integration, data and workplace.",
+      "applications": [
+        {
+          "id": "app-api-platform",
+          "name": "Group API Platform (modelled)",
+          "description": "Gateway and catalogue for platform APIs and events.",
+          "kind": "platform",
+          "vendor": "Group",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-platform-services",
+          "capabilityIds": [
+            "cap-integration"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-data-product",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-api-management",
+            "tech-azure"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-data-lake",
+          "name": "Group Data Lake (modelled)",
+          "description": "Governed data products for reporting and risk.",
+          "kind": "platform",
+          "vendor": "Group",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-platform-services",
+          "capabilityIds": [
+            "cap-data-sharing"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-data-product",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-ledger-entry",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-lakehouse",
+            "tech-azure"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-workplace",
+          "name": "Group Workplace (modelled)",
+          "description": "Mail, documents and collaboration for staff.",
+          "kind": "saas",
+          "vendor": "Microsoft",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-platform-services",
+          "capabilityIds": [
+            "cap-collaboration"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-workforce-identity",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-m365"
+          ],
+          "costBand": "L"
+        }
+      ]
+    }
+  ]
+}

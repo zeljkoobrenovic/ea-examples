@@ -1,0 +1,17 @@
+{
+  "id": "abn-amro-group",
+  "name": "ABN AMRO Group Platforms",
+  "description": "An illustrative TOGAF-style architecture of the shared platforms a banking group offers its business lines and subsidiaries: identity, deposits, clearing, finance, security, workplace and cloud. It is the group-side counterpart of the BUX architecture. Every system, vendor, plan and decision is invented.",
+  "organization": {
+    "name": "ABN AMRO group platform functions (modelled)",
+    "industry": "Banking",
+    "headquarters": "Amsterdam, Netherlands",
+    "website": "https://www.abnamro.com/",
+    "size": "Only the shared platforms used by subsidiaries are modelled"
+  },
+  "version": "1.0",
+  "status": "review",
+  "baselineDate": "2026-12",
+  "targetDate": "2030-12",
+  "disclaimer": "Illustrative, independent model. The only public facts used are that ABN AMRO is a Dutch bank based in Amsterdam, that it acquired BUX in 2024, that ABN AMRO Clearing holds BUX client assets and that BUX announced savings developed with ABN AMRO. Every platform, vendor, rating, cost, programme, date, decision and risk is invented and does not describe ABN AMRO's actual systems, organization or plans."
+}

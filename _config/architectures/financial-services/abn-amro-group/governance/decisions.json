@@ -1,0 +1,132 @@
+{
+  "decisions": [
+    {
+      "id": "adr-001",
+      "title": "A new deposit core replaces the savings ledger",
+      "status": "accepted",
+      "date": "2026-09",
+      "bodyId": "gb-platform-board",
+      "context": "The mainframe ledger is costly to change, and new brands need custom work.",
+      "decision": "Buy a cloud deposit core, open it in 2028 and migrate every brand by mid-2030.",
+      "consequences": [
+        "Brands launched on the old ledger before 2028 must migrate later"
+      ],
+      "alternatives": [
+        "Extend the savings ledger",
+        "Separate cores per brand"
+      ],
+      "principleIds": [
+        "pr-buy-core",
+        "pr-supported-tech"
+      ],
+      "elementIds": [
+        "app-savings-ledger",
+        "app-deposit-core"
+      ]
+    },
+    {
+      "id": "adr-002",
+      "title": "Clearing data moves from files to APIs",
+      "status": "accepted",
+      "date": "2026-06",
+      "bodyId": "gb-design-authority",
+      "context": "Fourteen consumers (assumed) still read nightly files.",
+      "decision": "Close the file exchange at the end of 2027.",
+      "consequences": [
+        "Every consumer has to change its interface in 2027"
+      ],
+      "alternatives": [
+        "Keep files beside the API"
+      ],
+      "principleIds": [
+        "pr-api-first"
+      ],
+      "elementIds": [
+        "app-clearing-files",
+        "app-clearing-api"
+      ]
+    },
+    {
+      "id": "adr-003",
+      "title": "Subsidiaries join as tenants of group platforms",
+      "status": "accepted",
+      "date": "2025-05",
+      "bodyId": "gb-platform-board",
+      "context": "Each acquisition used to get its own integration project.",
+      "decision": "Offer one standard tenant per platform.",
+      "consequences": [
+        "Subsidiary-specific changes need a dispensation"
+      ],
+      "alternatives": [
+        "Leave subsidiaries stand-alone"
+      ],
+      "principleIds": [
+        "pr-subsidiary-tenant",
+        "pr-one-platform"
+      ],
+      "elementIds": [
+        "app-ciam",
+        "app-finance",
+        "app-soc",
+        "app-workforce-iam",
+        "app-workplace"
+      ]
+    },
+    {
+      "id": "adr-004",
+      "title": "Subsidiaries share data products, not raw data",
+      "status": "proposed",
+      "date": "2026-11",
+      "bodyId": "gb-design-authority",
+      "context": "Subsidiaries ask whether they need the group data lake.",
+      "decision": "Share only governed data products for reporting and risk.",
+      "consequences": [
+        "Subsidiaries may keep their own analytics platform"
+      ],
+      "alternatives": [
+        "Move all subsidiary data to the lake"
+      ],
+      "principleIds": [
+        "pr-data-purpose"
+      ],
+      "elementIds": [
+        "app-data-lake"
+      ]
+    }
+  ],
+  "dispensations": [
+    {
+      "id": "disp-001",
+      "title": "COBOL on the mainframe until 2030",
+      "date": "2026-10",
+      "expires": "2030-06",
+      "bodyId": "gb-design-authority",
+      "reason": "The savings ledger stays in use until every brand has migrated.",
+      "conditions": [
+        "No new functions beyond legal changes"
+      ],
+      "waivesIds": [
+        "pr-supported-tech"
+      ],
+      "elementIds": [
+        "app-savings-ledger"
+      ]
+    }
+  ],
+  "changeRequests": [
+    {
+      "id": "cr-001",
+      "title": "Host a new savings brand before the deposit core is live",
+      "date": "2026-11",
+      "status": "submitted",
+      "changeClass": "incremental",
+      "description": "A subsidiary wants to launch savings in 2027, a year before the deposit core opens.",
+      "raisedById": "sh-subsidiaries",
+      "elementIds": [
+        "app-savings-ledger",
+        "app-deposit-core"
+      ],
+      "outcome": "Open: launch on the old ledger and migrate, or wait for the deposit core."
+    }
+  ]
+}

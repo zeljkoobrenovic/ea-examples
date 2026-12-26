@@ -1,0 +1,48 @@
+{
+  "units": [
+    {
+      "id": "org-group",
+      "name": "Group Platform Functions",
+      "kind": "shared-service",
+      "description": "The group functions that own shared platforms (modelled).",
+      "location": "Amsterdam",
+      "children": [
+        {
+          "id": "org-platform-services",
+          "name": "Platform & Cloud Services",
+          "kind": "function",
+          "description": "Landing zone, integration, data sharing and workplace.",
+          "location": "Amsterdam"
+        },
+        {
+          "id": "org-security",
+          "name": "Security & Identity",
+          "kind": "function",
+          "description": "Client and workforce identity, SOC and ICT risk.",
+          "location": "Amsterdam"
+        },
+        {
+          "id": "org-deposits",
+          "name": "Deposits Platform",
+          "kind": "function",
+          "description": "Savings and term deposit administration.",
+          "location": "Amsterdam"
+        },
+        {
+          "id": "org-finance",
+          "name": "Group Finance & Treasury",
+          "kind": "function",
+          "description": "Group ledger, consolidation and treasury.",
+          "location": "Amsterdam"
+        },
+        {
+          "id": "org-clearing",
+          "name": "Clearing Services",
+          "kind": "function",
+          "description": "Clearing, settlement and custody services (modelled boundary).",
+          "location": "Amsterdam"
+        }
+      ]
+    }
+  ]
+}

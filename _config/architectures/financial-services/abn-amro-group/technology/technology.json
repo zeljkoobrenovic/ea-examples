@@ -1,0 +1,166 @@
+{
+  "categories": [
+    {
+      "id": "cat-hosting",
+      "name": "Cloud & Hosting",
+      "description": "Where platforms run.",
+      "components": [
+        {
+          "id": "tech-azure",
+          "name": "Group Cloud Landing Zone (Azure, modelled)",
+          "description": "Standard public cloud with group guardrails.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-kubernetes",
+          "name": "Managed Kubernetes (modelled)",
+          "description": "Container platform in the landing zone.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-private-cloud",
+          "name": "Group Private Cloud (modelled)",
+          "description": "Virtual machines in group data centres; no new workloads.",
+          "vendor": "VMware",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "private-cloud"
+        },
+        {
+          "id": "tech-mainframe",
+          "name": "Mainframe (IBM Z, modelled)",
+          "description": "Runs the savings ledger until the deposit core takes over.",
+          "vendor": "IBM",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "on-premises"
+        }
+      ]
+    },
+    {
+      "id": "cat-runtime",
+      "name": "Runtimes",
+      "description": "Languages and frameworks.",
+      "components": [
+        {
+          "id": "tech-java",
+          "name": "Java 21 (modelled)",
+          "description": "Standard backend runtime.",
+          "vendor": "OpenJDK",
+          "kind": "framework",
+          "standardStatus": "standard",
+          "version": "21 LTS"
+        },
+        {
+          "id": "tech-cobol",
+          "name": "COBOL (modelled)",
+          "description": "Maintained only in the savings ledger.",
+          "vendor": "IBM",
+          "kind": "framework",
+          "standardStatus": "containment"
+        }
+      ]
+    },
+    {
+      "id": "cat-integration",
+      "name": "Integration & Data",
+      "description": "APIs, events, files and data.",
+      "components": [
+        {
+          "id": "tech-api-management",
+          "name": "API Management & Kafka (modelled)",
+          "description": "API gateway and event backbone.",
+          "vendor": "Microsoft / Confluent",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-sftp",
+          "name": "SFTP File Hub (modelled)",
+          "description": "File exchange with group companies; closes with the file exchange.",
+          "vendor": "Group",
+          "kind": "platform",
+          "standardStatus": "retired",
+          "hosting": "private-cloud"
+        },
+        {
+          "id": "tech-lakehouse",
+          "name": "Lakehouse (Databricks, modelled)",
+          "description": "Storage and processing for data products.",
+          "vendor": "Databricks",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        }
+      ]
+    },
+    {
+      "id": "cat-platforms",
+      "name": "Business & Security Platforms",
+      "description": "Bought platforms.",
+      "components": [
+        {
+          "id": "tech-ciam",
+          "name": "CIAM Product (modelled)",
+          "description": "Product under the group client login.",
+          "vendor": "ForgeRock (modelled)",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-entra",
+          "name": "Microsoft Entra ID (modelled)",
+          "description": "Workforce identity.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-soc",
+          "name": "SIEM & SOAR (modelled)",
+          "description": "Detection and response tooling.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-sap",
+          "name": "SAP S/4HANA (modelled)",
+          "description": "Group finance platform.",
+          "vendor": "SAP",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "private-cloud"
+        },
+        {
+          "id": "tech-m365",
+          "name": "Microsoft 365 (modelled)",
+          "description": "Mail, documents and collaboration.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        },
+        {
+          "id": "tech-saas",
+          "name": "Vendor SaaS (modelled)",
+          "description": "Software hosted by its vendor.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        }
+      ]
+    }
+  ]
+}

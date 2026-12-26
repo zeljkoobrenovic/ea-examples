@@ -1,0 +1,138 @@
+{
+  "stakeholders": [
+    {
+      "id": "sh-group-cio",
+      "name": "Group CIO",
+      "category": "Executive",
+      "description": "Accountable for shared platforms and their cost.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Fewer parallel platforms",
+        "Predictable run cost"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Platform board, monthly"
+    },
+    {
+      "id": "sh-group-cfo",
+      "name": "Group CFO",
+      "category": "Executive",
+      "description": "Owns the group ledger and the investment budget.",
+      "power": "high",
+      "interest": "medium",
+      "concerns": [
+        "One set of numbers",
+        "Fair recharges to subsidiaries"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Platform board, monthly"
+    },
+    {
+      "id": "sh-ciso",
+      "name": "Group CISO",
+      "category": "Executive",
+      "description": "Owns identity, security monitoring and ICT risk.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Same controls in every group company"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Security design authority"
+    },
+    {
+      "id": "sh-chief-architect",
+      "name": "Group Chief Architect",
+      "category": "Architecture",
+      "description": "Owns principles, standards and the target architecture.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Lifecycle promises that hold across companies"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Chairs the design authority"
+    },
+    {
+      "id": "sh-platform-owners",
+      "name": "Platform Owners",
+      "category": "Delivery",
+      "description": "Run the shared platforms as products.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Stable demand",
+        "Room to replace old systems"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Quarterly roadmap review"
+    },
+    {
+      "id": "sh-subsidiaries",
+      "name": "Subsidiaries using group platforms",
+      "category": "Consumer",
+      "description": "Companies such as BUX that run on group platforms.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "No surprise migrations",
+        "Clear service levels and costs"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Consumer forum, quarterly"
+    },
+    {
+      "id": "sh-savers",
+      "name": "Savings clients of all group brands",
+      "category": "Client",
+      "description": "People who hold savings through the bank or a subsidiary.",
+      "power": "low",
+      "interest": "medium",
+      "concerns": [
+        "Correct balances and interest",
+        "No interruption"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Through the brands"
+    },
+    {
+      "id": "sh-supervisors",
+      "name": "Supervisors",
+      "category": "Regulator",
+      "description": "Financial and data protection supervisors.",
+      "power": "high",
+      "interest": "medium",
+      "concerns": [
+        "Operational resilience",
+        "Control of critical suppliers"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Regular supervisory dialogue"
+    }
+  ]
+}

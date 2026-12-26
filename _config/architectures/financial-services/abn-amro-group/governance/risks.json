@@ -1,0 +1,75 @@
+{
+  "risks": [
+    {
+      "id": "risk-double-migration",
+      "name": "Brands migrate savings twice",
+      "description": "A brand that launches on the savings ledger before 2028 has to migrate soon after.",
+      "category": "Planning",
+      "likelihood": 4,
+      "impact": 4,
+      "status": "mitigating",
+      "ownerId": "sh-platform-owners",
+      "elementIds": [
+        "app-savings-ledger",
+        "app-deposit-core"
+      ],
+      "mitigation": "Agree launch dates with subsidiaries in the consumer forum.",
+      "mitigatedByIds": [
+        "wp-lifecycle-notice"
+      ]
+    },
+    {
+      "id": "risk-file-consumers",
+      "name": "Consumers miss the file closure",
+      "description": "A subsidiary still reads files when the exchange closes.",
+      "category": "Integration",
+      "likelihood": 3,
+      "impact": 5,
+      "status": "mitigating",
+      "ownerId": "sh-platform-owners",
+      "elementIds": [
+        "app-clearing-files"
+      ],
+      "mitigation": "Named migration date per consumer.",
+      "mitigatedByIds": [
+        "wp-close-files"
+      ]
+    },
+    {
+      "id": "risk-mainframe-skills",
+      "name": "Scarce mainframe skills",
+      "description": "Few people can change the savings ledger until 2030.",
+      "category": "People",
+      "likelihood": 4,
+      "impact": 4,
+      "status": "mitigating",
+      "ownerId": "org-deposits",
+      "elementIds": [
+        "app-savings-ledger"
+      ],
+      "mitigation": "Freeze functions; retain key staff.",
+      "mitigatedByIds": [
+        "wp-deposit-core"
+      ]
+    },
+    {
+      "id": "risk-onboarding-peak",
+      "name": "Onboarding peak in 2028",
+      "description": "Several subsidiaries join identity, finance and SOC in the same year.",
+      "category": "Capacity",
+      "likelihood": 3,
+      "impact": 3,
+      "status": "mitigating",
+      "ownerId": "sh-group-cio",
+      "elementIds": [
+        "app-ciam",
+        "app-finance",
+        "app-soc"
+      ],
+      "mitigation": "Sequence onboarding in the consumer forum.",
+      "mitigatedByIds": [
+        "wp-tenant-onboarding"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "capabilities": [
+    {
+      "id": "cap-identity",
+      "name": "Identity & Access",
+      "description": "Prove who clients and staff are, and what they may do.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-security",
+      "children": [
+        {
+          "id": "cap-customer-auth",
+          "name": "Customer Authentication",
+          "description": "Sign in clients of the bank and its subsidiaries with strong authentication.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-security"
+        },
+        {
+          "id": "cap-workforce-access",
+          "name": "Workforce Access",
+          "description": "Give staff and suppliers the right access, and remove it on time.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-security"
+        }
+      ]
+    },
+    {
+      "id": "cap-money",
+      "name": "Deposits & Assets",
+      "description": "Hold client money and securities safely.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-deposits",
+      "children": [
+        {
+          "id": "cap-deposit-accounting",
+          "name": "Deposit Account Administration",
+          "description": "Keep savings and term deposit accounts, interest and balances.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-deposits"
+        },
+        {
+          "id": "cap-clearing-custody",
+          "name": "Clearing, Settlement & Custody",
+          "description": "Clear and settle trades and hold securities for clients of group companies.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-clearing"
+        }
+      ]
+    },
+    {
+      "id": "cap-steer",
+      "name": "Finance & Treasury",
+      "description": "Steer the group on one set of numbers.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-finance",
+      "children": [
+        {
+          "id": "cap-consolidation",
+          "name": "Group Accounting & Consolidation",
+          "description": "Close and consolidate the books of every group company.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-finance"
+        },
+        {
+          "id": "cap-liquidity",
+          "name": "Liquidity & Treasury Management",
+          "description": "Manage cash, funding and liquidity across group companies.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-finance"
+        }
+      ]
+    },
+    {
+      "id": "cap-resilience",
+      "name": "Security & Resilience",
+      "description": "Detect threats, respond and stay in control of suppliers.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-security",
+      "children": [
+        {
+          "id": "cap-detect-respond",
+          "name": "Detection & Response",
+          "description": "Monitor and respond to security events around the clock.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-security"
+        },
+        {
+          "id": "cap-ict-risk",
+          "name": "ICT & Third-Party Risk",
+          "description": "Register ICT services and suppliers and test resilience.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-security"
+        }
+      ]
+    },
+    {
+      "id": "cap-foundation",
+      "name": "Shared Technology Services",
+      "description": "Provide the foundation that platforms and subsidiaries build on.",
+      "importance": "medium",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-platform-services",
+      "children": [
+        {
+          "id": "cap-integration",
+          "name": "Integration Services",
+          "description": "Connect platforms and consumers through APIs, events and files.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-platform-services"
+        },
+        {
+          "id": "cap-data-sharing",
+          "name": "Group Data Sharing",
+          "description": "Share governed data products for reporting and risk.",
+          "importance": "medium",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-platform-services"
+        },
+        {
+          "id": "cap-collaboration",
+          "name": "Workplace & Collaboration",
+          "description": "Give staff devices, mail and collaboration tools.",
+          "importance": "medium",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-platform-services"
+        }
+      ]
+    }
+  ]
+}

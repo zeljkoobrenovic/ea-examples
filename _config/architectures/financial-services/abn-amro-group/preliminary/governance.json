@@ -1,0 +1,118 @@
+{
+  "bodies": [
+    {
+      "id": "gb-platform-board",
+      "name": "Group Platform Board",
+      "purpose": "Fund platforms and decide on their lifecycle.",
+      "chairId": "sh-group-cio",
+      "memberIds": [
+        "sh-group-cfo",
+        "sh-ciso",
+        "sh-chief-architect"
+      ],
+      "cadence": "Monthly",
+      "decisionRights": [
+        "Approve platform investment, replacement and retirement"
+      ]
+    },
+    {
+      "id": "gb-design-authority",
+      "name": "Group Design Authority",
+      "purpose": "Own principles and standards and approve designs.",
+      "chairId": "sh-chief-architect",
+      "memberIds": [
+        "sh-platform-owners",
+        "sh-ciso"
+      ],
+      "cadence": "Bi-weekly",
+      "decisionRights": [
+        "Approve standards, designs and dispensations"
+      ]
+    },
+    {
+      "id": "gb-consumer-forum",
+      "name": "Platform Consumer Forum",
+      "purpose": "Align platform roadmaps with the plans of subsidiaries.",
+      "chairId": "sh-platform-owners",
+      "memberIds": [
+        "sh-subsidiaries"
+      ],
+      "cadence": "Quarterly",
+      "decisionRights": [
+        "Advise on onboarding order and retirement dates"
+      ]
+    }
+  ],
+  "admTailoring": [
+    {
+      "phaseId": "preliminary",
+      "approach": "Principles and boards for shared platforms only.",
+      "depth": "Light",
+      "artifacts": [
+        "Principles catalogue"
+      ]
+    },
+    {
+      "phaseId": "a",
+      "approach": "One vision for shared platforms.",
+      "depth": "Light",
+      "artifacts": [
+        "Architecture vision"
+      ]
+    },
+    {
+      "phaseId": "b",
+      "approach": "Only capabilities offered as a shared service.",
+      "depth": "Light",
+      "artifacts": [
+        "Capability map"
+      ]
+    },
+    {
+      "phaseId": "d",
+      "approach": "Standards that platforms and subsidiaries share.",
+      "depth": "Medium",
+      "artifacts": [
+        "Standards list"
+      ]
+    },
+    {
+      "phaseId": "g",
+      "approach": "Lifecycle decisions and their effect on consumers.",
+      "depth": "Medium",
+      "artifacts": [
+        "Decision log"
+      ]
+    }
+  ],
+  "compliance": {
+    "levels": [
+      {
+        "name": "Compliant",
+        "description": "Follows principles and standards."
+      },
+      {
+        "name": "Dispensation",
+        "description": "A time-boxed exception with conditions."
+      }
+    ],
+    "reviewPoints": [
+      {
+        "name": "Onboarding review",
+        "when": "Before a subsidiary builds on a platform",
+        "bodyId": "gb-consumer-forum"
+      },
+      {
+        "name": "Design review",
+        "when": "Before build",
+        "bodyId": "gb-design-authority"
+      }
+    ]
+  },
+  "repository": {
+    "description": "This JSON model, versioned in Git and published as a static site.",
+    "tools": [
+      "ea-factory (this site)"
+    ]
+  }
+}

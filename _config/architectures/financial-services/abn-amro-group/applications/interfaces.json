@@ -1,0 +1,137 @@
+{
+  "interfaces": [
+    {
+      "id": "if-savings-gl",
+      "name": "Savings postings",
+      "sourceId": "app-savings-ledger",
+      "targetId": "app-finance",
+      "pattern": "file",
+      "protocol": "Fixed-width file",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-ledger-entry"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-deposit-gl",
+      "name": "Deposit postings",
+      "sourceId": "app-deposit-core",
+      "targetId": "app-finance",
+      "pattern": "event",
+      "protocol": "Kafka",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-ledger-entry"
+      ],
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-savings-api",
+      "name": "Savings accounts and balances",
+      "sourceId": "app-savings-ledger",
+      "targetId": "app-api-platform",
+      "pattern": "api",
+      "protocol": "REST/JSON",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-savings-account"
+      ],
+      "lifecycle": "active",
+      "viaId": "tech-api-management"
+    },
+    {
+      "id": "if-deposit-api",
+      "name": "Deposit accounts and balances",
+      "sourceId": "app-deposit-core",
+      "targetId": "app-api-platform",
+      "pattern": "api",
+      "protocol": "REST/JSON",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-savings-account"
+      ],
+      "lifecycle": "planned",
+      "viaId": "tech-api-management"
+    },
+    {
+      "id": "if-clearing-files",
+      "name": "Custody positions and events",
+      "sourceId": "app-clearing",
+      "targetId": "app-clearing-files",
+      "pattern": "file",
+      "protocol": "CSV over SFTP",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-custody-position"
+      ],
+      "lifecycle": "phasing-out",
+      "viaId": "tech-sftp"
+    },
+    {
+      "id": "if-clearing-api",
+      "name": "Custody positions and events",
+      "sourceId": "app-clearing",
+      "targetId": "app-clearing-api",
+      "pattern": "event",
+      "protocol": "Kafka and REST",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-custody-position"
+      ],
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-finance-treasury",
+      "name": "Cash and funding positions",
+      "sourceId": "app-finance",
+      "targetId": "app-treasury",
+      "pattern": "batch",
+      "protocol": "File",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-ledger-entry"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-legacy-consolidation",
+      "name": "Trial balances",
+      "sourceId": "app-legacy-consolidation",
+      "targetId": "app-finance",
+      "pattern": "manual",
+      "protocol": "Upload",
+      "frequency": "Monthly",
+      "dataEntityIds": [
+        "de-ledger-entry"
+      ],
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-finance-lake",
+      "name": "Ledger data product",
+      "sourceId": "app-finance",
+      "targetId": "app-data-lake",
+      "pattern": "batch",
+      "protocol": "Parquet",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-ledger-entry"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-ciam-soc",
+      "name": "Login events",
+      "sourceId": "app-ciam",
+      "targetId": "app-soc",
+      "pattern": "event",
+      "protocol": "Log forwarding",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-security-event"
+      ],
+      "lifecycle": "active"
+    }
+  ]
+}

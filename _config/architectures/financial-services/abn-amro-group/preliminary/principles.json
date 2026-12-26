@@ -1,0 +1,104 @@
+{
+  "principles": [
+    {
+      "id": "pr-one-platform",
+      "name": "One group platform per commodity capability",
+      "domain": "business",
+      "statement": "Identity, ledgers, finance, security and workplace each have one group platform.",
+      "rationale": "Every parallel platform adds cost, risk and audit work.",
+      "implications": [
+        "A subsidiary needs a dispensation to keep its own platform."
+      ]
+    },
+    {
+      "id": "pr-subsidiary-tenant",
+      "name": "Subsidiaries are tenants, not exceptions",
+      "domain": "business",
+      "statement": "Group platforms serve subsidiaries through standard tenancy, branding and service levels.",
+      "rationale": "Custom builds per subsidiary make a platform unaffordable to change.",
+      "implications": [
+        "Tenancy is designed in before the first subsidiary is onboarded."
+      ]
+    },
+    {
+      "id": "pr-published-roadmap",
+      "name": "Consumers know the roadmap",
+      "domain": "business",
+      "statement": "A platform owner publishes replacement and retirement plans to every consumer at least 24 months ahead.",
+      "rationale": "Subsidiaries plan their own programmes on top of group platforms.",
+      "implications": [
+        "Lifecycle changes are agreed in the consumer forum."
+      ]
+    },
+    {
+      "id": "pr-golden-source",
+      "name": "One golden source per record",
+      "domain": "data",
+      "statement": "Each customer, account and position has one system of record.",
+      "rationale": "Reconciling copies is expensive and error-prone.",
+      "implications": [
+        "Consumers read through APIs or governed data products."
+      ]
+    },
+    {
+      "id": "pr-data-purpose",
+      "name": "Data is shared for a purpose",
+      "domain": "data",
+      "statement": "Subsidiary data reaches the group only for a documented purpose.",
+      "rationale": "Group membership is not a legal basis for sharing personal data.",
+      "implications": [
+        "Every data product names its purpose and owner."
+      ]
+    },
+    {
+      "id": "pr-api-first",
+      "name": "APIs before files",
+      "domain": "application",
+      "statement": "New platform services are offered as APIs or events; file exchange is being phased out.",
+      "rationale": "Files hide failures until the next day.",
+      "implications": [
+        "No new file interface without a dispensation."
+      ]
+    },
+    {
+      "id": "pr-buy-core",
+      "name": "Buy commodity cores",
+      "domain": "application",
+      "statement": "Standard ledgers and finance systems are bought and kept close to standard.",
+      "rationale": "Differentiation sits in client journeys, not in ledgers.",
+      "implications": [
+        "Custom changes to a core need board approval."
+      ]
+    },
+    {
+      "id": "pr-cloud-landing-zone",
+      "name": "Cloud through the landing zone",
+      "domain": "technology",
+      "statement": "Cloud workloads run in the group landing zone with its guardrails.",
+      "rationale": "Consistent controls make cloud use auditable.",
+      "implications": [
+        "New workloads start in the landing zone."
+      ]
+    },
+    {
+      "id": "pr-supported-tech",
+      "name": "Only supported technology",
+      "domain": "technology",
+      "statement": "No platform runs on technology beyond vendor support.",
+      "rationale": "Unsupported technology cannot be patched.",
+      "implications": [
+        "End-of-support dates drive the roadmap."
+      ]
+    },
+    {
+      "id": "pr-zero-trust",
+      "name": "Verify every access",
+      "domain": "security",
+      "statement": "Every user, device and service is authenticated and authorised on each access.",
+      "rationale": "Networks of subsidiaries and suppliers cannot be trusted by default.",
+      "implications": [
+        "Strong authentication applies to clients, staff and services."
+      ]
+    }
+  ]
+}
