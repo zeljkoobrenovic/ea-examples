@@ -58,7 +58,7 @@ The Odido architecture is the portfolio-centric view of Odido. Its product-centr
 view is the Odido domain in **productscape-examples**. **unified-architecture-examples** links
 the two and checks both against (synthetic) evidence. It reads the site built
 here, `docs/telecom/odido/repository.js`, so rebuild Odido before rebuilding the
-atlas.
+unified architecture.
 
 ## Create or extend an architecture
 
