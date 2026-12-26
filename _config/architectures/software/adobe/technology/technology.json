@@ -1,0 +1,251 @@
+{
+  "categories": [
+    {
+      "id": "cat-hosting",
+      "name": "Cloud & Hosting",
+      "description": "Where products run.",
+      "components": [
+        {
+          "id": "tech-aws",
+          "name": "AWS",
+          "description": "Public cloud for several creative and document services.",
+          "vendor": "Amazon Web Services",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-azure",
+          "name": "Microsoft Azure",
+          "description": "Public cloud for Experience Platform and its applications.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-private-cloud",
+          "name": "Private Data Centres (modelled)",
+          "description": "Hosting of long-running analytics processing.",
+          "vendor": "Adobe",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "private-cloud"
+        },
+        {
+          "id": "tech-legacy-hosting",
+          "name": "Older Proof Hosting (modelled)",
+          "description": "Hosting of the older proof viewer only.",
+          "vendor": "Adobe",
+          "kind": "platform",
+          "standardStatus": "retired",
+          "hosting": "private-cloud"
+        },
+        {
+          "id": "tech-acquired-cloud",
+          "name": "Acquired Company Cloud (modelled)",
+          "description": "Separate cloud accounts of recently acquired products.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "containment",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-cdn",
+          "name": "Edge & CDN (modelled)",
+          "description": "Content delivery and edge functions.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "edge"
+        },
+        {
+          "id": "tech-kubernetes",
+          "name": "Kubernetes Platform (modelled)",
+          "description": "Standard container platform.",
+          "vendor": "CNCF",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-saas",
+          "name": "Vendor SaaS (modelled)",
+          "description": "Business systems hosted by vendors.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "saas"
+        }
+      ]
+    },
+    {
+      "id": "cat-runtime",
+      "name": "Clients & Runtimes",
+      "description": "How products are built.",
+      "components": [
+        {
+          "id": "tech-native",
+          "name": "Native Client Stack (modelled)",
+          "description": "C++ and platform toolkits for desktop and mobile.",
+          "vendor": "Various",
+          "kind": "framework",
+          "standardStatus": "standard"
+        },
+        {
+          "id": "tech-web",
+          "name": "Web Client Stack (modelled)",
+          "description": "TypeScript, web components and WebAssembly.",
+          "vendor": "Various",
+          "kind": "framework",
+          "standardStatus": "standard"
+        },
+        {
+          "id": "tech-services",
+          "name": "Service Runtime (modelled)",
+          "description": "Standard runtime for backend services.",
+          "vendor": "Various",
+          "kind": "framework",
+          "standardStatus": "standard"
+        },
+        {
+          "id": "tech-java",
+          "name": "Java & OSGi (modelled)",
+          "description": "Runtime of content management and contract services.",
+          "vendor": "Various",
+          "kind": "framework",
+          "standardStatus": "standard"
+        },
+        {
+          "id": "tech-php",
+          "name": "PHP (modelled)",
+          "description": "Runtime of the commerce core.",
+          "vendor": "Open source",
+          "kind": "framework",
+          "standardStatus": "containment"
+        }
+      ]
+    },
+    {
+      "id": "cat-data",
+      "name": "Data & Integration",
+      "description": "Stores, events and APIs.",
+      "components": [
+        {
+          "id": "tech-data-lake",
+          "name": "Data Lake on Azure",
+          "description": "Storage of Experience Platform datasets.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-document-store",
+          "name": "Azure Cosmos DB",
+          "description": "Profile store of Experience Platform.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-relational",
+          "name": "Relational Databases (modelled)",
+          "description": "Managed relational stores.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-object-store",
+          "name": "Object Storage (modelled)",
+          "description": "Storage of files and media.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-event-stream",
+          "name": "Event Streaming (modelled)",
+          "description": "Event backbone between products.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-log-store",
+          "name": "Log Store (modelled)",
+          "description": "Operational logs and telemetry.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-api-gateway",
+          "name": "API Gateway (modelled)",
+          "description": "Gateway in front of public APIs.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-key-management",
+          "name": "Key & Certificate Management (modelled)",
+          "description": "Keys, certificates and signing.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        }
+      ]
+    },
+    {
+      "id": "cat-ai",
+      "name": "AI & Agents",
+      "description": "Models and agent connections.",
+      "components": [
+        {
+          "id": "tech-gpu",
+          "name": "GPU Capacity (modelled)",
+          "description": "Training and inference capacity.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-model-serving",
+          "name": "Model Serving (modelled)",
+          "description": "Serving of Adobe and partner models.",
+          "vendor": "Various",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-azure-openai",
+          "name": "Azure OpenAI",
+          "description": "Language models used by Acrobat AI features; use elsewhere is modelled.",
+          "vendor": "Microsoft",
+          "kind": "platform",
+          "standardStatus": "standard",
+          "hosting": "public-cloud"
+        },
+        {
+          "id": "tech-mcp",
+          "name": "Model Context Protocol",
+          "description": "Connection between agents and tools.",
+          "vendor": "Open standard",
+          "kind": "framework",
+          "standardStatus": "emerging"
+        }
+      ]
+    }
+  ]
+}

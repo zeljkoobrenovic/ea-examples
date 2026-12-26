@@ -1,0 +1,275 @@
+{
+  "stakeholders": [
+    {
+      "id": "sh-exec",
+      "name": "Executive Team",
+      "category": "Executive",
+      "description": "Accountable for growth, margin and the shape of the product portfolio.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Growth in AI products",
+        "Cost of parallel platforms"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Portfolio board, quarterly"
+    },
+    {
+      "id": "sh-product-leaders",
+      "name": "Product Family Leaders",
+      "category": "Executive",
+      "description": "Own the creative, document, experience and agent roadmaps.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Speed of release",
+        "Freedom to differ"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Portfolio board and design authority"
+    },
+    {
+      "id": "sh-platform-lead",
+      "name": "Shared Platform Lead",
+      "category": "Delivery",
+      "description": "Owns identity, metering, storage and the developer platform.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Families that adopt shared services",
+        "Stable funding"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Design authority"
+    },
+    {
+      "id": "sh-ciso",
+      "name": "Chief Security & Trust Officer",
+      "category": "Executive",
+      "description": "Accountable for security, privacy and certification.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Agent actions without evidence",
+        "Certification scope"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Trust council, monthly"
+    },
+    {
+      "id": "sh-cfo",
+      "name": "Chief Financial Officer",
+      "category": "Executive",
+      "description": "Owns the investment budget and revenue reporting.",
+      "power": "high",
+      "interest": "medium",
+      "concerns": [
+        "Correct usage on invoices",
+        "Model and cloud cost"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Portfolio board"
+    },
+    {
+      "id": "sh-chief-architect",
+      "name": "Chief Architect",
+      "category": "Architecture",
+      "description": "Owns principles, standards and the target architecture.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Shared services without a second version"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Chairs the design authority"
+    },
+    {
+      "id": "sh-customer-owners",
+      "name": "Customer Platform Owners",
+      "category": "Customer",
+      "description": "People at customers who hold the relationship across departments.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "One contract and one view of usage",
+        "Fewer overlapping products"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Customer advisory board"
+    },
+    {
+      "id": "sh-customer-admins",
+      "name": "Customer IT Administrators",
+      "category": "Customer",
+      "description": "Manage users, licences and settings.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "One place to manage access",
+        "Agent groups that match the directory"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Customer advisory board"
+    },
+    {
+      "id": "sh-customer-security",
+      "name": "Customer Security, Privacy & Compliance Leads",
+      "category": "Customer",
+      "description": "Approve products and check evidence.",
+      "power": "high",
+      "interest": "medium",
+      "concerns": [
+        "Audit records across products",
+        "Data use by AI"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Trust centre"
+    },
+    {
+      "id": "sh-customer-developers",
+      "name": "Customer Developers",
+      "category": "Customer",
+      "description": "Build integrations, extensions and pipelines.",
+      "power": "low",
+      "interest": "high",
+      "concerns": [
+        "One credential model",
+        "Stable APIs"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Developer community"
+    },
+    {
+      "id": "sh-creative-users",
+      "name": "Creative Professionals & Operations",
+      "category": "User",
+      "description": "Create, review and manage content.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Tools that keep up",
+        "Credits that do not run out mid-project"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Product research"
+    },
+    {
+      "id": "sh-marketing-buyers",
+      "name": "Marketing Leaders & Teams",
+      "category": "User",
+      "description": "Plan, launch and measure campaigns and brands.",
+      "power": "high",
+      "interest": "high",
+      "concerns": [
+        "Time from brief to launch",
+        "Content that stays on brand"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Customer advisory board"
+    },
+    {
+      "id": "sh-digital-teams",
+      "name": "Digital, Commerce & Analytics Teams",
+      "category": "User",
+      "description": "Run sites, shops, media and analysis.",
+      "power": "medium",
+      "interest": "high",
+      "concerns": [
+        "Reliable data",
+        "Fast pages"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Product research"
+    },
+    {
+      "id": "sh-document-users",
+      "name": "Document & Agreement Users",
+      "category": "User",
+      "description": "Knowledge workers, legal teams and senders.",
+      "power": "medium",
+      "interest": "medium",
+      "concerns": [
+        "Correct answers",
+        "Agreements that close"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Product research"
+    },
+    {
+      "id": "sh-recipients",
+      "name": "Signers, Viewers & Consumers",
+      "category": "User",
+      "description": "People outside the customer who sign, view or buy.",
+      "power": "low",
+      "interest": "low",
+      "concerns": [
+        "Simple and safe use",
+        "Privacy"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Through customers"
+    },
+    {
+      "id": "sh-regulators",
+      "name": "Regulators & Certifiers",
+      "category": "Regulator",
+      "description": "Privacy, AI and signature authorities, and auditors.",
+      "power": "high",
+      "interest": "low",
+      "concerns": [
+        "Lawful data use",
+        "Transparent AI"
+      ],
+      "viewpoints": [
+        "vision",
+        "roadmap"
+      ],
+      "communication": "Regular filings and audits"
+    }
+  ]
+}

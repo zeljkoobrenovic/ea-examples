@@ -1,0 +1,473 @@
+{
+  "plateaus": [
+    {
+      "id": "pl-baseline",
+      "name": "Baseline 2026: strong families, partly shared foundation",
+      "kind": "baseline",
+      "date": "2026-12",
+      "description": "Identity and administration are largely shared. Usage, audit, model access and some credentials are not. Agents already work across families.",
+      "highlights": [
+        "Three usage meters",
+        "Separate audit logs per product family"
+      ]
+    },
+    {
+      "id": "pl-t1",
+      "name": "Transition 1 (end of FY2027): shared services exist",
+      "kind": "transition",
+      "date": "2027-11",
+      "description": "The meter and the model gateway are live, agent groups follow the Admin Console, and the older proof viewer is closed.",
+      "highlights": [
+        "Shared meter live",
+        "Agent groups synchronised"
+      ]
+    },
+    {
+      "id": "pl-t2",
+      "name": "Transition 2 (end of FY2028): families have moved",
+      "kind": "transition",
+      "date": "2028-11",
+      "description": "Three meters, the separate Sign registration and Agent Orchestrator are retired. The audit hub is live.",
+      "highlights": [
+        "One usage record",
+        "Audit hub live"
+      ]
+    },
+    {
+      "id": "pl-target",
+      "name": "Target 2029: one foundation",
+      "kind": "target",
+      "date": "2029-11",
+      "description": "All products send audit events to the hub and read brand rules from one source.",
+      "highlights": [
+        "One audit trail",
+        "One source of brand rules"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap-metering",
+      "name": "Usage is counted three times",
+      "kind": "consolidate",
+      "domain": "application",
+      "description": "Credits, transactions and agent work cannot be compared or pooled.",
+      "baseline": "Three meters",
+      "target": "One shared meter",
+      "elementIds": [
+        "app-metering",
+        "app-firefly-credits",
+        "app-document-usage",
+        "app-agent-credits",
+        "cap-metering"
+      ]
+    },
+    {
+      "id": "gap-audit",
+      "name": "No joint audit trail",
+      "kind": "consolidate",
+      "domain": "application",
+      "description": "A customer cannot follow one agent task across products.",
+      "baseline": "Logs per product",
+      "target": "Customer audit hub",
+      "elementIds": [
+        "app-audit-hub",
+        "app-product-logs",
+        "cap-audit"
+      ]
+    },
+    {
+      "id": "gap-agent-access",
+      "name": "Agent groups outside the directory",
+      "kind": "enhance",
+      "domain": "application",
+      "description": "Coworker user groups did not synchronise with the Admin Console in November 2026.",
+      "baseline": "Separate groups",
+      "target": "Groups from the Admin Console",
+      "elementIds": [
+        "app-coworker",
+        "app-admin-console",
+        "cap-agent-control"
+      ]
+    },
+    {
+      "id": "gap-model-access",
+      "name": "Direct model connections",
+      "kind": "consolidate",
+      "domain": "technology",
+      "description": "Products connect to models in their own way, so cost and safety differ.",
+      "baseline": "Connections per product",
+      "target": "One gateway",
+      "elementIds": [
+        "app-model-gateway",
+        "app-doc-ai",
+        "tech-azure-openai",
+        "cap-model-access"
+      ]
+    },
+    {
+      "id": "gap-orchestrators",
+      "name": "Two agent platforms",
+      "kind": "retire",
+      "domain": "application",
+      "description": "Agent Orchestrator and Coworker overlap.",
+      "baseline": "Two platforms",
+      "target": "Coworker only",
+      "elementIds": [
+        "app-agent-orchestrator",
+        "app-coworker",
+        "cap-agent-orch"
+      ]
+    },
+    {
+      "id": "gap-credentials",
+      "name": "Separate API registration for Acrobat Sign",
+      "kind": "consolidate",
+      "domain": "application",
+      "description": "Developers manage Acrobat Sign credentials apart from other products.",
+      "baseline": "Two registrations",
+      "target": "Developer platform only",
+      "elementIds": [
+        "app-sign-credentials",
+        "app-dev-platform",
+        "cap-developer"
+      ]
+    },
+    {
+      "id": "gap-proof",
+      "name": "Two review experiences",
+      "kind": "retire",
+      "domain": "application",
+      "description": "Some customers still use the older proof viewer.",
+      "baseline": "Two viewers",
+      "target": "Frame.io review",
+      "elementIds": [
+        "app-proof-legacy",
+        "app-frameio",
+        "cap-review-approval"
+      ]
+    },
+    {
+      "id": "gap-brand-rules",
+      "name": "Brand rules in several places",
+      "kind": "consolidate",
+      "domain": "data",
+      "description": "Brand kits, GenStudio guidelines and Brand Intelligence each hold rules.",
+      "baseline": "Three places",
+      "target": "One source, read by all",
+      "elementIds": [
+        "de-brand-rule",
+        "de-design-element",
+        "app-brand-intelligence",
+        "app-genstudio",
+        "cap-brand-knowledge"
+      ]
+    }
+  ],
+  "workPackages": [
+    {
+      "id": "wp-metering",
+      "name": "Shared metering service",
+      "description": "Build one meter with allowances, usage events and reports.",
+      "programme": "One Foundation",
+      "status": "approved",
+      "start": "2027-01",
+      "end": "2027-10",
+      "budgetBand": "L",
+      "sponsorId": "sh-platform-lead",
+      "objectiveIds": [
+        "obj-one-meter"
+      ],
+      "gapIds": [
+        "gap-metering"
+      ],
+      "changesIds": [
+        "app-metering",
+        "de-usage"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Metering service live"
+      ]
+    },
+    {
+      "id": "wp-metering-move",
+      "name": "Move the families to the shared meter",
+      "description": "Move generative credits, document transactions and agent credits, then retire three meters.",
+      "programme": "One Foundation",
+      "status": "proposed",
+      "start": "2027-11",
+      "end": "2028-10",
+      "budgetBand": "L",
+      "sponsorId": "sh-product-leaders",
+      "objectiveIds": [
+        "obj-one-meter"
+      ],
+      "gapIds": [
+        "gap-metering"
+      ],
+      "changesIds": [
+        "app-firefly-credits",
+        "app-document-usage",
+        "app-agent-credits",
+        "app-admin-console",
+        "app-subscription"
+      ],
+      "dependsOnIds": [
+        "wp-metering"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Three meters retired"
+      ]
+    },
+    {
+      "id": "wp-agent-groups",
+      "name": "Agent groups from the Admin Console",
+      "description": "Synchronise Coworker user groups with the Admin Console.",
+      "programme": "Trusted Agents",
+      "status": "approved",
+      "start": "2027-01",
+      "end": "2027-08",
+      "budgetBand": "S",
+      "sponsorId": "sh-customer-admins",
+      "objectiveIds": [
+        "obj-agent-access"
+      ],
+      "gapIds": [
+        "gap-agent-access"
+      ],
+      "changesIds": [
+        "app-coworker",
+        "app-admin-console",
+        "app-ims"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Group synchronisation live"
+      ]
+    },
+    {
+      "id": "wp-audit-hub",
+      "name": "Customer audit hub",
+      "description": "Collect events from people and agents, starting with Coworker.",
+      "programme": "Trusted Agents",
+      "status": "proposed",
+      "start": "2027-06",
+      "end": "2028-09",
+      "budgetBand": "L",
+      "sponsorId": "sh-ciso",
+      "objectiveIds": [
+        "obj-one-audit"
+      ],
+      "gapIds": [
+        "gap-audit"
+      ],
+      "changesIds": [
+        "app-audit-hub",
+        "app-coworker"
+      ],
+      "dependsOnIds": [
+        "wp-agent-groups"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Audit hub live"
+      ]
+    },
+    {
+      "id": "wp-audit-move",
+      "name": "Move product logs to the hub",
+      "description": "Connect every product and retire separate customer logs.",
+      "programme": "Trusted Agents",
+      "status": "proposed",
+      "start": "2028-10",
+      "end": "2029-10",
+      "budgetBand": "M",
+      "sponsorId": "sh-ciso",
+      "objectiveIds": [
+        "obj-one-audit"
+      ],
+      "gapIds": [
+        "gap-audit"
+      ],
+      "changesIds": [
+        "app-product-logs"
+      ],
+      "dependsOnIds": [
+        "wp-audit-hub"
+      ],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "All products connected"
+      ]
+    },
+    {
+      "id": "wp-model-gateway",
+      "name": "Shared model gateway",
+      "description": "One route to models, with safety checks and cost limits.",
+      "programme": "Efficient AI",
+      "status": "approved",
+      "start": "2027-01",
+      "end": "2027-11",
+      "budgetBand": "L",
+      "sponsorId": "sh-platform-lead",
+      "objectiveIds": [
+        "obj-model-gateway"
+      ],
+      "gapIds": [
+        "gap-model-access"
+      ],
+      "changesIds": [
+        "app-model-gateway",
+        "app-firefly"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Gateway live"
+      ]
+    },
+    {
+      "id": "wp-model-move",
+      "name": "Move document and agent AI to the gateway",
+      "description": "Replace direct model connections.",
+      "programme": "Efficient AI",
+      "status": "proposed",
+      "start": "2027-12",
+      "end": "2028-11",
+      "budgetBand": "M",
+      "sponsorId": "sh-product-leaders",
+      "objectiveIds": [
+        "obj-model-gateway"
+      ],
+      "gapIds": [
+        "gap-model-access"
+      ],
+      "changesIds": [
+        "app-doc-ai",
+        "app-doc-knowledge",
+        "app-brand-concierge",
+        "app-coworker"
+      ],
+      "dependsOnIds": [
+        "wp-model-gateway"
+      ],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "No direct model calls"
+      ]
+    },
+    {
+      "id": "wp-orchestrator",
+      "name": "Move Agent Orchestrator into Coworker",
+      "description": "Bring specialist agents over as Coworker skills.",
+      "programme": "Trusted Agents",
+      "status": "in-progress",
+      "start": "2026-09",
+      "end": "2028-06",
+      "budgetBand": "M",
+      "sponsorId": "sh-product-leaders",
+      "objectiveIds": [
+        "obj-agent-access"
+      ],
+      "gapIds": [
+        "gap-orchestrators"
+      ],
+      "changesIds": [
+        "app-agent-orchestrator",
+        "app-coworker"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Orchestrator retired"
+      ]
+    },
+    {
+      "id": "wp-sign-credentials",
+      "name": "Acrobat Sign on the developer platform",
+      "description": "Register Acrobat Sign API clients in the shared platform.",
+      "programme": "One Foundation",
+      "status": "proposed",
+      "start": "2027-09",
+      "end": "2028-10",
+      "budgetBand": "S",
+      "sponsorId": "sh-platform-lead",
+      "objectiveIds": [
+        "obj-one-credential"
+      ],
+      "gapIds": [
+        "gap-credentials"
+      ],
+      "changesIds": [
+        "app-sign-credentials",
+        "app-dev-platform",
+        "app-sign"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t2",
+      "deliverables": [
+        "Separate registration closed"
+      ]
+    },
+    {
+      "id": "wp-proof",
+      "name": "Close the older proof viewer",
+      "description": "Move remaining customers to unified approval with Frame.io review.",
+      "programme": "Content Flow",
+      "status": "in-progress",
+      "start": "2026-06",
+      "end": "2027-09",
+      "budgetBand": "S",
+      "sponsorId": "sh-product-leaders",
+      "objectiveIds": [
+        "obj-brand-source"
+      ],
+      "gapIds": [
+        "gap-proof"
+      ],
+      "changesIds": [
+        "app-proof-legacy",
+        "app-workfront",
+        "app-frameio",
+        "tech-legacy-hosting"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-t1",
+      "deliverables": [
+        "Viewer retired"
+      ]
+    },
+    {
+      "id": "wp-brand-source",
+      "name": "One source of brand rules",
+      "description": "Let GenStudio, Express and Workfront read rules from Brand Intelligence.",
+      "programme": "Content Flow",
+      "status": "proposed",
+      "start": "2028-01",
+      "end": "2029-06",
+      "budgetBand": "M",
+      "sponsorId": "sh-product-leaders",
+      "objectiveIds": [
+        "obj-brand-source"
+      ],
+      "gapIds": [
+        "gap-brand-rules"
+      ],
+      "changesIds": [
+        "app-brand-intelligence",
+        "app-genstudio",
+        "app-express",
+        "app-cc-libraries"
+      ],
+      "dependsOnIds": [],
+      "plateauId": "pl-target",
+      "deliverables": [
+        "Rules read from one source"
+      ]
+    }
+  ]
+}

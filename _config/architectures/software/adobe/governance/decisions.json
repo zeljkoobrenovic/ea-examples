@@ -1,0 +1,211 @@
+{
+  "decisions": [
+    {
+      "id": "adr-001",
+      "title": "One shared meter replaces the meters of the families",
+      "status": "accepted",
+      "date": "2026-10",
+      "bodyId": "gb-portfolio",
+      "context": "Each family counts its own units, and customers cannot compare them.",
+      "decision": "Build one metering service and retire three meters by the end of fiscal year 2028.",
+      "consequences": [
+        "Each family has to change its product roadmap."
+      ],
+      "alternatives": [
+        "A report that combines three meters"
+      ],
+      "principleIds": [
+        "pr-build-once",
+        "pr-one-customer"
+      ],
+      "elementIds": [
+        "app-metering",
+        "app-firefly-credits",
+        "app-document-usage",
+        "app-agent-credits"
+      ]
+    },
+    {
+      "id": "adr-002",
+      "title": "Coworker is the agent platform",
+      "status": "accepted",
+      "date": "2026-07",
+      "bodyId": "gb-portfolio",
+      "context": "Agent Orchestrator and Coworker offer overlapping functions.",
+      "decision": "Move specialist agents into Coworker as skills.",
+      "consequences": [
+        "Customers of Agent Orchestrator need a migration path."
+      ],
+      "alternatives": [
+        "Keep both for different buyers"
+      ],
+      "principleIds": [
+        "pr-build-once",
+        "pr-agents-as-users"
+      ],
+      "elementIds": [
+        "app-coworker",
+        "app-agent-orchestrator"
+      ]
+    },
+    {
+      "id": "adr-003",
+      "title": "Agents act with the rights of a user",
+      "status": "accepted",
+      "date": "2026-06",
+      "bodyId": "gb-trust",
+      "context": "Agents change audiences, journeys and tasks.",
+      "decision": "An agent never has more rights than the person it works for, and writes need approval.",
+      "consequences": [
+        "Agent work needs directory groups and an audit trail."
+      ],
+      "alternatives": [
+        "Service accounts per agent"
+      ],
+      "principleIds": [
+        "pr-agents-as-users"
+      ],
+      "elementIds": [
+        "app-coworker",
+        "app-ims",
+        "app-audit-hub"
+      ]
+    },
+    {
+      "id": "adr-004",
+      "title": "All model calls pass one gateway",
+      "status": "accepted",
+      "date": "2026-11",
+      "bodyId": "gb-design",
+      "context": "Products connect to partner models separately.",
+      "decision": "Route all calls through the shared gateway by the end of fiscal year 2028.",
+      "consequences": [
+        "Document and agent products replace direct connections."
+      ],
+      "alternatives": [
+        "Standards without a shared service"
+      ],
+      "principleIds": [
+        "pr-model-choice"
+      ],
+      "elementIds": [
+        "app-model-gateway",
+        "app-doc-ai",
+        "app-doc-knowledge"
+      ]
+    },
+    {
+      "id": "adr-005",
+      "title": "Two analytics engines stay",
+      "status": "accepted",
+      "date": "2026-09",
+      "bodyId": "gb-portfolio",
+      "context": "Adobe Analytics and Customer Journey Analytics serve different customers.",
+      "decision": "Invest in Customer Journey Analytics; keep Adobe Analytics stable without a retirement date.",
+      "consequences": [
+        "Both engines are run and certified."
+      ],
+      "alternatives": [
+        "Set an end date for Adobe Analytics"
+      ],
+      "principleIds": [
+        "pr-family-freedom"
+      ],
+      "elementIds": [
+        "app-analytics",
+        "app-cja"
+      ]
+    },
+    {
+      "id": "adr-006",
+      "title": "Brand Intelligence becomes the source of brand rules",
+      "status": "proposed",
+      "date": "2026-12",
+      "bodyId": "gb-design",
+      "context": "Brand kits, GenStudio guidelines and Brand Intelligence overlap.",
+      "decision": "Other products read rules from Brand Intelligence.",
+      "consequences": [
+        "Brand Intelligence must work without a services engagement."
+      ],
+      "alternatives": [
+        "Synchronise three stores"
+      ],
+      "principleIds": [
+        "pr-one-record"
+      ],
+      "elementIds": [
+        "app-brand-intelligence",
+        "app-genstudio",
+        "app-cc-libraries"
+      ]
+    }
+  ],
+  "dispensations": [
+    {
+      "id": "disp-001",
+      "title": "Semrush outside the standard cloud platforms",
+      "date": "2026-06",
+      "expires": "2028-11",
+      "bodyId": "gb-design",
+      "reason": "The product was acquired in April 2026 and runs in its own cloud accounts (modelled).",
+      "conditions": [
+        "Shared sign-in first",
+        "Integration plan by mid-2027"
+      ],
+      "waivesIds": [
+        "pr-standard-cloud"
+      ],
+      "elementIds": [
+        "app-semrush",
+        "tech-acquired-cloud"
+      ]
+    },
+    {
+      "id": "disp-002",
+      "title": "Separate credentials for Acrobat Sign APIs",
+      "date": "2026-10",
+      "expires": "2028-10",
+      "bodyId": "gb-design",
+      "reason": "Many customer integrations depend on the existing registration.",
+      "conditions": [
+        "No new separate scopes"
+      ],
+      "waivesIds": [
+        "pr-api-first"
+      ],
+      "elementIds": [
+        "app-sign-credentials"
+      ]
+    }
+  ],
+  "changeRequests": [
+    {
+      "id": "cr-001",
+      "title": "Pool allowances across product families",
+      "date": "2026-12",
+      "status": "submitted",
+      "changeClass": "incremental",
+      "description": "Let a customer use one allowance for creative, document and agent work.",
+      "raisedById": "sh-customer-owners",
+      "elementIds": [
+        "app-metering",
+        "app-subscription"
+      ],
+      "outcome": "Open: needs the shared meter and a pricing decision."
+    },
+    {
+      "id": "cr-002",
+      "title": "Agent access to agreements",
+      "date": "2026-12",
+      "status": "submitted",
+      "changeClass": "incremental",
+      "description": "Let Coworker prepare and track agreements. The public sources reviewed show no such connection.",
+      "raisedById": "sh-marketing-buyers",
+      "elementIds": [
+        "app-coworker",
+        "app-sign"
+      ],
+      "outcome": "Open: needs the shared credential model and audit events first."
+    }
+  ]
+}

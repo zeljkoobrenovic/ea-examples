@@ -1,0 +1,124 @@
+{
+  "principles": [
+    {
+      "id": "pr-one-customer",
+      "name": "One customer organisation",
+      "domain": "business",
+      "statement": "A customer has one organisation, one administration and one view of its contract.",
+      "rationale": "Customers buy across families and expect them to behave as one supplier.",
+      "implications": [
+        "New products use the shared identity and administration from their first release."
+      ]
+    },
+    {
+      "id": "pr-family-freedom",
+      "name": "Families own the experience",
+      "domain": "business",
+      "statement": "Product families decide on features; shared services decide only what must be common.",
+      "rationale": "Speed in the product is worth more than uniformity everywhere.",
+      "implications": [
+        "A shared service needs at least two families as customers."
+      ]
+    },
+    {
+      "id": "pr-build-once",
+      "name": "Build commodity services once",
+      "domain": "business",
+      "statement": "Metering, audit, identity and model access exist once.",
+      "rationale": "Separate versions confuse customers and multiply certification work.",
+      "implications": [
+        "A second version needs a dispensation."
+      ]
+    },
+    {
+      "id": "pr-customer-data",
+      "name": "Customer data stays the customer's",
+      "domain": "data",
+      "statement": "Content and customer data are used only for the purposes the customer agreed to.",
+      "rationale": "Trust is a condition for selling AI to enterprises.",
+      "implications": [
+        "Every AI feature documents its data use."
+      ]
+    },
+    {
+      "id": "pr-one-record",
+      "name": "One system of record",
+      "domain": "data",
+      "statement": "Each entity has one system of record, even when several products show it.",
+      "rationale": "Copies cause conflicting answers, for example on brand rules or usage.",
+      "implications": [
+        "Products read brand rules and usage; they do not copy them."
+      ]
+    },
+    {
+      "id": "pr-provenance",
+      "name": "Content carries its origin",
+      "domain": "data",
+      "statement": "Generated content carries information on how it was made.",
+      "rationale": "Customers and the public need to tell sources apart.",
+      "implications": [
+        "Generation services sign their output."
+      ]
+    },
+    {
+      "id": "pr-api-first",
+      "name": "Every product function has an API",
+      "domain": "application",
+      "statement": "Functions are offered through the developer platform, with one credential model.",
+      "rationale": "Customers and agents work across products.",
+      "implications": [
+        "APIs with their own registration move to the shared one."
+      ]
+    },
+    {
+      "id": "pr-agents-as-users",
+      "name": "Agents follow user rules",
+      "domain": "application",
+      "statement": "An agent has an identity, limited rights, approvals and an audit trail.",
+      "rationale": "An agent can do harm at the speed of software.",
+      "implications": [
+        "No agent acts with more rights than the person it works for."
+      ]
+    },
+    {
+      "id": "pr-model-choice",
+      "name": "Models are replaceable",
+      "domain": "technology",
+      "statement": "Products reach models through one gateway and can change model.",
+      "rationale": "Models, prices and terms change quickly.",
+      "implications": [
+        "No product calls a partner model directly after Transition 2."
+      ]
+    },
+    {
+      "id": "pr-standard-cloud",
+      "name": "Few hosting patterns",
+      "domain": "technology",
+      "statement": "New services run on the standard cloud platforms.",
+      "rationale": "Each extra pattern needs its own controls.",
+      "implications": [
+        "Acquired products get an integration date."
+      ]
+    },
+    {
+      "id": "pr-secure-default",
+      "name": "Safe by default",
+      "domain": "security",
+      "statement": "New features start with the most protective setting for enterprise customers.",
+      "rationale": "Administrators cannot review every release.",
+      "implications": [
+        "Sharing and AI features have an administrator switch."
+      ]
+    },
+    {
+      "id": "pr-certify-once",
+      "name": "Certify the shared layer once",
+      "domain": "security",
+      "statement": "Controls are proven in the shared platform and reused by products.",
+      "rationale": "Certification per product delays releases.",
+      "implications": [
+        "Products inherit controls and prove only what differs."
+      ]
+    }
+  ]
+}

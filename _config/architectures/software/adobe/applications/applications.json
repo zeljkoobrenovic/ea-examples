@@ -1,0 +1,1648 @@
+{
+  "domains": [
+    {
+      "id": "dom-creative",
+      "name": "Creative & Content Supply",
+      "description": "Applications to make, review and activate content.",
+      "applications": [
+        {
+          "id": "app-cc-apps",
+          "name": "Creative Cloud Applications",
+          "description": "Desktop, web and mobile applications for professionals, with creative assistants.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-creative",
+          "capabilityIds": [
+            "cap-pro-creation"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-creative-file",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-provenance",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-native",
+            "tech-web"
+          ],
+          "costBand": "XL"
+        },
+        {
+          "id": "app-cc-libraries",
+          "name": "Libraries, Fonts & Brand Kits",
+          "description": "Shared design elements, fonts, brand kits and templates.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-creative",
+          "capabilityIds": [
+            "cap-self-service-design",
+            "cap-content-licensing"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-design-element",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-aws"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-stock",
+          "name": "Adobe Stock",
+          "description": "Licensed images, video and templates.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-creative",
+          "capabilityIds": [
+            "cap-content-licensing"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-licensed-content",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-aws"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-express",
+          "name": "Adobe Express",
+          "description": "Template-based editor with add-ons and an embed SDK.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-creative",
+          "capabilityIds": [
+            "cap-self-service-design"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-design-element",
+              "access": "R"
+            },
+            {
+              "entityId": "de-creative-file",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-web",
+            "tech-services"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-frameio",
+          "name": "Frame.io",
+          "description": "Media upload, review, sharing and protection.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-creative",
+          "capabilityIds": [
+            "cap-review-approval"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-media",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-review",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-aws",
+            "tech-object-store"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-workfront",
+          "name": "Workfront",
+          "description": "Campaign planning, work management and unified approval.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-creative",
+          "capabilityIds": [
+            "cap-work-mgmt",
+            "cap-review-approval"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-work",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-review",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-aws",
+            "tech-relational"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-proof-legacy",
+          "name": "Workfront Proof Viewer (older)",
+          "description": "The older proof viewer that Frame.io review replaces.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "phasing-out",
+          "time": "eliminate",
+          "criticality": "business-operational",
+          "businessFit": 2,
+          "technicalFit": 2,
+          "ownerId": "org-creative",
+          "capabilityIds": [
+            "cap-review-approval"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-review",
+              "access": "CR"
+            }
+          ],
+          "technologyIds": [
+            "tech-legacy-hosting"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t1"
+        },
+        {
+          "id": "app-genstudio",
+          "name": "GenStudio",
+          "description": "Brand guidelines, variant creation, activation and content insights.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-creative",
+          "capabilityIds": [
+            "cap-activation",
+            "cap-brand-knowledge"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-variant",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-brand-rule",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-web",
+            "tech-services",
+            "tech-azure"
+          ],
+          "costBand": "L"
+        }
+      ]
+    },
+    {
+      "id": "dom-ai",
+      "name": "Generative AI",
+      "description": "Models and services used by every family.",
+      "applications": [
+        {
+          "id": "app-firefly",
+          "name": "Firefly Generation Platform",
+          "description": "Generates images, video, audio and design with Adobe and partner models.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-ai",
+          "capabilityIds": [
+            "cap-generative"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-generation",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-gpu",
+            "tech-aws",
+            "tech-model-serving"
+          ],
+          "costBand": "XL"
+        },
+        {
+          "id": "app-firefly-custom",
+          "name": "Firefly Custom Models",
+          "description": "Trains subject, style and brand models for one customer.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-ai",
+          "capabilityIds": [
+            "cap-generative"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-custom-model",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-gpu",
+            "tech-model-serving"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-firefly-services",
+          "name": "Firefly Services & Creative Production",
+          "description": "APIs and batch workflows for content pipelines.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-ai",
+          "capabilityIds": [
+            "cap-generative",
+            "cap-activation"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-generation",
+              "access": "CR"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-api-gateway"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-content-credentials",
+          "name": "Content Credentials Service",
+          "description": "Signs and reads provenance information (C2PA).",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-ai",
+          "capabilityIds": [
+            "cap-provenance"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-provenance",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-key-management"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-model-gateway",
+          "name": "Shared Model Gateway (modelled)",
+          "description": "One route to Adobe and partner models, with safety checks and cost limits.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-ai",
+          "capabilityIds": [
+            "cap-model-access"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-usage",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-model-serving",
+            "tech-api-gateway"
+          ],
+          "costBand": "L",
+          "introducedIn": "pl-t1"
+        }
+      ]
+    },
+    {
+      "id": "dom-document",
+      "name": "Documents & Agreements",
+      "description": "PDF, document intelligence and signing.",
+      "applications": [
+        {
+          "id": "app-acrobat",
+          "name": "Acrobat",
+          "description": "PDF applications and web services.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-document",
+          "capabilityIds": [
+            "cap-pdf"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-document",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-native",
+            "tech-web",
+            "tech-services"
+          ],
+          "costBand": "XL"
+        },
+        {
+          "id": "app-doc-ai",
+          "name": "Acrobat AI Service",
+          "description": "Answers, summaries and creations from documents.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-document",
+          "capabilityIds": [
+            "cap-doc-intelligence"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-doc-chat",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-document",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-azure-openai"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-doc-knowledge",
+          "name": "PDF Spaces, Knowledge Base & Analyzer",
+          "description": "Collections of documents to question and extract from.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-document",
+          "capabilityIds": [
+            "cap-doc-intelligence"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-doc-knowledge",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-document",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-aws",
+            "tech-azure-openai"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-acrobat-services",
+          "name": "Acrobat Services APIs",
+          "description": "PDF functions for developers.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-document",
+          "capabilityIds": [
+            "cap-pdf"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-document",
+              "access": "CR"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-api-gateway"
+          ],
+          "costBand": "S"
+        },
+        {
+          "id": "app-sign",
+          "name": "Acrobat Sign",
+          "description": "Sending, signing, identity checks, evidence, connectors and API.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-document",
+          "capabilityIds": [
+            "cap-esign",
+            "cap-signer-identity"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-agreement",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-agreement-template",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-signer-evidence",
+              "access": "CR"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-aws",
+            "tech-azure",
+            "tech-relational"
+          ],
+          "costBand": "L"
+        }
+      ]
+    },
+    {
+      "id": "dom-experience",
+      "name": "Experience, Data & Commerce",
+      "description": "Customer data, analytics, content, journeys, media and commerce.",
+      "applications": [
+        {
+          "id": "app-aep",
+          "name": "Experience Platform",
+          "description": "Collection, data lake, identity graph, profile, governance and models.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-data-collection",
+            "cap-profile",
+            "cap-consent"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-event",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-schema",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-profile",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-consent",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-azure",
+            "tech-data-lake",
+            "tech-document-store",
+            "tech-event-stream"
+          ],
+          "costBand": "XL"
+        },
+        {
+          "id": "app-rtcdp",
+          "name": "Real-Time CDP",
+          "description": "Audiences and their delivery to destinations.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-audience"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-audience",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-profile",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-azure",
+            "tech-event-stream"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-analytics",
+          "name": "Adobe Analytics",
+          "description": "Established web and app analytics on report suites.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-analytics"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-analysis",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-event",
+              "access": "C"
+            }
+          ],
+          "technologyIds": [
+            "tech-private-cloud",
+            "tech-services"
+          ],
+          "costBand": "XL"
+        },
+        {
+          "id": "app-cja",
+          "name": "Customer Journey Analytics",
+          "description": "Cross-channel analysis on Experience Platform data, with content analytics.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-analytics"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-analysis",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-event",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-azure",
+            "tech-data-lake"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-campaign-analytics",
+          "name": "Marketing Campaign Analytics",
+          "description": "Mix modelling, attribution and budget planning.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 4,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-measurement"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-measurement",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-azure",
+            "tech-data-lake"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-aem-sites",
+          "name": "Experience Manager Sites",
+          "description": "Page and fragment authoring, publishing and edge delivery.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-web-content"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-site-content",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-asset",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-java",
+            "tech-azure",
+            "tech-cdn"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-aem-assets",
+          "name": "Experience Manager Assets",
+          "description": "Approved assets, rights and dynamic media.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-asset-mgmt"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-asset",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-java",
+            "tech-azure",
+            "tech-object-store"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-journey-optimizer",
+          "name": "Journey Optimizer",
+          "description": "Journeys, messages and offers on live profiles.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-journeys"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-journey",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-profile",
+              "access": "R"
+            },
+            {
+              "entityId": "de-audience",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-azure",
+            "tech-event-stream"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-campaign",
+          "name": "Adobe Campaign",
+          "description": "Batch campaigns over relational data.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-journeys"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-journey",
+              "access": "CRU"
+            },
+            {
+              "entityId": "de-audience",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-aws",
+            "tech-relational"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-target",
+          "name": "Adobe Target",
+          "description": "Tests, targeting and recommendations.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-experiment"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-experiment",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-cdn"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-advertising",
+          "name": "Adobe Advertising",
+          "description": "Search, social, commerce and programmatic buying.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-media"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-ad",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-audience",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-aws"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-commerce",
+          "name": "Adobe Commerce",
+          "description": "Catalog, cart, checkout, orders and B2B buying.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-commerce"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-catalog",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-order",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-php",
+            "tech-aws",
+            "tech-relational"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-commerce-optimizer",
+          "name": "Commerce Optimizer",
+          "description": "Composable catalog, search and recommendations.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-experience",
+          "capabilityIds": [
+            "cap-commerce"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-catalog",
+              "access": "RU"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-azure",
+            "tech-cdn"
+          ],
+          "costBand": "M"
+        }
+      ]
+    },
+    {
+      "id": "dom-agent",
+      "name": "Agents & Brand",
+      "description": "Agents, brand knowledge and visibility.",
+      "applications": [
+        {
+          "id": "app-coworker",
+          "name": "CX Enterprise Coworker",
+          "description": "Turns goals into plans, uses skills and tools, and asks for approval.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-agentic",
+          "capabilityIds": [
+            "cap-agent-orch",
+            "cap-agent-control"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-agent-work",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-agent-catalog",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-azure",
+            "tech-mcp",
+            "tech-model-serving"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-agent-orchestrator",
+          "name": "Agent Orchestrator",
+          "description": "Earlier assistant and specialist agents on Experience Platform, moving into Coworker.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-agentic",
+          "capabilityIds": [
+            "cap-agent-orch"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-agent-work",
+              "access": "CR"
+            }
+          ],
+          "technologyIds": [
+            "tech-azure",
+            "tech-azure-openai"
+          ],
+          "costBand": "M",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-brand-intelligence",
+          "name": "Brand Intelligence",
+          "description": "Learns brand rules, checks content and guides assembly.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-agentic",
+          "capabilityIds": [
+            "cap-brand-knowledge"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-brand-rule",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-review",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-azure",
+            "tech-model-serving"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-brand-visibility",
+          "name": "Brand Visibility",
+          "description": "Tracks AI answers and deploys fixes, formerly LLM Optimizer.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-agentic",
+          "capabilityIds": [
+            "cap-ai-visibility"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-ai-visibility",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-market-data",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-aws",
+            "tech-cdn"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-semrush",
+          "name": "Semrush",
+          "description": "Search and competitor data, acquired in April 2026.",
+          "kind": "custom",
+          "vendor": "Semrush",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-agentic",
+          "capabilityIds": [
+            "cap-market-intel"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-market-data",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-acquired-cloud"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-brand-concierge",
+          "name": "Brand Concierge",
+          "description": "AI conversations on a brand's own site.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-operational",
+          "businessFit": 3,
+          "technicalFit": 4,
+          "ownerId": "org-agentic",
+          "capabilityIds": [
+            "cap-brand-conversation"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-visitor-chat",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-profile",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-azure",
+            "tech-azure-openai"
+          ],
+          "costBand": "S"
+        }
+      ]
+    },
+    {
+      "id": "dom-shared",
+      "name": "Shared Product Platform",
+      "description": "Identity, administration, metering, audit, storage and developer services.",
+      "applications": [
+        {
+          "id": "app-ims",
+          "name": "Identity Management Services",
+          "description": "Sign-in, directories and groups for organisation users.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 4,
+          "ownerId": "org-platform",
+          "capabilityIds": [
+            "cap-identity"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-org-user",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-aws",
+            "tech-key-management"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-admin-console",
+          "name": "Admin Console",
+          "description": "Products, profiles, packages and customer policies.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-platform",
+          "capabilityIds": [
+            "cap-entitlement"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-entitlement",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-policy",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-org-user",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-web",
+            "tech-services"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-cloud-storage",
+          "name": "Adobe Cloud Storage",
+          "description": "Shared files with pooled quotas.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-platform",
+          "capabilityIds": [
+            "cap-storage"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-creative-file",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-aws",
+            "tech-object-store"
+          ],
+          "costBand": "XL"
+        },
+        {
+          "id": "app-dev-platform",
+          "name": "Developer Platform",
+          "description": "Credentials, API gateway, events and app hosting.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-platform",
+          "capabilityIds": [
+            "cap-developer"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-credential",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-api-gateway",
+            "tech-event-stream"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-sign-credentials",
+          "name": "Acrobat Sign API Registration (modelled)",
+          "description": "Separate registration of Acrobat Sign API applications and webhooks.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-document",
+          "capabilityIds": [
+            "cap-developer"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-credential",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-services"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-firefly-credits",
+          "name": "Generative Credit Meter (modelled)",
+          "description": "Counts generative credits for creative products.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "eliminate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-creative",
+          "capabilityIds": [
+            "cap-metering"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-usage",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-services"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-document-usage",
+          "name": "Document Transaction Meter (modelled)",
+          "description": "Counts agreements, API transactions and document AI use.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "eliminate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 2,
+          "ownerId": "org-document",
+          "capabilityIds": [
+            "cap-metering"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-usage",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-services",
+            "tech-relational"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-agent-credits",
+          "name": "Agent Credit Meter (modelled)",
+          "description": "Counts agent work against AI credits.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "eliminate",
+          "criticality": "business-critical",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-agentic",
+          "capabilityIds": [
+            "cap-metering"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-usage",
+              "access": "CRU"
+            }
+          ],
+          "technologyIds": [
+            "tech-services"
+          ],
+          "costBand": "S",
+          "retiredIn": "pl-t2"
+        },
+        {
+          "id": "app-metering",
+          "name": "Shared Metering Service (modelled)",
+          "description": "One allowance, one usage record and one report across products.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 5,
+          "technicalFit": 5,
+          "ownerId": "org-platform",
+          "capabilityIds": [
+            "cap-metering"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-usage",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-event-stream",
+            "tech-services"
+          ],
+          "costBand": "M",
+          "introducedIn": "pl-t1"
+        },
+        {
+          "id": "app-audit-hub",
+          "name": "Customer Audit Hub (modelled)",
+          "description": "One audit stream for people and agents across products.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "planned",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 5,
+          "technicalFit": 5,
+          "ownerId": "org-trust",
+          "capabilityIds": [
+            "cap-audit"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-audit-event",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-event-stream",
+            "tech-data-lake"
+          ],
+          "costBand": "M",
+          "introducedIn": "pl-t2"
+        },
+        {
+          "id": "app-product-logs",
+          "name": "Product Audit Logs (modelled)",
+          "description": "Separate audit logs kept by each product family.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "migrate",
+          "criticality": "business-critical",
+          "businessFit": 2,
+          "technicalFit": 2,
+          "ownerId": "org-trust",
+          "capabilityIds": [
+            "cap-audit"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-audit-event",
+              "access": "CR"
+            }
+          ],
+          "technologyIds": [
+            "tech-log-store"
+          ],
+          "costBand": "M",
+          "retiredIn": "pl-target"
+        },
+        {
+          "id": "app-delivery",
+          "name": "Delivery & Observability Platform (modelled)",
+          "description": "Pipelines, feature control, incidents and telemetry.",
+          "kind": "platform",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-platform",
+          "capabilityIds": [
+            "cap-delivery"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-release",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-kubernetes",
+            "tech-log-store"
+          ],
+          "costBand": "L"
+        }
+      ]
+    },
+    {
+      "id": "dom-business",
+      "name": "Enterprise Business",
+      "description": "Sales, contracts, finance, people and controls.",
+      "applications": [
+        {
+          "id": "app-crm",
+          "name": "CRM & Support Cases (modelled)",
+          "description": "Accounts, opportunities, quotes and cases.",
+          "kind": "saas",
+          "vendor": "Modelled vendor",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-gtm",
+          "capabilityIds": [
+            "cap-sales",
+            "cap-support"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-account",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-saas"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-subscription",
+          "name": "Contract & Subscription System (modelled)",
+          "description": "Enterprise contracts, renewals, allowances and invoices.",
+          "kind": "custom",
+          "vendor": "Adobe",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 3,
+          "technicalFit": 3,
+          "ownerId": "org-gtm",
+          "capabilityIds": [
+            "cap-subscription"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-contract",
+              "access": "CRUD"
+            },
+            {
+              "entityId": "de-account",
+              "access": "R"
+            }
+          ],
+          "technologyIds": [
+            "tech-java",
+            "tech-relational"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-erp",
+          "name": "Finance System (modelled)",
+          "description": "Ledger, consolidation and reporting.",
+          "kind": "cots",
+          "vendor": "Modelled vendor",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "mission-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-corporate",
+          "capabilityIds": [
+            "cap-finance"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-ledger",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-saas"
+          ],
+          "costBand": "L"
+        },
+        {
+          "id": "app-hr",
+          "name": "People System (modelled)",
+          "description": "Employees, organisation and payroll.",
+          "kind": "saas",
+          "vendor": "Modelled vendor",
+          "lifecycle": "active",
+          "time": "tolerate",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 4,
+          "ownerId": "org-corporate",
+          "capabilityIds": [
+            "cap-people"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-employee",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-saas"
+          ],
+          "costBand": "M"
+        },
+        {
+          "id": "app-trust-register",
+          "name": "Control & Certification Register (modelled)",
+          "description": "Controls, evidence and certificates per product.",
+          "kind": "saas",
+          "vendor": "Modelled vendor",
+          "lifecycle": "active",
+          "time": "invest",
+          "criticality": "business-critical",
+          "businessFit": 4,
+          "technicalFit": 3,
+          "ownerId": "org-trust",
+          "capabilityIds": [
+            "cap-trust"
+          ],
+          "dataAccess": [
+            {
+              "entityId": "de-control",
+              "access": "CRUD"
+            }
+          ],
+          "technologyIds": [
+            "tech-saas"
+          ],
+          "costBand": "S"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "interfaces": [
+    {
+      "id": "if-ims-admin",
+      "name": "Users and groups",
+      "sourceId": "app-ims",
+      "targetId": "app-admin-console",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-org-user"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-subscription-admin",
+      "name": "Purchased products and allowances",
+      "sourceId": "app-subscription",
+      "targetId": "app-admin-console",
+      "pattern": "event",
+      "protocol": "Events",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-contract",
+        "de-entitlement"
+      ],
+      "lifecycle": "active",
+      "viaId": "tech-event-stream"
+    },
+    {
+      "id": "if-express-firefly",
+      "name": "Generation requests",
+      "sourceId": "app-express",
+      "targetId": "app-firefly",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-generation"
+      ],
+      "lifecycle": "active",
+      "viaId": "tech-api-gateway"
+    },
+    {
+      "id": "if-apps-firefly",
+      "name": "Generation requests",
+      "sourceId": "app-cc-apps",
+      "targetId": "app-firefly",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-generation"
+      ],
+      "lifecycle": "active",
+      "viaId": "tech-api-gateway"
+    },
+    {
+      "id": "if-firefly-credentials",
+      "name": "Origin information",
+      "sourceId": "app-firefly",
+      "targetId": "app-content-credentials",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-provenance"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-acrobat-express",
+      "name": "Layouts and brand kits",
+      "sourceId": "app-acrobat",
+      "targetId": "app-express",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-design-element"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-acrobat-sign",
+      "name": "Document to send",
+      "sourceId": "app-acrobat",
+      "targetId": "app-sign",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-document",
+        "de-agreement"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-workfront-frameio",
+      "name": "Review and approval",
+      "sourceId": "app-workfront",
+      "targetId": "app-frameio",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-review"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-proof-workfront",
+      "name": "Older proof decisions",
+      "sourceId": "app-proof-legacy",
+      "targetId": "app-workfront",
+      "pattern": "batch",
+      "protocol": "File",
+      "frequency": "Hourly",
+      "dataEntityIds": [
+        "de-review"
+      ],
+      "lifecycle": "phasing-out"
+    },
+    {
+      "id": "if-workfront-assets",
+      "name": "Approved files and metadata",
+      "sourceId": "app-workfront",
+      "targetId": "app-aem-assets",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-asset"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-genstudio-assets",
+      "name": "Approved assets",
+      "sourceId": "app-aem-assets",
+      "targetId": "app-genstudio",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-asset"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-commerce-aep",
+      "name": "Storefront and order events",
+      "sourceId": "app-commerce",
+      "targetId": "app-aep",
+      "pattern": "event",
+      "protocol": "Events",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-order",
+        "de-event"
+      ],
+      "lifecycle": "active",
+      "viaId": "tech-event-stream"
+    },
+    {
+      "id": "if-aep-cja",
+      "name": "Datasets",
+      "sourceId": "app-aep",
+      "targetId": "app-cja",
+      "pattern": "batch",
+      "protocol": "Data lake",
+      "frequency": "Continuous",
+      "dataEntityIds": [
+        "de-event"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-aep-rtcdp",
+      "name": "Profiles",
+      "sourceId": "app-aep",
+      "targetId": "app-rtcdp",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-profile"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-rtcdp-ajo",
+      "name": "Audiences",
+      "sourceId": "app-rtcdp",
+      "targetId": "app-journey-optimizer",
+      "pattern": "event",
+      "protocol": "Events",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-audience"
+      ],
+      "lifecycle": "active",
+      "viaId": "tech-event-stream"
+    },
+    {
+      "id": "if-rtcdp-ads",
+      "name": "Audiences",
+      "sourceId": "app-rtcdp",
+      "targetId": "app-advertising",
+      "pattern": "batch",
+      "protocol": "File",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-audience"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-coworker-workfront",
+      "name": "Tasks and requests",
+      "sourceId": "app-coworker",
+      "targetId": "app-workfront",
+      "pattern": "api",
+      "protocol": "MCP",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-work"
+      ],
+      "lifecycle": "active",
+      "viaId": "tech-mcp"
+    },
+    {
+      "id": "if-coworker-ajo",
+      "name": "Draft journeys",
+      "sourceId": "app-coworker",
+      "targetId": "app-journey-optimizer",
+      "pattern": "api",
+      "protocol": "MCP",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-journey"
+      ],
+      "lifecycle": "active",
+      "viaId": "tech-mcp"
+    },
+    {
+      "id": "if-coworker-cja",
+      "name": "Performance questions",
+      "sourceId": "app-coworker",
+      "targetId": "app-cja",
+      "pattern": "api",
+      "protocol": "MCP",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-analysis"
+      ],
+      "lifecycle": "active",
+      "viaId": "tech-mcp"
+    },
+    {
+      "id": "if-coworker-brand",
+      "name": "Brand context",
+      "sourceId": "app-coworker",
+      "targetId": "app-brand-intelligence",
+      "pattern": "api",
+      "protocol": "MCP",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-brand-rule"
+      ],
+      "lifecycle": "active",
+      "viaId": "tech-mcp"
+    },
+    {
+      "id": "if-orchestrator-aep",
+      "name": "Metadata and queries",
+      "sourceId": "app-agent-orchestrator",
+      "targetId": "app-aep",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-schema",
+        "de-audience"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-workfront-brand",
+      "name": "Review decisions",
+      "sourceId": "app-workfront",
+      "targetId": "app-brand-intelligence",
+      "pattern": "event",
+      "protocol": "Events",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-review"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-semrush-visibility",
+      "name": "Market data",
+      "sourceId": "app-semrush",
+      "targetId": "app-brand-visibility",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-market-data"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-credits-admin",
+      "name": "Credit reports",
+      "sourceId": "app-firefly-credits",
+      "targetId": "app-admin-console",
+      "pattern": "batch",
+      "protocol": "File",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-usage"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-doc-usage-admin",
+      "name": "Transaction reports",
+      "sourceId": "app-document-usage",
+      "targetId": "app-admin-console",
+      "pattern": "batch",
+      "protocol": "File",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-usage"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-agent-credits",
+      "name": "Agent work counted",
+      "sourceId": "app-coworker",
+      "targetId": "app-agent-credits",
+      "pattern": "event",
+      "protocol": "Events",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-usage"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-metering-subscription",
+      "name": "Usage for invoices",
+      "sourceId": "app-metering",
+      "targetId": "app-subscription",
+      "pattern": "event",
+      "protocol": "Events",
+      "frequency": "Hourly",
+      "dataEntityIds": [
+        "de-usage"
+      ],
+      "lifecycle": "planned",
+      "viaId": "tech-event-stream"
+    },
+    {
+      "id": "if-metering-admin",
+      "name": "One usage report",
+      "sourceId": "app-metering",
+      "targetId": "app-admin-console",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-usage"
+      ],
+      "lifecycle": "planned"
+    },
+    {
+      "id": "if-gateway-metering",
+      "name": "Model use",
+      "sourceId": "app-model-gateway",
+      "targetId": "app-metering",
+      "pattern": "event",
+      "protocol": "Events",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-usage"
+      ],
+      "lifecycle": "planned",
+      "viaId": "tech-event-stream"
+    },
+    {
+      "id": "if-logs-audit",
+      "name": "Existing product logs",
+      "sourceId": "app-product-logs",
+      "targetId": "app-audit-hub",
+      "pattern": "event",
+      "protocol": "Events",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-audit-event"
+      ],
+      "lifecycle": "planned",
+      "viaId": "tech-event-stream"
+    },
+    {
+      "id": "if-coworker-audit",
+      "name": "Agent actions",
+      "sourceId": "app-coworker",
+      "targetId": "app-audit-hub",
+      "pattern": "event",
+      "protocol": "Events",
+      "frequency": "Near real-time",
+      "dataEntityIds": [
+        "de-audit-event"
+      ],
+      "lifecycle": "planned",
+      "viaId": "tech-event-stream"
+    },
+    {
+      "id": "if-crm-subscription",
+      "name": "Won contracts",
+      "sourceId": "app-crm",
+      "targetId": "app-subscription",
+      "pattern": "api",
+      "protocol": "REST",
+      "frequency": "Real-time",
+      "dataEntityIds": [
+        "de-account",
+        "de-contract"
+      ],
+      "lifecycle": "active"
+    },
+    {
+      "id": "if-subscription-erp",
+      "name": "Invoices and revenue",
+      "sourceId": "app-subscription",
+      "targetId": "app-erp",
+      "pattern": "batch",
+      "protocol": "File",
+      "frequency": "Daily",
+      "dataEntityIds": [
+        "de-ledger"
+      ],
+      "lifecycle": "active"
+    }
+  ]
+}

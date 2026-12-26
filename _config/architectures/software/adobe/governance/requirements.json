@@ -1,0 +1,114 @@
+{
+  "requirements": [
+    {
+      "id": "req-001",
+      "name": "Comparable usage",
+      "statement": "A customer sees usage of all products in one report with one definition per unit.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-customer-owners",
+        "sh-cfo"
+      ],
+      "realizedByIds": [
+        "app-metering"
+      ],
+      "acceptance": "One report covers three families."
+    },
+    {
+      "id": "req-002",
+      "name": "Traceable agents",
+      "statement": "Every agent action names the person, the agent, the rights and the approval.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-customer-security"
+      ],
+      "realizedByIds": [
+        "app-audit-hub",
+        "app-coworker"
+      ],
+      "acceptance": "One task can be followed across products."
+    },
+    {
+      "id": "req-003",
+      "name": "One place for access",
+      "statement": "Administrators manage people and agent groups in the Admin Console.",
+      "kind": "functional",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-customer-admins"
+      ],
+      "realizedByIds": [
+        "app-admin-console",
+        "app-ims"
+      ],
+      "acceptance": "No separate agent groups."
+    },
+    {
+      "id": "req-004",
+      "name": "Replaceable models",
+      "statement": "A product can change model without a change in its own code.",
+      "kind": "quality",
+      "priority": "should",
+      "status": "proposed",
+      "sourceIds": [
+        "pr-model-choice"
+      ],
+      "realizedByIds": [
+        "app-model-gateway"
+      ],
+      "acceptance": "A model is replaced in one test product within a week."
+    },
+    {
+      "id": "req-005",
+      "name": "Signing stays available",
+      "statement": "Shared service changes do not interrupt sending or signing.",
+      "kind": "quality",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-document-users"
+      ],
+      "realizedByIds": [
+        "app-sign"
+      ],
+      "acceptance": "No interruption during the credential move."
+    },
+    {
+      "id": "req-007",
+      "name": "One credential model",
+      "statement": "Developers register every integration in the developer platform.",
+      "kind": "functional",
+      "priority": "should",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-customer-developers"
+      ],
+      "realizedByIds": [
+        "app-dev-platform"
+      ],
+      "acceptance": "Acrobat Sign clients are registered there."
+    },
+    {
+      "id": "req-006",
+      "name": "Data use is explained",
+      "statement": "Every AI feature states which customer data it uses.",
+      "kind": "constraint",
+      "priority": "must",
+      "status": "agreed",
+      "sourceIds": [
+        "sh-regulators",
+        "sh-customer-security"
+      ],
+      "realizedByIds": [
+        "app-trust-register",
+        "app-model-gateway"
+      ],
+      "acceptance": "Published for every released feature."
+    }
+  ]
+}

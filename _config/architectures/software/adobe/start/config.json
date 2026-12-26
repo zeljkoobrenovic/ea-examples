@@ -1,0 +1,17 @@
+{
+  "id": "adobe",
+  "name": "Adobe",
+  "description": "An illustrative TOGAF-style enterprise architecture for Adobe: the product platforms behind its creative, document, experience and agent products, the services they share, and the corporate systems around them. The theme is one foundation under four product families. Internal systems, plans and decisions are invented.",
+  "organization": {
+    "name": "Adobe Inc. (modelled)",
+    "industry": "Software",
+    "headquarters": "San Jose, California, United States",
+    "website": "https://www.adobe.com/",
+    "size": "Enterprise offers only"
+  },
+  "version": "1.0",
+  "status": "review",
+  "baselineDate": "2026-12",
+  "targetDate": "2029-11",
+  "disclaimer": "Illustrative, independent model, not an Adobe document. Product names and a few facts come from public pages reviewed for the Adobe productscapes. How products are split into applications, every rating, cost band, internal system, team, objective value, programme, date, decision and risk is invented, and says nothing about Adobe's actual architecture, organization or plans."
+}

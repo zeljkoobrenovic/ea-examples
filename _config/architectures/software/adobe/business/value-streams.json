@@ -1,0 +1,195 @@
+{
+  "valueStreams": [
+    {
+      "id": "vs-campaign",
+      "name": "Brief to campaign result",
+      "description": "From a campaign brief to a measured result.",
+      "trigger": "A marketer writes a brief.",
+      "valueProposition": "On-brand content in the right channels, with proof of what worked.",
+      "stakeholderIds": [
+        "sh-marketing-buyers",
+        "sh-creative-users",
+        "sh-digital-teams"
+      ],
+      "stages": [
+        {
+          "id": "plan",
+          "name": "Plan",
+          "description": "Turn the brief into work and an audience.",
+          "capabilityIds": [
+            "cap-work-mgmt",
+            "cap-audience",
+            "cap-agent-orch"
+          ]
+        },
+        {
+          "id": "create",
+          "name": "Create",
+          "description": "Make originals and variants.",
+          "capabilityIds": [
+            "cap-pro-creation",
+            "cap-self-service-design",
+            "cap-generative"
+          ]
+        },
+        {
+          "id": "approve",
+          "name": "Approve",
+          "description": "Check brand rules and approve.",
+          "capabilityIds": [
+            "cap-review-approval",
+            "cap-brand-knowledge"
+          ]
+        },
+        {
+          "id": "launch",
+          "name": "Launch",
+          "description": "File, publish and send.",
+          "capabilityIds": [
+            "cap-asset-mgmt",
+            "cap-activation",
+            "cap-journeys",
+            "cap-web-content"
+          ]
+        },
+        {
+          "id": "learn",
+          "name": "Learn",
+          "description": "Read results and adjust.",
+          "capabilityIds": [
+            "cap-analytics",
+            "cap-measurement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-agreement",
+      "name": "Document to signed agreement",
+      "description": "From a draft document to an archived agreement.",
+      "trigger": "Someone needs a signature.",
+      "valueProposition": "A signed agreement with evidence that stands up later.",
+      "stakeholderIds": [
+        "sh-document-users",
+        "sh-recipients"
+      ],
+      "stages": [
+        {
+          "id": "prepare",
+          "name": "Prepare",
+          "description": "Create and check the document.",
+          "capabilityIds": [
+            "cap-pdf",
+            "cap-doc-intelligence"
+          ]
+        },
+        {
+          "id": "send",
+          "name": "Send and sign",
+          "description": "Identify signers and collect signatures.",
+          "capabilityIds": [
+            "cap-esign",
+            "cap-signer-identity"
+          ]
+        },
+        {
+          "id": "prove",
+          "name": "Prove",
+          "description": "Keep the evidence.",
+          "capabilityIds": [
+            "cap-audit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-customer",
+      "name": "First contract to daily use",
+      "description": "From a contract to users working in every product they bought.",
+      "trigger": "An enterprise customer signs or extends a contract.",
+      "valueProposition": "One contract, one administration and predictable usage across all products.",
+      "stakeholderIds": [
+        "sh-customer-admins",
+        "sh-customer-security"
+      ],
+      "stages": [
+        {
+          "id": "contract",
+          "name": "Contract",
+          "description": "Agree products, seats and allowances.",
+          "capabilityIds": [
+            "cap-sales",
+            "cap-subscription"
+          ]
+        },
+        {
+          "id": "enable",
+          "name": "Enable",
+          "description": "Connect the directory and assign products.",
+          "capabilityIds": [
+            "cap-identity",
+            "cap-entitlement"
+          ]
+        },
+        {
+          "id": "use",
+          "name": "Use and extend",
+          "description": "Work, build integrations and control agents.",
+          "capabilityIds": [
+            "cap-developer",
+            "cap-agent-control",
+            "cap-storage"
+          ]
+        },
+        {
+          "id": "control",
+          "name": "Control",
+          "description": "See usage, spend and audit records.",
+          "capabilityIds": [
+            "cap-metering",
+            "cap-audit",
+            "cap-support"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vs-ship",
+      "name": "Idea to released feature",
+      "description": "From a product idea to a certified release.",
+      "trigger": "A product team starts a feature.",
+      "valueProposition": "New features reach customers quickly on a safe, shared foundation.",
+      "stakeholderIds": [
+        "sh-product-leaders"
+      ],
+      "stages": [
+        {
+          "id": "design",
+          "name": "Design",
+          "description": "Reuse shared services and models.",
+          "capabilityIds": [
+            "cap-model-access",
+            "cap-developer"
+          ]
+        },
+        {
+          "id": "release",
+          "name": "Release",
+          "description": "Build, test and roll out.",
+          "capabilityIds": [
+            "cap-delivery"
+          ]
+        },
+        {
+          "id": "assure",
+          "name": "Assure",
+          "description": "Keep controls and certifications current.",
+          "capabilityIds": [
+            "cap-trust",
+            "cap-consent"
+          ]
+        }
+      ]
+    }
+  ]
+}

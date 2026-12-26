@@ -1,0 +1,181 @@
+{
+  "statement": "By the end of fiscal year 2029, an enterprise customer uses creative, document, experience and agent products on one foundation: one identity, one meter, one audit trail and one set of brand rules.",
+  "summary": "The product families are strong on their own and increasingly work together, especially since agents act across them. The foundation has not kept up everywhere. Identity and administration are largely shared, but usage is counted in several meters, audit records are kept per product, Acrobat Sign registers its API clients separately, and brand rules live in more than one place. This model asks what should be shared, in which order, and what each family has to change.",
+  "scope": {
+    "timeHorizon": "Baseline December 2026; target November 2029, with transitions at the end of fiscal years 2027 and 2028.",
+    "inScope": [
+      "Product platforms behind the enterprise offers",
+      "Shared services: identity, administration, metering, audit, storage, developer platform and model access",
+      "Corporate systems that touch contracts and usage"
+    ],
+    "outOfScope": [
+      "Consumer, student and education offers",
+      "Feature roadmaps of the product families",
+      "Infrastructure detail"
+    ],
+    "constraints": [
+      "No interruption of sign-in, signing or customer data collection",
+      "Existing contracts and allowances stay valid"
+    ],
+    "assumptions": [
+      "Families keep their own release rhythm"
+    ]
+  },
+  "drivers": [
+    {
+      "id": "drv-agents",
+      "name": "Agents work across products",
+      "kind": "internal",
+      "description": "Coworker already uses planning, audience, journey, analytics and brand products in one task."
+    },
+    {
+      "id": "drv-buying",
+      "name": "Customers buy across families",
+      "kind": "external",
+      "description": "Platform owners expect one contract, one administration and comparable usage."
+    },
+    {
+      "id": "drv-trust",
+      "name": "AI trust and regulation",
+      "kind": "external",
+      "description": "Customers and regulators ask which data, model and person, or agent, was involved."
+    },
+    {
+      "id": "drv-cost",
+      "name": "Cost of AI and parallel services",
+      "kind": "internal",
+      "description": "Model use is expensive, and each separate meter, log and credential store has to be run and certified."
+    }
+  ],
+  "goals": [
+    {
+      "id": "goal-one-foundation",
+      "name": "One foundation for all families",
+      "description": "Shared needs are met by one service.",
+      "driverIds": [
+        "drv-buying",
+        "drv-cost"
+      ]
+    },
+    {
+      "id": "goal-safe-agents",
+      "name": "Agents customers can trust",
+      "description": "Agent work is limited, approved and traceable.",
+      "driverIds": [
+        "drv-agents",
+        "drv-trust"
+      ]
+    },
+    {
+      "id": "goal-content-flow",
+      "name": "Content that flows and stays on brand",
+      "description": "Approved assets and brand rules are used everywhere.",
+      "driverIds": [
+        "drv-agents",
+        "drv-buying"
+      ]
+    },
+    {
+      "id": "goal-efficient-ai",
+      "name": "Affordable, replaceable AI",
+      "description": "Model use is visible and models can be changed.",
+      "driverIds": [
+        "drv-cost",
+        "drv-trust"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj-one-meter",
+      "name": "One usage record",
+      "description": "",
+      "goalIds": [
+        "goal-one-foundation"
+      ],
+      "ownerIds": [
+        "sh-platform-lead"
+      ],
+      "measure": "Metered products on the shared meter",
+      "baseline": "0 of 3 families (assumed)",
+      "target": "3 of 3",
+      "dueDate": "2028-11"
+    },
+    {
+      "id": "obj-one-audit",
+      "name": "One audit trail",
+      "description": "",
+      "goalIds": [
+        "goal-safe-agents",
+        "goal-one-foundation"
+      ],
+      "ownerIds": [
+        "sh-ciso"
+      ],
+      "measure": "Enterprise products that send audit events to the hub",
+      "baseline": "0% (assumed)",
+      "target": "100%",
+      "dueDate": "2029-11"
+    },
+    {
+      "id": "obj-agent-access",
+      "name": "Agent access from the directory",
+      "description": "",
+      "goalIds": [
+        "goal-safe-agents"
+      ],
+      "ownerIds": [
+        "org-agentic"
+      ],
+      "measure": "Agent user groups synchronised with the Admin Console",
+      "baseline": "0% (November 2026)",
+      "target": "100%",
+      "dueDate": "2027-11"
+    },
+    {
+      "id": "obj-model-gateway",
+      "name": "Models through one gateway",
+      "description": "",
+      "goalIds": [
+        "goal-efficient-ai"
+      ],
+      "ownerIds": [
+        "org-ai"
+      ],
+      "measure": "Model calls that pass the gateway",
+      "baseline": "0% (assumed)",
+      "target": "95%",
+      "dueDate": "2028-11"
+    },
+    {
+      "id": "obj-brand-source",
+      "name": "One source of brand rules",
+      "description": "",
+      "goalIds": [
+        "goal-content-flow"
+      ],
+      "ownerIds": [
+        "org-agentic"
+      ],
+      "measure": "Brand checks that use Brand Intelligence as their source",
+      "baseline": "20% (assumed)",
+      "target": "90%",
+      "dueDate": "2029-06"
+    },
+    {
+      "id": "obj-one-credential",
+      "name": "One credential model",
+      "description": "",
+      "goalIds": [
+        "goal-one-foundation"
+      ],
+      "ownerIds": [
+        "sh-platform-lead"
+      ],
+      "measure": "Public APIs registered in the developer platform",
+      "baseline": "80% (assumed)",
+      "target": "100%",
+      "dueDate": "2028-11"
+    }
+  ]
+}

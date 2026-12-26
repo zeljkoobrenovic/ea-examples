@@ -1,0 +1,108 @@
+{
+  "risks": [
+    {
+      "id": "risk-adoption",
+      "name": "Families do not adopt shared services",
+      "description": "A family keeps its own meter or log, so customers see no benefit.",
+      "category": "Organisation",
+      "likelihood": 4,
+      "impact": 4,
+      "status": "mitigating",
+      "ownerId": "sh-chief-architect",
+      "elementIds": [
+        "app-metering",
+        "app-audit-hub"
+      ],
+      "mitigation": "Fund adoption with the service, not after it.",
+      "mitigatedByIds": [
+        "wp-metering-move",
+        "wp-audit-move"
+      ]
+    },
+    {
+      "id": "risk-invoice",
+      "name": "Wrong usage on invoices",
+      "description": "Moving three meters causes disputes about usage.",
+      "category": "Finance",
+      "likelihood": 3,
+      "impact": 5,
+      "status": "mitigating",
+      "ownerId": "sh-cfo",
+      "elementIds": [
+        "app-metering",
+        "app-subscription"
+      ],
+      "mitigation": "Count in parallel for one quarter per family.",
+      "mitigatedByIds": [
+        "wp-metering-move"
+      ]
+    },
+    {
+      "id": "risk-agent-action",
+      "name": "An agent makes a harmful change",
+      "description": "An agent changes an audience or journey without a clear trace.",
+      "category": "Security",
+      "likelihood": 3,
+      "impact": 5,
+      "status": "mitigating",
+      "ownerId": "sh-ciso",
+      "elementIds": [
+        "app-coworker"
+      ],
+      "mitigation": "Approval before writes; agent groups; audit hub.",
+      "mitigatedByIds": [
+        "wp-agent-groups",
+        "wp-audit-hub"
+      ]
+    },
+    {
+      "id": "risk-gateway",
+      "name": "The model gateway becomes a single point of failure",
+      "description": "All AI features stop when the gateway fails.",
+      "category": "Technology",
+      "likelihood": 3,
+      "impact": 4,
+      "status": "mitigating",
+      "ownerId": "sh-platform-lead",
+      "elementIds": [
+        "app-model-gateway"
+      ],
+      "mitigation": "Regional instances and a direct fallback for critical features.",
+      "mitigatedByIds": [
+        "wp-model-gateway"
+      ]
+    },
+    {
+      "id": "risk-brand",
+      "name": "Conflicting brand rules",
+      "description": "Checks give different answers in different products.",
+      "category": "Data",
+      "likelihood": 3,
+      "impact": 3,
+      "status": "mitigating",
+      "ownerId": "org-agentic",
+      "elementIds": [
+        "de-brand-rule"
+      ],
+      "mitigation": "One source of rules.",
+      "mitigatedByIds": [
+        "wp-brand-source"
+      ]
+    },
+    {
+      "id": "risk-acquired",
+      "name": "Acquired products stay separate",
+      "description": "Acquired products keep their own identity, hosting and controls.",
+      "category": "Integration",
+      "likelihood": 3,
+      "impact": 3,
+      "status": "open",
+      "ownerId": "sh-platform-lead",
+      "elementIds": [
+        "app-semrush"
+      ],
+      "mitigation": "Integration dates per acquisition.",
+      "mitigatedByIds": []
+    }
+  ]
+}

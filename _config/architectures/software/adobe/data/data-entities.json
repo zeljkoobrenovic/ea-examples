@@ -1,0 +1,789 @@
+{
+  "subjectAreas": [
+    {
+      "id": "sa-access",
+      "name": "Access & Usage",
+      "description": "Who may use what, and how much.",
+      "ownerId": "org-platform",
+      "entities": [
+        {
+          "id": "de-org-user",
+          "name": "Organisation User & Group",
+          "description": "A person or group in a customer organisation.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-platform",
+          "systemOfRecordId": "app-ims",
+          "keyAttributes": [
+            "user id",
+            "organisation"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-entitlement",
+              "label": "holds",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-entitlement",
+          "name": "Product Entitlement",
+          "description": "The right of a user or group to use a product.",
+          "classification": "internal",
+          "personalData": true,
+          "ownerId": "org-platform",
+          "systemOfRecordId": "app-admin-console",
+          "keyAttributes": [
+            "product profile",
+            "edition"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-usage",
+              "label": "is counted in",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-usage",
+          "name": "Usage & Credit Record",
+          "description": "Counted use against an allowance. Kept in three meters until the shared meter arrives.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-platform",
+          "systemOfRecordId": "app-metering",
+          "keyAttributes": [
+            "product",
+            "unit",
+            "quantity"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-credential",
+          "name": "API Credential & Connection",
+          "description": "A registered integration and its rights.",
+          "classification": "restricted",
+          "personalData": false,
+          "ownerId": "org-platform",
+          "systemOfRecordId": "app-dev-platform",
+          "keyAttributes": [
+            "client id",
+            "scopes"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-policy",
+          "name": "Customer Policy Setting",
+          "description": "Sharing, AI, retention and agent settings chosen by a customer.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-platform",
+          "systemOfRecordId": "app-admin-console",
+          "keyAttributes": [
+            "policy",
+            "scope"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-audit-event",
+          "name": "Audit Event",
+          "description": "An action by a person or agent, kept as evidence. Kept per product until the audit hub arrives.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-trust",
+          "systemOfRecordId": "app-audit-hub",
+          "keyAttributes": [
+            "actor",
+            "action",
+            "time"
+          ],
+          "relationships": []
+        }
+      ]
+    },
+    {
+      "id": "sa-content",
+      "name": "Content & Work",
+      "description": "Creative content and the work around it.",
+      "ownerId": "org-creative",
+      "entities": [
+        {
+          "id": "de-creative-file",
+          "name": "Creative File",
+          "description": "A working file or project.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-platform",
+          "systemOfRecordId": "app-cloud-storage",
+          "keyAttributes": [
+            "file id",
+            "version"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-design-element",
+          "name": "Library Element & Template",
+          "description": "Shared logos, colours, brand kits and locked templates.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-creative",
+          "systemOfRecordId": "app-cc-libraries",
+          "keyAttributes": [
+            "element id",
+            "library"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-licensed-content",
+          "name": "Licensed Content",
+          "description": "Fonts and stock items with their licence.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-creative",
+          "systemOfRecordId": "app-stock",
+          "keyAttributes": [
+            "item id",
+            "licence"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-custom-model",
+          "name": "Custom Model & Training Set",
+          "description": "A customer's model and the images it learned from.",
+          "classification": "restricted",
+          "personalData": false,
+          "ownerId": "org-ai",
+          "systemOfRecordId": "app-firefly-custom",
+          "keyAttributes": [
+            "model id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-generation",
+          "name": "Generation Job & Workflow",
+          "description": "A request to generate or transform content.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-ai",
+          "systemOfRecordId": "app-firefly",
+          "keyAttributes": [
+            "job id",
+            "model"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-provenance",
+              "label": "is labelled by",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-provenance",
+          "name": "Content Credential",
+          "description": "Signed information about the origin of an asset.",
+          "classification": "public",
+          "personalData": false,
+          "ownerId": "org-ai",
+          "systemOfRecordId": "app-content-credentials",
+          "keyAttributes": [
+            "manifest id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-media",
+          "name": "Media Asset & Share",
+          "description": "Uploaded media with versions and protected shares.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-creative",
+          "systemOfRecordId": "app-frameio",
+          "keyAttributes": [
+            "asset id",
+            "version"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-review",
+          "name": "Review Comment & Approval",
+          "description": "Comments and decisions on content.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-creative",
+          "systemOfRecordId": "app-workfront",
+          "keyAttributes": [
+            "decision",
+            "reviewer"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-asset",
+              "label": "approves",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-work",
+          "name": "Campaign & Work Item",
+          "description": "Campaign plans, projects and tasks.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-creative",
+          "systemOfRecordId": "app-workfront",
+          "keyAttributes": [
+            "project id"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-review",
+              "label": "collects",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-variant",
+          "name": "Content Variant & Activation",
+          "description": "Channel variants, where they ran and how they performed.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-creative",
+          "systemOfRecordId": "app-genstudio",
+          "keyAttributes": [
+            "variant id",
+            "channel"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-asset",
+          "name": "Approved Asset",
+          "description": "Approved images and video with rights.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-aem-assets",
+          "keyAttributes": [
+            "asset id",
+            "rights"
+          ],
+          "relationships": []
+        }
+      ]
+    },
+    {
+      "id": "sa-document",
+      "name": "Documents & Agreements",
+      "description": "Documents and signed agreements.",
+      "ownerId": "org-document",
+      "entities": [
+        {
+          "id": "de-document",
+          "name": "Document",
+          "description": "A PDF with comments, redactions and accessibility findings.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-document",
+          "systemOfRecordId": "app-acrobat",
+          "keyAttributes": [
+            "document id"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-agreement",
+              "label": "becomes",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-doc-knowledge",
+          "name": "Document Collection & Extract",
+          "description": "Spaces, collections, assistants and extracted values.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-document",
+          "systemOfRecordId": "app-doc-knowledge",
+          "keyAttributes": [
+            "collection id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-doc-chat",
+          "name": "Document Conversation & Creation",
+          "description": "Questions, answers and files made from documents.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-document",
+          "systemOfRecordId": "app-doc-ai",
+          "keyAttributes": [
+            "conversation id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-agreement",
+          "name": "Agreement",
+          "description": "An agreement with fields, recipients and status.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-document",
+          "systemOfRecordId": "app-sign",
+          "keyAttributes": [
+            "agreement id"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-signer-evidence",
+              "label": "is proven by",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-agreement-template",
+          "name": "Agreement Template & Workflow",
+          "description": "Reusable templates, workflows, batches and web forms.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-document",
+          "systemOfRecordId": "app-sign",
+          "keyAttributes": [
+            "template id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-signer-evidence",
+          "name": "Signer & Signature Evidence",
+          "description": "Identity checks, certificates and the audit report.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-document",
+          "systemOfRecordId": "app-sign",
+          "keyAttributes": [
+            "agreement id",
+            "signer"
+          ],
+          "relationships": []
+        }
+      ]
+    },
+    {
+      "id": "sa-customer",
+      "name": "Customer Data",
+      "description": "Data that Adobe processes for its customers about their audiences.",
+      "ownerId": "org-experience",
+      "entities": [
+        {
+          "id": "de-schema",
+          "name": "Schema & Dataflow",
+          "description": "Shared data model and the flows that fill it.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-aep",
+          "keyAttributes": [
+            "schema id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-event",
+          "name": "Experience Event",
+          "description": "Behaviour and records collected for a customer.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-aep",
+          "keyAttributes": [
+            "event id",
+            "time"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-profile",
+              "label": "feeds",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-profile",
+          "name": "Customer Profile",
+          "description": "Merged profile, identity graph and predictions.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-aep",
+          "keyAttributes": [
+            "profile id"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-audience",
+              "label": "belongs to",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-consent",
+          "name": "Consent & Usage Policy",
+          "description": "Consent, marketing uses and privacy requests.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-aep",
+          "keyAttributes": [
+            "purpose",
+            "status"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-audience",
+          "name": "Audience",
+          "description": "A defined group of people and its members.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-rtcdp",
+          "keyAttributes": [
+            "audience id"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-journey",
+              "label": "enters",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-analysis",
+          "name": "Analysis View & Project",
+          "description": "Report suites, data views and analysis projects.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-cja",
+          "keyAttributes": [
+            "view id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-measurement",
+          "name": "Marketing Measurement Plan",
+          "description": "Spend, models and budget plans.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-campaign-analytics",
+          "keyAttributes": [
+            "plan id"
+          ],
+          "relationships": []
+        }
+      ]
+    },
+    {
+      "id": "sa-engage",
+      "name": "Experience & Commerce",
+      "description": "Content, contacts, ads and orders.",
+      "ownerId": "org-experience",
+      "entities": [
+        {
+          "id": "de-journey",
+          "name": "Journey, Offer & Message",
+          "description": "Journeys, offers, messages and responses.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-journey-optimizer",
+          "keyAttributes": [
+            "journey id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-experiment",
+          "name": "Experiment",
+          "description": "A test, its variants and results.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-target",
+          "keyAttributes": [
+            "activity id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-site-content",
+          "name": "Site Content",
+          "description": "Pages and content fragments.",
+          "classification": "public",
+          "personalData": false,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-aem-sites",
+          "keyAttributes": [
+            "page id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-ad",
+          "name": "Ad Campaign & Delivery",
+          "description": "Paid campaigns, spend and delivery.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-advertising",
+          "keyAttributes": [
+            "campaign id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-catalog",
+          "name": "Catalog & Merchandising",
+          "description": "Products, prices, stock and ranking rules.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-commerce",
+          "keyAttributes": [
+            "sku"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-order",
+          "name": "Order & Company Account",
+          "description": "Orders, payments, quotes and buying companies.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-experience",
+          "systemOfRecordId": "app-commerce",
+          "keyAttributes": [
+            "order id"
+          ],
+          "relationships": []
+        }
+      ]
+    },
+    {
+      "id": "sa-agent",
+      "name": "Agents & Brand",
+      "description": "Agent work, brand rules and visibility.",
+      "ownerId": "org-agentic",
+      "entities": [
+        {
+          "id": "de-agent-work",
+          "name": "Agent Conversation, Plan & Approval",
+          "description": "Goals, plans, runs and approvals.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-agentic",
+          "systemOfRecordId": "app-coworker",
+          "keyAttributes": [
+            "run id"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-audit-event",
+              "label": "is recorded as",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-agent-catalog",
+          "name": "Agent Skill & Connector",
+          "description": "Skills, plugins and connectors that agents may use.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-agentic",
+          "systemOfRecordId": "app-coworker",
+          "keyAttributes": [
+            "skill id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-brand-rule",
+          "name": "Brand Rule & Finding",
+          "description": "Brand sources, learned rules, findings and feedback.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-agentic",
+          "systemOfRecordId": "app-brand-intelligence",
+          "keyAttributes": [
+            "rule id"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-variant",
+              "label": "is checked on",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-ai-visibility",
+          "name": "AI Visibility Record",
+          "description": "Prompts, answers, metrics, fixes and impact.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-agentic",
+          "systemOfRecordId": "app-brand-visibility",
+          "keyAttributes": [
+            "prompt id",
+            "answer id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-market-data",
+          "name": "Search Market Data",
+          "description": "Keyword, backlink and competitor data.",
+          "classification": "public",
+          "personalData": false,
+          "ownerId": "org-agentic",
+          "systemOfRecordId": "app-semrush",
+          "keyAttributes": [
+            "keyword",
+            "domain"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-visitor-chat",
+          "name": "Visitor Conversation",
+          "description": "Concierge settings and visitor conversations.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-agentic",
+          "systemOfRecordId": "app-brand-concierge",
+          "keyAttributes": [
+            "conversation id"
+          ],
+          "relationships": []
+        }
+      ]
+    },
+    {
+      "id": "sa-business",
+      "name": "Enterprise Business",
+      "description": "Adobe's own business records.",
+      "ownerId": "org-corporate",
+      "entities": [
+        {
+          "id": "de-account",
+          "name": "Customer Account & Case",
+          "description": "A customer company with its cases.",
+          "classification": "confidential",
+          "personalData": true,
+          "ownerId": "org-gtm",
+          "systemOfRecordId": "app-crm",
+          "keyAttributes": [
+            "account id"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-contract",
+              "label": "signs",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-contract",
+          "name": "Contract & Subscription",
+          "description": "Products, seats, allowances, term and invoices.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-gtm",
+          "systemOfRecordId": "app-subscription",
+          "keyAttributes": [
+            "contract id"
+          ],
+          "relationships": [
+            {
+              "targetId": "de-entitlement",
+              "label": "grants",
+              "cardinality": "0..n"
+            }
+          ]
+        },
+        {
+          "id": "de-ledger",
+          "name": "Ledger & Report",
+          "description": "Accounting entries and company reports.",
+          "classification": "confidential",
+          "personalData": false,
+          "ownerId": "org-corporate",
+          "systemOfRecordId": "app-erp",
+          "keyAttributes": [
+            "entry id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-employee",
+          "name": "Employee",
+          "description": "An employee or contractor.",
+          "classification": "restricted",
+          "personalData": true,
+          "ownerId": "org-corporate",
+          "systemOfRecordId": "app-hr",
+          "keyAttributes": [
+            "employee id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-control",
+          "name": "Control & Certificate",
+          "description": "Security controls, evidence and certificates.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-trust",
+          "systemOfRecordId": "app-trust-register",
+          "keyAttributes": [
+            "control id"
+          ],
+          "relationships": []
+        },
+        {
+          "id": "de-release",
+          "name": "Release & Service Health",
+          "description": "Releases, incidents and telemetry.",
+          "classification": "internal",
+          "personalData": false,
+          "ownerId": "org-platform",
+          "systemOfRecordId": "app-delivery",
+          "keyAttributes": [
+            "release id"
+          ],
+          "relationships": []
+        }
+      ]
+    }
+  ]
+}

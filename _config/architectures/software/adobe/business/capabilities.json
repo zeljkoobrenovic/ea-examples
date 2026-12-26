@@ -1,0 +1,540 @@
+{
+  "capabilities": [
+    {
+      "id": "cap-create",
+      "name": "Content Creation",
+      "description": "Make original and derived content.",
+      "importance": "high",
+      "maturity": 4,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-creative",
+      "children": [
+        {
+          "id": "cap-pro-creation",
+          "name": "Professional Creation",
+          "description": "Desktop, web and mobile tools for specialists.",
+          "importance": "high",
+          "maturity": 5,
+          "targetMaturity": 5,
+          "investment": "maintain",
+          "ownerId": "org-creative"
+        },
+        {
+          "id": "cap-self-service-design",
+          "name": "Self-Service Design",
+          "description": "Template-based design for people who are not designers.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-creative"
+        },
+        {
+          "id": "cap-generative",
+          "name": "Generative Content",
+          "description": "Generate and transform images, video, audio and design.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-ai"
+        },
+        {
+          "id": "cap-content-licensing",
+          "name": "Fonts & Stock Licensing",
+          "description": "License fonts and stock content.",
+          "importance": "medium",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-creative"
+        }
+      ]
+    },
+    {
+      "id": "cap-supply",
+      "name": "Content Supply Chain",
+      "description": "Plan, review, approve and deliver content at scale.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-creative",
+      "children": [
+        {
+          "id": "cap-work-mgmt",
+          "name": "Campaign & Work Management",
+          "description": "Plan campaigns, requests, tasks and capacity.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-creative"
+        },
+        {
+          "id": "cap-review-approval",
+          "name": "Review & Approval",
+          "description": "Collect comments and record approval decisions.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-creative"
+        },
+        {
+          "id": "cap-activation",
+          "name": "Variant Production & Activation",
+          "description": "Produce channel variants and publish them.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-creative"
+        },
+        {
+          "id": "cap-asset-mgmt",
+          "name": "Asset Management",
+          "description": "Keep approved assets and their rights in one library.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-experience"
+        },
+        {
+          "id": "cap-provenance",
+          "name": "Content Provenance",
+          "description": "Record who made content and which AI was used.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-ai"
+        }
+      ]
+    },
+    {
+      "id": "cap-docs",
+      "name": "Documents & Agreements",
+      "description": "Work with documents and get them signed.",
+      "importance": "high",
+      "maturity": 4,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-document",
+      "children": [
+        {
+          "id": "cap-pdf",
+          "name": "PDF Work",
+          "description": "Create, edit, convert, protect and review PDFs.",
+          "importance": "high",
+          "maturity": 5,
+          "targetMaturity": 5,
+          "investment": "maintain",
+          "ownerId": "org-document"
+        },
+        {
+          "id": "cap-doc-intelligence",
+          "name": "Document Intelligence",
+          "description": "Question, summarise and extract from documents.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-document"
+        },
+        {
+          "id": "cap-esign",
+          "name": "Agreement Execution",
+          "description": "Send, sign, track and archive agreements.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-document"
+        },
+        {
+          "id": "cap-signer-identity",
+          "name": "Signer Identity & Trust Services",
+          "description": "Check signers and apply certificate-based signatures.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-document"
+        }
+      ]
+    },
+    {
+      "id": "cap-cxd",
+      "name": "Customer Data & Insight",
+      "description": "Recognise customers with permission and understand behaviour.",
+      "importance": "high",
+      "maturity": 4,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-experience",
+      "children": [
+        {
+          "id": "cap-data-collection",
+          "name": "Data Collection & Modelling",
+          "description": "Collect events and records in a shared model.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-experience"
+        },
+        {
+          "id": "cap-profile",
+          "name": "Customer Profile & Identity Resolution",
+          "description": "Build one permitted profile per person or account.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-experience"
+        },
+        {
+          "id": "cap-audience",
+          "name": "Audience Management",
+          "description": "Define audiences and send them to channels.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-experience"
+        },
+        {
+          "id": "cap-consent",
+          "name": "Consent & Data Governance",
+          "description": "Apply consent, purpose and privacy requests.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-trust"
+        },
+        {
+          "id": "cap-analytics",
+          "name": "Behaviour Analytics",
+          "description": "Report on visits, journeys and content.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-experience"
+        },
+        {
+          "id": "cap-measurement",
+          "name": "Marketing Measurement",
+          "description": "Estimate effect and plan budgets.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-experience"
+        }
+      ]
+    },
+    {
+      "id": "cap-engage",
+      "name": "Experience & Commerce",
+      "description": "Publish, contact, advertise and sell.",
+      "importance": "high",
+      "maturity": 4,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-experience",
+      "children": [
+        {
+          "id": "cap-web-content",
+          "name": "Web Content & Delivery",
+          "description": "Author and deliver sites and fragments.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-experience"
+        },
+        {
+          "id": "cap-journeys",
+          "name": "Journeys & Campaigns",
+          "description": "Run journeys, campaigns, messages and offers.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-experience"
+        },
+        {
+          "id": "cap-experiment",
+          "name": "Experimentation & Personalisation",
+          "description": "Test and personalise experiences.",
+          "importance": "medium",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-experience"
+        },
+        {
+          "id": "cap-media",
+          "name": "Media Buying",
+          "description": "Plan and buy search, social and programmatic media.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 3,
+          "investment": "maintain",
+          "ownerId": "org-experience"
+        },
+        {
+          "id": "cap-commerce",
+          "name": "Commerce",
+          "description": "Manage catalog, merchandising and orders.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-experience"
+        }
+      ]
+    },
+    {
+      "id": "cap-agents",
+      "name": "Agents & Brand",
+      "description": "Put supervised agents and brand knowledge to work.",
+      "importance": "high",
+      "maturity": 2,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-agentic",
+      "children": [
+        {
+          "id": "cap-agent-orch",
+          "name": "Agent Planning & Orchestration",
+          "description": "Turn a goal into a plan and coordinate skills and tools.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-agentic"
+        },
+        {
+          "id": "cap-agent-control",
+          "name": "Agent Control & Approval",
+          "description": "Limit, approve and explain what agents do.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-agentic"
+        },
+        {
+          "id": "cap-brand-knowledge",
+          "name": "Brand Knowledge & Checks",
+          "description": "Keep brand rules and check content against them.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-agentic"
+        },
+        {
+          "id": "cap-ai-visibility",
+          "name": "Brand Visibility in AI Answers",
+          "description": "Track and improve how AI answers present a brand.",
+          "importance": "medium",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-agentic"
+        },
+        {
+          "id": "cap-market-intel",
+          "name": "Search Market Intelligence",
+          "description": "Provide search, keyword and competitor data.",
+          "importance": "medium",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-agentic"
+        },
+        {
+          "id": "cap-brand-conversation",
+          "name": "Brand Conversations",
+          "description": "Let visitors talk to a brand on its own site.",
+          "importance": "medium",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-agentic"
+        }
+      ]
+    },
+    {
+      "id": "cap-platform",
+      "name": "Shared Product Platform",
+      "description": "Services that every product family needs.",
+      "importance": "high",
+      "maturity": 3,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-platform",
+      "children": [
+        {
+          "id": "cap-identity",
+          "name": "Customer Organisation Identity",
+          "description": "Sign in organisation users and manage groups.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-platform"
+        },
+        {
+          "id": "cap-entitlement",
+          "name": "Licensing & Entitlement",
+          "description": "Decide who may use which product and edition.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-platform"
+        },
+        {
+          "id": "cap-metering",
+          "name": "Usage & Credit Metering",
+          "description": "Count credits, transactions and agent work.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-platform"
+        },
+        {
+          "id": "cap-storage",
+          "name": "Shared Content Storage",
+          "description": "Store files with one access and quota model.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-platform"
+        },
+        {
+          "id": "cap-developer",
+          "name": "Developer Platform",
+          "description": "Offer credentials, APIs, events and extensions.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-platform"
+        },
+        {
+          "id": "cap-model-access",
+          "name": "AI Model Access & Safety",
+          "description": "Route to models, screen content and control cost.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-ai"
+        },
+        {
+          "id": "cap-audit",
+          "name": "Customer-Facing Audit",
+          "description": "Show customers who, or which agent, did what.",
+          "importance": "high",
+          "maturity": 2,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-trust"
+        },
+        {
+          "id": "cap-delivery",
+          "name": "Software Delivery & Cloud Operations",
+          "description": "Build, release, run and observe products.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-platform"
+        }
+      ]
+    },
+    {
+      "id": "cap-business",
+      "name": "Enterprise Business",
+      "description": "Sell, support and run the company.",
+      "importance": "high",
+      "maturity": 4,
+      "targetMaturity": 4,
+      "investment": "invest",
+      "ownerId": "org-corporate",
+      "children": [
+        {
+          "id": "cap-sales",
+          "name": "Enterprise Sales",
+          "description": "Manage accounts, opportunities and quotes.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-gtm"
+        },
+        {
+          "id": "cap-subscription",
+          "name": "Contract & Subscription Management",
+          "description": "Manage contracts, renewals and invoicing.",
+          "importance": "high",
+          "maturity": 3,
+          "targetMaturity": 4,
+          "investment": "invest",
+          "ownerId": "org-gtm"
+        },
+        {
+          "id": "cap-support",
+          "name": "Customer Support",
+          "description": "Resolve customer cases.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-gtm"
+        },
+        {
+          "id": "cap-finance",
+          "name": "Finance & Reporting",
+          "description": "Close the books and report by customer group.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-corporate"
+        },
+        {
+          "id": "cap-people",
+          "name": "People & Workplace",
+          "description": "Hire, support and equip employees.",
+          "importance": "medium",
+          "maturity": 4,
+          "targetMaturity": 4,
+          "investment": "maintain",
+          "ownerId": "org-corporate"
+        },
+        {
+          "id": "cap-trust",
+          "name": "Security, Privacy & Certification",
+          "description": "Run controls and keep certifications.",
+          "importance": "high",
+          "maturity": 4,
+          "targetMaturity": 5,
+          "investment": "invest",
+          "ownerId": "org-trust"
+        }
+      ]
+    }
+  ]
+}

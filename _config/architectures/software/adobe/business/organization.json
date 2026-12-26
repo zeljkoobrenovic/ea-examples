@@ -1,0 +1,73 @@
+{
+  "units": [
+    {
+      "id": "org-adobe",
+      "name": "Adobe",
+      "kind": "business-unit",
+      "description": "The company, limited to its enterprise offers (modelled).",
+      "location": "San Jose",
+      "children": [
+        {
+          "id": "org-creative",
+          "name": "Creative Products",
+          "kind": "business-unit",
+          "description": "Creative Cloud, Express, Frame.io, Workfront and GenStudio."
+        },
+        {
+          "id": "org-document",
+          "name": "Document Products",
+          "kind": "business-unit",
+          "description": "Acrobat and Acrobat Sign."
+        },
+        {
+          "id": "org-experience",
+          "name": "Experience Products",
+          "kind": "business-unit",
+          "description": "Experience Platform, analytics, content, journeys, advertising and commerce."
+        },
+        {
+          "id": "org-agentic",
+          "name": "Agent & Brand Products",
+          "kind": "business-unit",
+          "description": "Coworker, Brand Intelligence and Brand Visibility."
+        },
+        {
+          "id": "org-ai",
+          "name": "Generative AI",
+          "kind": "shared-service",
+          "description": "Firefly models and shared access to partner models."
+        },
+        {
+          "id": "org-platform",
+          "name": "Shared Product Platform",
+          "kind": "shared-service",
+          "description": "Identity, administration, metering, storage, developer platform and delivery tooling."
+        },
+        {
+          "id": "org-trust",
+          "name": "Security, Privacy & Trust",
+          "kind": "function",
+          "description": "Security, privacy, audit and certification."
+        },
+        {
+          "id": "org-gtm",
+          "name": "Sales & Customer Success",
+          "kind": "function",
+          "description": "Enterprise sales, contracts and support."
+        },
+        {
+          "id": "org-corporate",
+          "name": "Finance, People & IT",
+          "kind": "function",
+          "description": "Finance, people and internal IT."
+        },
+        {
+          "id": "org-ea",
+          "name": "Enterprise Architecture",
+          "kind": "function",
+          "description": "Principles, standards and the target architecture."
+        }
+      ]
+    }
+  ]
+}

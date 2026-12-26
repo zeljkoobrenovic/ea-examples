@@ -1,0 +1,159 @@
+{
+  "bodies": [
+    {
+      "id": "gb-portfolio",
+      "name": "Portfolio Board",
+      "purpose": "Fund shared services and settle conflicts between families.",
+      "chairId": "sh-exec",
+      "memberIds": [
+        "sh-product-leaders",
+        "sh-cfo",
+        "sh-platform-lead"
+      ],
+      "cadence": "Quarterly",
+      "decisionRights": [
+        "Approve investment and retirement"
+      ]
+    },
+    {
+      "id": "gb-design",
+      "name": "Design Authority",
+      "purpose": "Own principles, standards and shared service boundaries.",
+      "chairId": "sh-chief-architect",
+      "memberIds": [
+        "sh-platform-lead",
+        "sh-ciso",
+        "sh-product-leaders"
+      ],
+      "cadence": "Bi-weekly",
+      "decisionRights": [
+        "Approve designs and dispensations"
+      ]
+    },
+    {
+      "id": "gb-trust",
+      "name": "Trust Council",
+      "purpose": "Decide on security, privacy, AI safety and certification.",
+      "chairId": "sh-ciso",
+      "memberIds": [
+        "sh-chief-architect",
+        "sh-product-leaders"
+      ],
+      "cadence": "Monthly",
+      "decisionRights": [
+        "Block a release that breaks a control"
+      ]
+    },
+    {
+      "id": "gb-customer",
+      "name": "Customer Advisory Board",
+      "purpose": "Test the plans against customer needs.",
+      "chairId": "sh-platform-lead",
+      "memberIds": [
+        "sh-customer-owners",
+        "sh-customer-admins",
+        "sh-customer-security"
+      ],
+      "cadence": "Twice a year",
+      "decisionRights": [
+        "Advise on order and timing"
+      ]
+    }
+  ],
+  "admTailoring": [
+    {
+      "phaseId": "preliminary",
+      "approach": "Principles that protect family freedom and fix what is shared.",
+      "depth": "Light",
+      "artifacts": [
+        "Principles catalogue"
+      ]
+    },
+    {
+      "phaseId": "a",
+      "approach": "One vision for the shared foundation.",
+      "depth": "Medium",
+      "artifacts": [
+        "Architecture vision"
+      ]
+    },
+    {
+      "phaseId": "b",
+      "approach": "Capability map across families; product detail stays in the productscapes.",
+      "depth": "Medium",
+      "artifacts": [
+        "Capability map"
+      ]
+    },
+    {
+      "phaseId": "c-app",
+      "approach": "One application per product platform or shared service.",
+      "depth": "Full",
+      "artifacts": [
+        "Application portfolio"
+      ]
+    },
+    {
+      "phaseId": "d",
+      "approach": "Standards only; no infrastructure inventory.",
+      "depth": "Light",
+      "artifacts": [
+        "Standards list"
+      ]
+    },
+    {
+      "phaseId": "e",
+      "approach": "Gaps in shared services.",
+      "depth": "Medium",
+      "artifacts": [
+        "Gap list"
+      ]
+    },
+    {
+      "phaseId": "f",
+      "approach": "Work packages that change more than one family.",
+      "depth": "Medium",
+      "artifacts": [
+        "Roadmap"
+      ]
+    },
+    {
+      "phaseId": "g",
+      "approach": "Shared service adoption is reviewed; family roadmaps are not.",
+      "depth": "Medium",
+      "artifacts": [
+        "Decision log"
+      ]
+    }
+  ],
+  "compliance": {
+    "levels": [
+      {
+        "name": "Compliant",
+        "description": "Uses the shared service and follows the principles."
+      },
+      {
+        "name": "Dispensation",
+        "description": "A time-boxed exception with an exit date."
+      }
+    ],
+    "reviewPoints": [
+      {
+        "name": "Shared service check",
+        "when": "Before a family builds metering, audit, identity or model access",
+        "bodyId": "gb-design"
+      },
+      {
+        "name": "Trust review",
+        "when": "Before an AI feature is released",
+        "bodyId": "gb-trust"
+      }
+    ]
+  },
+  "repository": {
+    "description": "This JSON model, versioned in Git and published as a static site. Product detail lives in the Adobe productscapes.",
+    "tools": [
+      "ea-factory (this site)"
+    ]
+  }
+}
