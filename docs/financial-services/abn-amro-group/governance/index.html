@@ -339,11 +339,11 @@
     <div id="breadcrumbs"></div>
     <header class="ea-hero" id="hero"></header>
     <div class="tab">
-        <button class="tablinks" id="tab_decisions" onclick="openTab('decisions')">Decisions</button>
-        <button class="tablinks" id="tab_requirements" onclick="openTab('requirements')">Requirements</button>
-        <button class="tablinks" id="tab_risks" onclick="openTab('risks')">Risks</button>
-        <button class="tablinks" id="tab_compliance" onclick="openTab('compliance')">Compliance</button>
-        <button class="tablinks" id="tab_changes" onclick="openTab('changes')">Change Requests</button>
+        <button class="tablinks" id="tab_decisions" data-needs="decision" onclick="openTab('decisions')">Decisions</button>
+        <button class="tablinks" id="tab_requirements" data-needs="requirement" onclick="openTab('requirements')">Requirements</button>
+        <button class="tablinks" id="tab_risks" data-needs="risk" onclick="openTab('risks')">Risks</button>
+        <button class="tablinks" id="tab_compliance" data-needs="dispensation|preliminary/governance.json:compliance" onclick="openTab('compliance')">Compliance</button>
+        <button class="tablinks" id="tab_changes" data-needs="change-request" onclick="openTab('changes')">Change Requests</button>
     </div>
     <div class="tabcontent" id="tab_content_decisions">
         <div class="toolbar"><div class="segmented" id="decisionSeg"></div><input type="search" id="decisionQ" placeholder="Filter decisions..."></div>
@@ -534,6 +534,8 @@
         const layers = index(mm.layers);
         const relationTypes = index(mm.relationTypes);
         const sections = index(mm.sections);
+        // The views of a section page that have something to show; a section without any has no page.
+        const views = id => (R.views || {})[id] || [];
         const byId = index(R.elements);
         const outgoing = {};
         const incoming = {};
@@ -675,7 +677,7 @@
             const nav = document.getElementById('ea-nav');
             if (!nav) return;
             nav.innerHTML = '<nav class="site-nav" aria-label="Architecture sections">' +
-                `<a href="${ROOT}start/index.html">Home</a>` + mm.sections.map(section =>
+                `<a href="${ROOT}start/index.html">Home</a>` + mm.sections.filter(s => views(s.id).length).map(section =>
                     `<a${section.id === active ? ' class="active" aria-current="page"' : ''} href="${ROOT}${section.file}" title="Phase ${esc(phaseLetters(section.id))}">${esc(section.name)}</a>`).join('') +
                 '</nav>';
         }
@@ -684,7 +686,7 @@
             const phases = mm.phases.filter(p => (sections[section] || {phaseIds: []}).phaseIds.includes(p.id));
             const eyebrow = badge || phases.map(p => `Phase ${p.letter === 'P' ? 'Preliminary' : p.letter === 'R' ? 'Requirements' : p.letter}`).filter((v, i, a) => a.indexOf(v) === i).join(' · ');
             const purpose = subtitle || phases.map(p => p.purpose).join(' ');
-            const statHtml = (stats || []).map(([value, label]) => `<span class="stat"><b>${esc(value)}</b> ${esc(label)}</span>`).join('');
+            const statHtml = (stats || []).filter(([value]) => value).map(([value, label]) => `<span class="stat"><b>${esc(value)}</b> ${esc(label)}</span>`).join('');
             return `<div class="hero-icon">${icon || iconSvg(section)}</div>` +
                 `<div class="hero-copy"><span class="page-type-badge">${esc(eyebrow)}</span>` +
                 `<h1>${esc(title)}</h1><p class="subtitle">${esc(purpose)}</p>` +
@@ -694,6 +696,8 @@
         // Sortable, filterable table. columns: [{label, value(row) -> sortable, html(row) -> cell html}]
         function table(target, columns, rows, options = {}) {
             const container = typeof target === 'string' ? document.getElementById(target) : target;
+            // A column about an element type that is not modelled says nothing.
+            columns = columns.filter(c => !c.about || ofType(c.about).length);
             let sortIndex = options.sortIndex ?? -1;
             let ascending = true;
             let query = '';
@@ -771,7 +775,7 @@
 
         return {R, mm, types, layers, relationTypes, sections, byId, el, ofType, typeOf, layerOf, layerVars, url, prop,
             esc, chip, chips, link, pill, color, scaleColor, typeBadge, rels, targets, sources, source, legend,
-            renderNav, hero, table, matrix, setText, footer, phaseLetters, sectionColor, LOGO, COLORS, ROOT,
+            views, renderNav, hero, table, matrix, setText, footer, phaseLetters, sectionColor, LOGO, COLORS, ROOT,
             SCALE, tint, iconSvg, iconUri, logoUri, ICON_PATHS, MEDIA, mediaIcon, mediaSrc};
     })();
 </script>

@@ -848,6 +848,8 @@
         const layers = index(mm.layers);
         const relationTypes = index(mm.relationTypes);
         const sections = index(mm.sections);
+        // The views of a section page that have something to show; a section without any has no page.
+        const views = id => (R.views || {})[id] || [];
         const byId = index(R.elements);
         const outgoing = {};
         const incoming = {};
@@ -989,7 +991,7 @@
             const nav = document.getElementById('ea-nav');
             if (!nav) return;
             nav.innerHTML = '<nav class="site-nav" aria-label="Architecture sections">' +
-                `<a href="${ROOT}start/index.html">Home</a>` + mm.sections.map(section =>
+                `<a href="${ROOT}start/index.html">Home</a>` + mm.sections.filter(s => views(s.id).length).map(section =>
                     `<a${section.id === active ? ' class="active" aria-current="page"' : ''} href="${ROOT}${section.file}" title="Phase ${esc(phaseLetters(section.id))}">${esc(section.name)}</a>`).join('') +
                 '</nav>';
         }
@@ -998,7 +1000,7 @@
             const phases = mm.phases.filter(p => (sections[section] || {phaseIds: []}).phaseIds.includes(p.id));
             const eyebrow = badge || phases.map(p => `Phase ${p.letter === 'P' ? 'Preliminary' : p.letter === 'R' ? 'Requirements' : p.letter}`).filter((v, i, a) => a.indexOf(v) === i).join(' · ');
             const purpose = subtitle || phases.map(p => p.purpose).join(' ');
-            const statHtml = (stats || []).map(([value, label]) => `<span class="stat"><b>${esc(value)}</b> ${esc(label)}</span>`).join('');
+            const statHtml = (stats || []).filter(([value]) => value).map(([value, label]) => `<span class="stat"><b>${esc(value)}</b> ${esc(label)}</span>`).join('');
             return `<div class="hero-icon">${icon || iconSvg(section)}</div>` +
                 `<div class="hero-copy"><span class="page-type-badge">${esc(eyebrow)}</span>` +
                 `<h1>${esc(title)}</h1><p class="subtitle">${esc(purpose)}</p>` +
@@ -1008,6 +1010,8 @@
         // Sortable, filterable table. columns: [{label, value(row) -> sortable, html(row) -> cell html}]
         function table(target, columns, rows, options = {}) {
             const container = typeof target === 'string' ? document.getElementById(target) : target;
+            // A column about an element type that is not modelled says nothing.
+            columns = columns.filter(c => !c.about || ofType(c.about).length);
             let sortIndex = options.sortIndex ?? -1;
             let ascending = true;
             let query = '';
@@ -1085,13 +1089,12 @@
 
         return {R, mm, types, layers, relationTypes, sections, byId, el, ofType, typeOf, layerOf, layerVars, url, prop,
             esc, chip, chips, link, pill, color, scaleColor, typeBadge, rels, targets, sources, source, legend,
-            renderNav, hero, table, matrix, setText, footer, phaseLetters, sectionColor, LOGO, COLORS, ROOT,
+            views, renderNav, hero, table, matrix, setText, footer, phaseLetters, sectionColor, LOGO, COLORS, ROOT,
             SCALE, tint, iconSvg, iconUri, logoUri, ICON_PATHS, MEDIA, mediaIcon, mediaSrc};
     })();
 </script>
 
 <script>
-    const SECTION_VIEWS = {"preliminary": [{"id": "principles", "name": "Principles"}, {"id": "governance", "name": "Governance"}, {"id": "framework", "name": "Tailored ADM"}, {"id": "metamodel", "name": "Metamodel"}], "vision": [{"id": "vision", "name": "Vision & Scope"}, {"id": "motivation", "name": "Drivers & Goals"}, {"id": "objectives", "name": "Objectives"}, {"id": "stakeholders", "name": "Stakeholders"}], "business": [{"id": "capabilities", "name": "Capability Map"}, {"id": "value-streams", "name": "Value Streams"}, {"id": "organization", "name": "Organization"}, {"id": "support", "name": "Capability × Application"}], "data": [{"id": "entities", "name": "Data Entities"}, {"id": "crud", "name": "Application × Data (CRUD)"}, {"id": "relationships", "name": "Conceptual Model"}, {"id": "governance", "name": "Classification & Ownership"}], "applications": [{"id": "landscape", "name": "Landscape"}, {"id": "time", "name": "TIME Assessment"}, {"id": "integrations", "name": "Integrations"}, {"id": "catalogue", "name": "Catalogue"}], "technology": [{"id": "reference-model", "name": "Reference Model"}, {"id": "standards", "name": "Standards Lifecycle"}, {"id": "usage", "name": "Application × Technology"}], "roadmap": [{"id": "roadmap", "name": "Roadmap"}, {"id": "transitions", "name": "Transition Architectures"}, {"id": "gaps", "name": "Gap Analysis"}, {"id": "work-packages", "name": "Work Packages"}], "governance": [{"id": "decisions", "name": "Decisions"}, {"id": "requirements", "name": "Requirements"}, {"id": "risks", "name": "Risks"}, {"id": "compliance", "name": "Compliance"}, {"id": "changes", "name": "Change Requests"}]};
     const A = EA.R.architecture;
     const DOMAIN_NAME = document.title;
     const SIDEBAR_HIDDEN_KEY = 'eascapes:start-sidebar-hidden';
@@ -1125,9 +1128,9 @@
     // ---------- build the navigation model ----------
     // ADM phases: section page -> its views (tabs). Repository: element type -> its elements.
 
-    const phaseSections = EA.mm.sections.map(section => {
+    const phaseSections = EA.mm.sections.filter(section => EA.views(section.id).length).map(section => {
         const phases = EA.mm.phases.filter(p => section.phaseIds.includes(p.id));
-        const views = SECTION_VIEWS[section.id] || [];
+        const views = EA.views(section.id);
         return {
             id: 'phase/' + section.id,
             category: 'ADM phases',
@@ -1550,8 +1553,8 @@
     EA.setText('visionCard', vision.statement
         ? `<div class="panel-label">Architecture vision</div><p class="vision-quote">${EA.esc(vision.statement)}</p>` +
           (vision.summary ? `<p class="vision-summary">${EA.esc(vision.summary)}</p>` : '') +
-          `<a class="text-link" href="../vision/index.html">Drivers, goals, objectives and stakeholders →</a>`
-        : '<div class="panel-label">Architecture vision</div><p class="vision-summary">No architecture vision yet. Author <code>vision/vision.json</code> in Phase A.</p>');
+          `<a class="text-link" href="../vision/index.html">${EA.esc(EA.views('vision').map(v => v.name).join(', '))} →</a>`
+        : '');
 
     // ADM wheel
     (function drawAdm() {
@@ -1577,10 +1580,13 @@
         const node = (x, y, radius, letter, name, section, fill) => {
             const words = name.split(' ');
             const lines = words.length > 2 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : name.length > 16 ? words : [name];
-            return `<a href="../${EA.sections[section].file}"><title>${EA.esc(name)}</title>` +
+            // A phase without a page is not modelled: grey, and not a link.
+            const modelled = EA.views(section).length;
+            if (!modelled) fill = '#cbd5e1';
+            return (modelled ? `<a href="../${EA.sections[section].file}"><title>${EA.esc(name)}</title>` : `<g><title>${EA.esc(name)}: not modelled</title>`) +
                 `<circle class="node" cx="${x}" cy="${y}" r="${radius}" fill="${EA.tint(fill, 0.1)}" stroke="${fill}" stroke-width="2.5"/>` +
                 `<text x="${x}" y="${y - (lines.length > 1 ? 12 : 6)}" text-anchor="middle" font-size="${radius > 44 ? 20 : 16}" font-weight="700" fill="${fill}">${letter}</text>` +
-                lines.map((line, k) => `<text x="${x}" y="${y + 9 + k * 12}" text-anchor="middle" font-size="9.6" fill="#334155">${EA.esc(line)}</text>`).join('') + '</a>';
+                lines.map((line, k) => `<text x="${x}" y="${y + 9 + k * 12}" text-anchor="middle" font-size="9.6" fill="${modelled ? '#334155' : '#94a3b8'}">${EA.esc(line)}</text>`).join('') + (modelled ? '</a>' : '</g>');
         };
         ringPhases.forEach((p, i) => {
             const a = (i / 8) * 2 * Math.PI - Math.PI / 2;
@@ -1597,7 +1603,7 @@
     EA.R.elements.forEach(e => { const l = EA.types[e.type].layer; byLayer[l] = (byLayer[l] || 0) + 1; });
     const total = EA.R.elements.length || 1;
     EA.setText('layerBar', EA.mm.layers.map(l => `<div title="${EA.esc(l.name)}: ${byLayer[l.id] || 0}" style="width:${(byLayer[l.id] || 0) / total * 100}%;background:${l.color}"></div>`).join(''));
-    EA.setText('layerLegend', EA.mm.layers.map(l => `<span><i style="background:${l.color}"></i>${EA.esc(l.name)} <b>${byLayer[l.id] || 0}</b></span>`).join(''));
+    EA.setText('layerLegend', EA.mm.layers.filter(l => byLayer[l.id]).map(l => `<span><i style="background:${l.color}"></i>${EA.esc(l.name)} <b>${byLayer[l.id] || 0}</b></span>`).join(''));
 
     // Phase cards, in the productscape app-card style
     const sectionTypes = {};
@@ -1621,9 +1627,10 @@
     const placed = new Set(GROUPS.flatMap(g => g.ids));
     const extra = EA.mm.sections.filter(s => !placed.has(s.id)).map(s => s.id);
     if (extra.length) GROUPS.push({group: 'More', ids: extra});
-    EA.setText('appGroups', '<h2 class="app-tab-title">Architecture Development Method</h2>' + GROUPS.map(g =>
+    GROUPS.forEach(g => { g.ids = g.ids.filter(id => EA.views(id).length); });
+    EA.setText('appGroups', '<h2 class="app-tab-title">Architecture Development Method</h2>' + (GROUPS.filter(g => g.ids.length).map(g =>
         `<div class="app-group"><h3 class="app-group-title">${EA.esc(g.group)}</h3><div class="app-grid">` +
-        g.ids.map(id => EA.sections[id]).filter(Boolean).map(phaseCard).join('') + '</div></div>').join(''));
+        g.ids.map(id => EA.sections[id]).map(phaseCard).join('') + '</div></div>').join('') || '<p class="vision-summary">Nothing is modelled yet. A phase appears here once its source files have content.</p>'));
     EA.setText('footer', EA.footer());
 
     // Relative links in the overview open in the viewer.
