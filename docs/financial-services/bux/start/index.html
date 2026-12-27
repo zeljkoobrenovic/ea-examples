@@ -1135,7 +1135,8 @@
             letter: EA.phaseLetters(section.id),
             tooltip: phases.map(p => p.name).join(' · '),
             icon: EA.iconUri(section.id),
-            link: '../' + section.file,
+            // The section opens on its first view, so it needs no overview entry of its own.
+            link: '../' + section.file + (views.length ? '#' + views[0].id : ''),
             groups: [{name: 'Views', items: views.map(view => ({
                 name: view.name, link: '../' + section.file + '#' + view.id, icon: EA.iconUri(section.id, '#6b7280'),
                 description: section.name,
@@ -1161,7 +1162,9 @@
             title: type.plural,
             tooltip: layer.name + ' layer',
             icon: EA.iconUri(type.section, layer.color),
+            // The view that shows all elements of this type; the entries below it are single elements.
             link: '../' + section.file + '#' + type.tab,
+            overview: true,
             groups: Object.entries(groups).map(([name, items]) => ({name, items})),
         };
     });
@@ -1178,7 +1181,7 @@
             allItems.push(item);
         });
     });
-    const overviewItems = sections.map(section => ({name: section.title, link: section.link, section}));
+    const overviewItems = sections.filter(section => section.overview).map(section => ({name: section.title, link: section.link, section}));
 
     // ---------- sidebar rendering ----------
 
@@ -1239,7 +1242,7 @@
             const sectionOpen = !!query || expanded.has(section.id);
             html += '<div class="nav-section">' + toggleHtml(section, items.length, sectionOpen) +
                 '<div class="nav-body"' + (sectionOpen ? '' : ' hidden') + '>';
-            if (!query) {
+            if (!query && section.overview) {
                 html += itemHtml({name: 'Overview', link: section.link, icon: section.icon, section}, '', ' overview');
             }
             let lastGroup = '';
@@ -1274,7 +1277,7 @@
                 if (open) collapseOthers(id);
                 open ? expanded.add(id) : expanded.delete(id);
             }
-            // Opening a section also shows its overview page.
+            // Opening a section also shows its first view, or its overview.
             const section = sections.find(candidate => candidate.id === id);
             if (open && section && section.link) followLink(event, section.link, true);
             return;
@@ -1399,8 +1402,9 @@
 
     function findItem(link) {
         const base = link.split('#')[0];
-        return allItems.find(item => item.link === link) ||
-            overviewItems.find(item => item.link === link) ||
+        // A phase and an element type can share a view; stay in the section that is open.
+        const exact = [...allItems, ...overviewItems].filter(item => item.link === link);
+        return exact.find(item => expanded.has(item.section.id)) || exact[0] ||
             allItems.find(item => item.link.split('#')[0] === base) ||
             overviewItems.find(item => item.link.split('#')[0] === base);
     }
@@ -1416,9 +1420,15 @@
 
     function markActive() {
         tree.querySelectorAll('.nav-item.active').forEach(el => el.classList.remove('active'));
-        const active = currentPage
-            ? [...tree.querySelectorAll('.nav-item')].find(el => el.getAttribute('href') === currentPage)
-            : tree.querySelector('[data-home]');
+        let active = tree.querySelector('[data-home]');
+        if (currentPage) {
+            // A link without a tab opens the section's first view.
+            const item = findItem(currentPage);
+            const link = item && !currentPage.includes('#') ? item.link : currentPage;
+            const matches = [...tree.querySelectorAll('.nav-item')].filter(el => el.getAttribute('href') === link);
+            const sectionOf = el => el.closest('.nav-section').querySelector('.nav-toggle').dataset.toggle;
+            active = matches.find(el => item && sectionOf(el) === item.section.id) || matches[0];
+        }
         if (active) active.classList.add('active');
     }
 
