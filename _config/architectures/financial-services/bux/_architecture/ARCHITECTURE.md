@@ -7,7 +7,7 @@ Baseline December 2026; target December 2029.
 organization, roadmap or decision log. It was written to show what a complete
 TOGAF-style architecture repository looks like for a regulated fintech inside a
 banking group, and to serve as the portfolio-centric view of BUX beside the
-product-centric BUX domain in **productscape-examples**. Treat every system
+customer-centric BUX domain in **productscape-examples**. Treat every system
 name, vendor assignment, programme, decision, metric and date as invented unless
 it is listed under "Public facts" below.
 
