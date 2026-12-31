@@ -57,10 +57,10 @@ deliberately testing toolkit changes.
 ## Related views
 
 The Odido architecture is the portfolio-centric view of Odido. Its customer-centric
-view is the Odido domain in **productscape-examples**. **unified-architecture-examples** links
+view is the Odido domain in **productscape-examples**. **hybrid-architecture-examples** links
 the two and checks both against (synthetic) evidence. It reads the site built
 here, `docs/telecom/odido/repository.js`, so rebuild Odido before rebuilding the
-unified architecture.
+hybrid architecture.
 
 ## Create or extend an architecture
 

@@ -5,7 +5,7 @@ Baseline December 2026; target December 2030.
 
 **This is an illustrative, independent model.** It is not ABN AMRO's architecture, organization,
 roadmap or decision log. It was written as the group-side counterpart of the BUX example, to
-show two portfolios with separate owners and decision rights in one unified architecture.
+show two portfolios with separate owners and decision rights in one hybrid architecture.
 
 ## Request for architecture work
 
@@ -44,7 +44,7 @@ older ones are being replaced during the same years in which BUX is onboarded:
    new reconciliation platform is designed to read them too.
 
 These tensions are planted on purpose. Neither model mentions the other's plan; they become
-visible only when the two are linked in **unified-architecture-examples**.
+visible only when the two are linked in **hybrid-architecture-examples**.
 
 ## Modelling notes
 
